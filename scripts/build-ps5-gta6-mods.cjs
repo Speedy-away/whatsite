@@ -11,7 +11,7 @@ function gameCard() {
   return resource('GTA VI', 'Americas and Leonida mod menus for PS5. Downloads, previews and setup requirements.',
     link(catalog.url, 'View mod menus'), catalog.cover, 'Grand Theft Auto VI artwork')
     .replace('<article ', '<article id="ps5-gta6-mods-card" ')
-    .replace('data-search="', 'data-search="gta 6 gta6 grand theft auto vi grand theft auto 6 americas leonida ');
+    .replace('data-search="', 'data-search="gta 6 mod menus gta 6 mods gta 6 hack gta 6 ps5 mod menu download grand theft auto vi ps5 mods gta 6 gta6 grand theft auto vi grand theft auto 6 americas leonida ');
 }
 
 // Update only this collection: the existing native-cheat catalogue may be offline.
