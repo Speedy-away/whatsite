@@ -68,13 +68,13 @@ const ps5SetupResources = () => grid(
   resource('Firmware downloads', 'Browse PS5 system-software update and recovery files by version in Darthsternie’s firmware archive.', link('/console/ps5/jailbreaks.html#firmware-downloads', 'Browse PS5 firmware'), '/assets/images/consoles/ps5-featured-image.avif'),
   resource('Y2JB setup & autoloader', 'After initial jailbreak access, prepare YouTube with the installer and configure a firmware-compatible autoloader.', link('/console/ps5/y2jb.html', 'Open Y2JB page'), '/assets/images/consoles/ps5-y2jb.jpg')
 ).replace('class="games-grid"', 'class="games-grid console-hub-setup-grid"');
-const ps5ModPreview = '/assets/images/ps4-gta5/oxagon.png';
+const ps5ModPreview = '/assets/images/ps5-gta6/americas-user-preview.png';
 const ps5SaveImage = '/assets/images/consoles/ps5-saved-data-official.jpg';
 const ps5SaveImageAlt = 'PlayStation 5 Saved Data and Game/App Settings screen';
 const {ps5Media} = require('./console-card-media.cjs');
 const hubCardWithFixedArt = (...args) => resource(...args).replace('<article ', '<article data-card-art="fixed" ');
 const ps5Resources = () => grid(
-  hubCardWithFixedArt('Game mods / Mod Menus', 'Native PS5 cheats, plus GTA V, Red Dead Redemption 2 and Call of Duty menu previews and setup guides.', link('/console/ps5/mods.html', 'Browse game mods'), ps5ModPreview, 'Oxagon mod menu open in the PS4 version of GTA V'),
+  hubCardWithFixedArt('Game mods / Mod Menus', 'GTA VI Americas and Leonida mod menus, native PS5 cheats, and PS4 mod collections for GTA V, Red Dead Redemption 2 and Call of Duty.', link('/console/ps5/mods.html', 'Browse game mods'), ps5ModPreview, 'Americas mod menu open in Grand Theft Auto VI on PS5').replace('data-search="', 'data-search="gta 6 grand theft auto vi grand theft auto 6 ps5 mod menus americas mod menu leonida mod menu '),
   hubCardWithFixedArt('Game saves', 'Find community saves and use Garlic SaveMgr to back up and import saves on a homebrew-enabled PS5.', link('/console/ps5/save-tools.html', 'Browse game saves'), ps5SaveImage, ps5SaveImageAlt),
   hubCardWithFixedArt(esc(ps4AddOns.title), 'Open the shared PS4 and PS5 game library, plus PS4 DLCs, versioned updates and FPKG fixes.', link(ps4AddOns.hub, 'Browse game downloads'), ps5Media.games),
   hubCardWithFixedArt('Apps & homebrew stores', 'PlaydenPS5, Orbit, ProsperoStore, payload managers, media players and save tools for PS5.', link('/console/ps5/apps.html', 'Browse apps'), ps5Media.apps),
@@ -137,7 +137,7 @@ function page(file, title, description, image, nav, content, primary = '#content
 <div class="container"><nav class="guide-nav" aria-label="${isPhoneHelp ? 'Phone download help' : isDownloads ? 'Download library' : isSource ? 'Source code' : file.startsWith('pc/') ? 'PC' : 'Console'} pages">${hasHosts ? '<a href="#exploit-hosts">Exploit &amp; Redirect Hosts</a>' : ''}${nav.map(([u, t]) => `<a href="${u}"${u === '/' + file || u === '/' + file.replace(/index\.html$/, '') ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>
 <div id="content">${content}</div>
 <footer class="guide-footer"><div class="container">${isPhoneHelp ? 'Saving steps vary by browser and file type. Browser help is linked above.' : isDownloads ? 'Menus, scripts, tools and source-code downloads.' : isSource ? 'Game source-code collections and project links.' : `Reviewed ${reviewed}. Check each project's release notes for firmware and installation requirements.`} <a href="/pages/contact.html">Report a broken link</a>.</div></footer>
-</main><script src="/script.js?v=3.1.21"></script><script defer src="/assets/console-guide-dialog.js?v=5"></script></body></html>`;
+</main><script src="/script.js?v=3.1.21"></script><script defer src="/assets/console-guide-dialog.js?v=6"></script></body></html>`;
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
   const prepared = require('./page-search-tags.cjs').apply(file, require('./guide-popup-policy.cjs').applyGuidePopupPolicy(file, require('./console-game-directories.cjs').apply(file, require('./console-hubs.cjs').improveHub(file, html))));
   const output = require('./apply-mobile-layout.cjs').improve(require('./sidebar-icons.cjs').applySidebarIcons(file, require('./site-ads.cjs').applyAds(file, prepared)));

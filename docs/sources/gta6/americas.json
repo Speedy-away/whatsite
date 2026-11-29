@@ -1,0 +1,72 @@
+{
+  "id": "americas",
+  "name": "Americas PS5 Menu v0.1.100 Release.zip",
+  "sourceUrl": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+  "bytes": 1696647,
+  "sha256": "7508d231443bb1420cba77dd41e695eaa82902f47af1304e7914e3069a60a5da",
+  "header": "504b030414000000",
+  "members": [
+    "FW 13.60 (ARISE loader)/data/",
+    "FW 13.60 (ARISE loader)/data/bluesphere/bluesphere.txt",
+    "FW 13.60 (ARISE loader)/data/GTA6Menu/ui_assets.bin",
+    "FW 13.60 (ARISE loader)/data/PluginLoader/GTA6Menu.prx",
+    "FW 13.60 (ARISE loader)/data/PluginLoader/PluginLoader.ini",
+    "FW 7.xx/data/",
+    "FW 7.xx/data/etaHEN/",
+    "FW 7.xx/data/etaHEN/payloads/GTA6MenuLoader.elf",
+    "FW 7.xx/data/GTA6Menu/GTA6Menu.prx",
+    "FW 7.xx/data/GTA6Menu/ui_assets.bin",
+    "README.txt"
+  ],
+  "notes": [
+    {
+      "member": "README.txt",
+      "text": "AMERICAS PS5 MENU v0.1.100 - GTA VI story mode (PPSA38500 01.002.001 only)\n=========================================================================\nRelease build: confirmed-working options only, no Dev page, no log file.\nOpen the menu with R3 + Right. Story mode only (options lock while PSN is reachable).\n\nFW 7.xx (etaHEN or OnionHEN)\n  Copy the \"data\" folder in \"FW 7.xx\" to the console's /data with FTP:\n    /data/GTA6Menu/GTA6Menu.prx            the menu\n    /data/GTA6Menu/ui_assets.bin           menu font / art\n    /data/etaHEN/payloads/GTA6MenuLoader.elf   the loader (OnionHEN: /data/OnionHEN/payloads/)\n  Run the loader payload, then start GTA VI.\n\nFW 13.60 (ARISE v52 plugin loader for etaHEN, not included)\n  Copy the \"data\" folder in \"FW 13.60 (ARISE loader)\" to /data:\n    /data/PluginLoader/GTA6Menu.prx        the menu (13.60 build)\n    /data/PluginLoader/PluginLoader.ini    loads it into GTA VI\n    /data/GTA6Menu/ui_assets.bin           menu font / art\n    /data/bluesphere/bluesphere.txt        dummy file ARISE needs\n  Do NOT use GTA6MenuLoader.elf on 13.60.\n\nOnly replace the menu file while the game is closed.\n\nCREDITS\nDeveloped by XeMo - YouTube: youtube.com/@XeMoOnly\nTester: James Reborn - YouTube: youtube.com/@jamesreborn_official\nDiscord: discord.gg/J7uw733jUc - Ko-fi: ko-fi.com/xemonet\n"
+    }
+  ],
+  "buildFiles": [
+    {
+      "member": "FW 13.60 (ARISE loader)/data/PluginLoader/GTA6Menu.prx",
+      "bytes": 2088243,
+      "sha256": "1ce2d46be010a07af802e8015505148c0bfc52eaf8ac66efbf7a6cdb2ee264e2",
+      "header": "4f153d1d000101120101000060051005"
+    },
+    {
+      "member": "FW 7.xx/data/etaHEN/payloads/GTA6MenuLoader.elf",
+      "bytes": 986808,
+      "sha256": "3ba85ba7f865ffbb3631000e9fae599f4ea47d147304775b781136a30429796f",
+      "header": "7f454c46020101090000000000000000"
+    },
+    {
+      "member": "FW 7.xx/data/GTA6Menu/GTA6Menu.prx",
+      "bytes": 2088243,
+      "sha256": "cd6e355778cd2a3cf07df14da51b8a1069a394b7bf240e1d387208e5a6609943",
+      "header": "4f153d1d000101120101000060051005"
+    }
+  ],
+  "image": {
+    "local": "/assets/images/ps5-gta6/americas-user-preview.png",
+    "source": "User-supplied firefox_HjZsB2LLI2.png",
+    "bytes": 489513,
+    "sha256": "412b37931f8e64dfb63cd022ad9133aaf7b0bd3488bff0f9654cb5b1130a9be7"
+  },
+  "local": "/downloads/ps5/gta6/americas/7508d231443b/Americas-PS5-Menu-v0.1.100-Release.zip",
+  "date": "2026-11-29",
+  "version": "v0.1.100",
+  "payloadExecuted": false,
+  "archiveVerified": true,
+  "archivedFile": {
+    "name": "Americas PS5 Menu v0.1.100 Release.zip",
+    "sourceUrl": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+    "version": "v0.1.100",
+    "archiveRole": [
+      "Builds"
+    ],
+    "releaseTag": "v0.1.100",
+    "archivedAt": "2026-11-29T21:00:29.715Z",
+    "bytes": 1696647,
+    "sha256": "7508d231443bb1420cba77dd41e695eaa82902f47af1304e7914e3069a60a5da",
+    "backupPath": "F:\\whatsite-backup-downloads-etc\\files\\PS5\\Games\\GTA6\\Mod Menus\\Americas\\Builds\\v0.1.100\\Americas PS5 Menu v0.1.100 Release.zip"
+  },
+  "archiveInventory": "C:\\Users\\whatw\\Documents\\GitHub\\whatsite\\docs\\ps5-gta6-mod-menus-private-inventory.json"
+}

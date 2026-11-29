@@ -23,6 +23,7 @@
     if (/^\/source-codes\/console\/ps4\/gta5\/(?:index\.html)?$/.test(pathname)) return true;
     return /^\/(?:console\/mods(?:\/|\.html$)|mods(?:\/|\.html$)|games\/|source-codes\/games\/)/.test(pathname) ||
       /^\/console\/(?:ps[345]|xbox360|psvita)\/mods\.html$/.test(pathname) ||
+      /^\/console\/ps5\/game-mods\//.test(pathname) ||
       /^\/console\/(?:ps3|xbox360)\/mods\//.test(pathname) || /^\/pc\/discord-mods\//.test(pathname) || pathname === '/console/vault.html';
   }
   function modGuideURL(href, base) {

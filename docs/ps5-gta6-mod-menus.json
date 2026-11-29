@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "title": "Grand Theft Auto VI",
+  "url": "/console/ps5/game-mods/gta-6/",
+  "cover": "/assets/images/ps5-game-saves/gta-6.avif",
+  "resources": [
+    {
+      "id": "ps5-gta6-americas",
+      "name": "Americas Mod Menu",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "gta6"
+      ],
+      "platforms": [
+        "ps5"
+      ],
+      "version": "v0.1.100",
+      "images": [
+        {
+          "original": "/assets/images/ps5-gta6/americas-user-preview.png",
+          "caption": "Americas Mod Menu preview"
+        }
+      ],
+      "screenshotPopup": true,
+      "source": {
+        "postUrl": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+        "capturedAt": "2026-11-29",
+        "captureFile": "docs/sources/gta6/americas.json",
+        "originalDownloadUrls": [
+          "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file"
+        ]
+      },
+      "downloads": [
+        {
+          "id": "ps5-gta6-americas-archive",
+          "label": "Download",
+          "filename": "Americas PS5 Menu v0.1.100 Release.zip",
+          "url": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+          "distribution": "include",
+          "bytes": 1696647,
+          "sha256": "7508d231443bb1420cba77dd41e695eaa82902f47af1304e7914e3069a60a5da"
+        }
+      ],
+      "relatedLinks": [
+        {
+          "url": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+          "label": "MediaFire source"
+        }
+      ],
+      "guideLabel": "Setup & requirements",
+      "tags": [
+        "PS5",
+        "GTA VI",
+        "GTA 6",
+        "Mod menu",
+        "Grand Theft Auto VI",
+        "Americas",
+        "PS5 mod menu download"
+      ],
+      "keywords": [
+        "Americas Mod Menu",
+        "Americas Mod Menu PS5",
+        "Americas Mod Menu GTA VI",
+        "Americas Mod Menu GTA 6 download",
+        "Americas PS5 Menu v0.1.100 Release.zip",
+        "Americas GTA 6 PS5 mod menu",
+        "Americas Grand Theft Auto VI menu",
+        "Americas PS5 menu download",
+        "Americas GTA VI menu screenshot",
+        "Americas PS5 setup requirements"
+      ],
+      "searchKeywords": [
+        "Americas Mod Menu PS5 download",
+        "Americas Mod Menu GTA VI mod menu",
+        "Americas Mod Menu GTA 6 PS5",
+        "Americas PS5 Menu v0.1.100 Release.zip",
+        "Americas Mod Menu",
+        "Americas Mod Menu PS5",
+        "Americas Mod Menu GTA VI",
+        "Americas Mod Menu GTA 6 download",
+        "Americas GTA 6 PS5 mod menu",
+        "Americas Grand Theft Auto VI menu",
+        "Americas PS5 menu download",
+        "Americas GTA VI menu screenshot",
+        "Americas PS5 setup requirements"
+      ],
+      "controls": [
+        {
+          "input": "R3 + Right",
+          "action": "Open the menu, as stated in the included README."
+        }
+      ],
+      "videos": [],
+      "description": "Self, weapons, vehicle, teleport, world and money options shown in the supplied preview.",
+      "compatibilityText": "PS5 · PPSA38500 · 01.002.001 · Story mode only. Firmware 7.xx or 13.60 with the matching loader.",
+      "titleIds": [
+        "PPSA38500"
+      ],
+      "gameVersions": [
+        "01.002.001"
+      ],
+      "featureTags": [
+        "PS5",
+        "GTA VI",
+        "v0.1.100",
+        "Story mode",
+        "PPSA38500",
+        "Game 01.002.001"
+      ],
+      "guideBlocks": [
+        {
+          "type": "paragraph",
+          "title": "Exact compatibility",
+          "text": "The included README identifies GTA VI story mode, PPSA38500 game update 01.002.001 only. It states that options lock while PSN is reachable. Use the package folder matching your firmware; the two PRX builds are different files."
+        },
+        {
+          "type": "steps",
+          "title": "Firmware 7.xx · etaHEN or OnionHEN",
+          "items": [
+            {
+              "title": "Copy the matching data folder",
+              "text": "With the game closed, copy the data folder from FW 7.xx to /data. Keep /data/GTA6Menu/GTA6Menu.prx and /data/GTA6Menu/ui_assets.bin together."
+            },
+            {
+              "title": "Use the included 7.xx loader",
+              "text": "The package places GTA6MenuLoader.elf under /data/etaHEN/payloads/. For OnionHEN, the README gives /data/OnionHEN/payloads/. It directs loading this payload before starting GTA VI."
+            },
+            {
+              "title": "Open the menu",
+              "text": "Start the pinned game build in story mode, then use R3 + Right."
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Firmware 13.60 · ARISE v52",
+          "items": [
+            {
+              "title": "Provide the required loader",
+              "text": "The README requires the ARISE v52 plugin loader for etaHEN. ARISE is not included in this menu archive."
+            },
+            {
+              "title": "Copy the 13.60 files",
+              "text": "Use the data folder from FW 13.60 (ARISE loader). It includes /data/PluginLoader/GTA6Menu.prx, /data/PluginLoader/PluginLoader.ini, /data/GTA6Menu/ui_assets.bin and /data/bluesphere/bluesphere.txt."
+            },
+            {
+              "title": "Keep the firmware routes separate",
+              "text": "The README explicitly says not to use GTA6MenuLoader.elf on firmware 13.60. Replace menu files only while the game is closed."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "title": "Credits",
+          "text": "The included README credits XeMo as developer and James Reborn as tester."
+        }
+      ]
+    },
+    {
+      "id": "ps5-gta6-leonida",
+      "name": "Leonida Mod Menu",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "gta6"
+      ],
+      "platforms": [
+        "ps5"
+      ],
+      "version": "v0.1 beta · supplied preview",
+      "images": [
+        {
+          "original": "/assets/images/ps5-gta6/leonida-user-preview.png",
+          "caption": "Leonida Mod Menu preview"
+        }
+      ],
+      "screenshotPopup": true,
+      "source": {
+        "postUrl": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
+        "capturedAt": "2026-11-29",
+        "captureFile": "docs/sources/gta6/leonida.json",
+        "originalDownloadUrls": [
+          "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file"
+        ]
+      },
+      "downloads": [
+        {
+          "id": "ps5-gta6-leonida-archive",
+          "label": "Download",
+          "filename": "GTA_VI_Menu_LeonidaLoader.rar",
+          "url": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
+          "distribution": "include",
+          "bytes": 1062944,
+          "sha256": "62c88befd96b58da7047ef55a19f6ee5776af0b40792caaca0740ccf7ea6b5ef"
+        }
+      ],
+      "relatedLinks": [
+        {
+          "url": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
+          "label": "MediaFire source"
+        }
+      ],
+      "guideLabel": "Setup & requirements",
+      "tags": [
+        "PS5",
+        "GTA VI",
+        "GTA 6",
+        "Mod menu",
+        "Grand Theft Auto VI",
+        "Leonida",
+        "PS5 mod menu download"
+      ],
+      "keywords": [
+        "Leonida Mod Menu",
+        "Leonida Mod Menu PS5",
+        "Leonida Mod Menu GTA VI",
+        "Leonida Mod Menu GTA 6 download",
+        "GTA_VI_Menu_LeonidaLoader.rar",
+        "Leonida GTA 6 PS5 mod menu",
+        "Leonida Grand Theft Auto VI menu",
+        "Leonida PS5 menu download",
+        "Leonida GTA VI menu screenshot",
+        "Leonida PS5 setup requirements"
+      ],
+      "searchKeywords": [
+        "Leonida Mod Menu PS5 download",
+        "Leonida Mod Menu GTA VI mod menu",
+        "Leonida Mod Menu GTA 6 PS5",
+        "GTA_VI_Menu_LeonidaLoader.rar",
+        "Leonida Mod Menu",
+        "Leonida Mod Menu PS5",
+        "Leonida Mod Menu GTA VI",
+        "Leonida Mod Menu GTA 6 download",
+        "Leonida GTA 6 PS5 mod menu",
+        "Leonida Grand Theft Auto VI menu",
+        "Leonida PS5 menu download",
+        "Leonida GTA VI menu screenshot",
+        "Leonida PS5 setup requirements"
+      ],
+      "controls": [],
+      "videos": [],
+      "description": "Debug, teleport, player-model, vehicle and world menu categories shown in the supplied preview.",
+      "compatibilityText": "Exact firmware, game update, title ID and loading requirements are not specified in the archive.",
+      "gameVersions": [],
+      "titleIds": [],
+      "featureTags": [
+        "PS5",
+        "GTA VI",
+        "Leonida",
+        "v0.1 beta preview",
+        "ELF loader",
+        "AlexZero"
+      ],
+      "guideBlocks": [
+        {
+          "type": "paragraph",
+          "title": "Archive contents",
+          "text": "The original RAR contains LeonidaLoader.elf, ps5debug-NG_v1.3.2.elf and an empty credit text file thanking AlexZero. Both ELF files are preserved together in the download."
+        },
+        {
+          "type": "paragraph",
+          "title": "Version and compatibility",
+          "text": "The supplied screenshot shows v0.1 beta and credits AlexZero. The archive does not provide written firmware, title-ID, game-update or loading-order requirements. Its compatibility is not inferred from the separate Americas package."
+        }
+      ]
+    }
+  ]
+}

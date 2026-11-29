@@ -10,9 +10,9 @@ test('PS5 mods features GTA V and groups the remaining games in the searchable d
   const hub = fs.readFileSync(path.join(root, 'console/ps5/mods.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'console/ps5/game-cheats.html'), 'utf8');
   const gameSection = html => html.match(/<section class="section" id="(?:native-cheats|games)"[\s\S]*?<\/section>/)[0];
-  const gameLinks = html => [...gameSection(html).matchAll(/href="(\/console\/ps5\/game-cheats[^"]+)"/g)].map(match => match[1]);
-  assert.equal([...gameSection(hub).matchAll(/<article\b/g)].length, 2);
-  assert.deepEqual(gameLinks(hub), ['/console/ps5/game-cheats/gta-v/', '/console/ps5/game-cheats.html']);
+  const gameLinks = html => [...gameSection(html).matchAll(/href="(\/console\/ps5\/game-(?:cheats|mods)[^"]+)"/g)].map(match => match[1]);
+  assert.equal([...gameSection(hub).matchAll(/<article\b/g)].length, 3);
+  assert.deepEqual(gameLinks(hub), ['/console/ps5/game-cheats/gta-v/', '/console/ps5/game-mods/gta-6/', '/console/ps5/game-cheats.html']);
   const otherGames = collect().filter(game => game.slug !== 'gta-v');
   assert.deepEqual(gameLinks(directory).sort(), otherGames.map(gameURL).sort());
   assert.match(directory, /data-extra-game-grid/);
@@ -24,7 +24,7 @@ test('PS5 mods features GTA V and groups the remaining games in the searchable d
   }
 });
 test('each backed native build has its own matching download/storage row and collapsed setup',()=>{
-  const games=collect();assert.equal(games.length,17);assert.equal(games.reduce((s,g)=>s+g.files.length,0),20);
+  const games=collect();assert.equal(games.length,16);assert.equal(games.reduce((s,g)=>s+g.files.length,0),17);
   for(const game of games){
     const html=fs.readFileSync(path.join(root,gameURL(game).slice(1),'index.html'),'utf8');
     for(const file of game.files){

@@ -1,5 +1,6 @@
 const gameAliases = {
   'gta5': ['GTA V', 'GTA 5', 'Grand Theft Auto V'],
+  'gta6': ['GTA VI', 'GTA 6', 'GTA6', 'Grand Theft Auto VI', 'Grand Theft Auto 6'],
   'rdr2': ['RDR2', 'RDR 2', 'Red Dead Redemption 2'],
   'fortnite': ['Fortnite'],
   'dayz': ['DayZ'],

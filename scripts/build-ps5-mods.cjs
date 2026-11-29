@@ -1,17 +1,20 @@
 function buildPs5Mods() {
+  const gta6 = require('./build-ps5-gta6-mods.cjs');
+  gta6.buildPage();
   const {page, section, grid, resource, link, ps5ModPreview, ps5nav} = require('./build-console-guides.cjs');
-  const {collect, gameCard, featuredGameSlug, otherGamesURL} = require('./build-ps5-game-cheats.cjs');
+  const {collect, gameCard, featuredGameSlug, gtaV, otherGamesURL} = require('./build-ps5-game-cheats.cjs');
   const featured = collect().find(game => game.slug === featuredGameSlug);
   if (!featured) throw Error('Missing verified native PS5 GTA V downloads');
 
   page(
     'console/ps5/mods.html',
     'PS5 Mods / Mod Menus',
-    'Browse native PS5 cheat downloads for GTA V and other games. Find links to PS4 mod collections and the menu directory.',
+    gta6.hubDescription,
     ps5ModPreview,
     ps5nav,
     section('native-cheats', 'Available games', grid(
       gameCard(featured),
+      gta6.gameCard(),
       resource('Other Games', 'Native PS5 cheat downloads by game and update.',
         link(otherGamesURL, 'Browse other games'), '/assets/images/consoles/ps5-featured-image.avif', 'PlayStation 5 console artwork')
     )) +

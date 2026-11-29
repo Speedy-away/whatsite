@@ -14219,7 +14219,7 @@
     "verification": "docs/qa/spectrum-apex-325-verification.json; 9 tests passed plus both file/mirror/archive hashes, prior downloads, metadata and browser card/guide checks.",
     "generator": "require('./scripts/build-ps4-ps5-game-imports.cjs').createGameImports().buildMods({gameIds:['apex-legends']})",
     "payloadExecuted": false,
-    "published": false,
+    "published": true,
     "seoUpdate": {
       "date": "2026-11-28",
       "keywordPhrases": 24,
@@ -14237,8 +14237,28 @@
       ],
       "status": "Expanded PS4 / PlayStation 4, Apex / Apex Legends, v3.25, ImGui/main SPRX, exact filenames, download/setup and load-both search terms. Card tags, page metadata, social/schema keywords and menu directory regenerated; canonical sitemap dates checked.",
       "verification": "32 focused metadata/search/deployment tests passed; both required downloads and hashes, load-both text, old Spectrum and Nware, card search, structured keywords and unique sitemap entries verified.",
-      "published": false,
-      "publicationStatus": "User authorized push; preparing commit."
-    }
+      "published": true,
+      "publicationStatus": "Published and verified live."
+    },
+    "pushed": true,
+    "publicationStatus": "Published and verified live.",
+    "repositoryCommit": "61fd9a4cfe7d41a50f76f67f9c10ad808c4466fe",
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46151233846",
+    "liveCheckedAt": "2026-11-28T13:52:23.709Z",
+    "liveVerification": "Spectrum_Apex is live once under v3.25, with two required download buttons, explicit load-both text and guide, exact filename/size/SHA-256 matches for both files, updated tags/keywords/schema/directory/sitemap, and preserved older Spectrum and Nware."
+  },
+  "gta6Ps5ModMenus20261129": {
+    "date": "2026-11-29",
+    "page": "/console/ps5/game-mods/gta-6/",
+    "hub": "/console/ps5/mods.html",
+    "published": false,
+    "status": "Added Americas v0.1.100 and Leonida with supplied screenshots, original MediaFire links, verified website mirrors, setup dialogs, search tags, metadata, schema and sitemap. Americas pins are PPSA38500 / 01.002.001 story mode only, firmware 7.xx or 13.60 with separate package folders; ARISE v52 is required but not included for 13.60. Leonida archive includes LeonidaLoader.elf and ps5debug-NG_v1.3.2.elf; firmware/game/title/loading order unspecified. No downloaded payloads executed.",
+    "catalog": "docs/ps5-gta6-mod-menus.json",
+    "builder": "scripts/build-ps5-gta6-mods.cjs",
+    "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps5-gta6-mod-menus-20261129.json",
+    "qa": "docs/qa/ps5-gta6-mod-menus-verification.json",
+    "validation": "22 focused tests passed, browser verified. Existing native-cheat availability suite has 2 pre-existing failures because collect() returns 0 in this environment. Do not rebuild the existing native cheat catalogue from empty input.",
+    "next": "PS5 hub card uses the Americas screenshot and GTA VI search terms. Removed the three GTA V MC4 build cards from the GTA V page and disabled their regeneration in the native cheat page builder. Original download files and inventory were retained.",
+    "seoExpanded": "Expanded Americas and Leonida search aliases, resource tags and schema keywords. Canonical URL, breadcrumbs and sitemap coverage retained."
   }
 }

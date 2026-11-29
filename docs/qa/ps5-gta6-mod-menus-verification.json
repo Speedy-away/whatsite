@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "page": "/console/ps5/game-mods/gta-6/",
+  "published": false,
+  "downloads": [
+    {
+      "id": "americas",
+      "status": 200,
+      "bytes": 1696647,
+      "sha256": "7508d231443bb1420cba77dd41e695eaa82902f47af1304e7914e3069a60a5da",
+      "contentDisposition": "attachment; filename*=UTF-8''Americas-PS5-Menu-v0.1.100-Release.zip",
+      "archiveVerified": true
+    },
+    {
+      "id": "leonida",
+      "status": 200,
+      "bytes": 1062944,
+      "sha256": "62c88befd96b58da7047ef55a19f6ee5776af0b40792caaca0740ccf7ea6b5ef",
+      "contentDisposition": "attachment; filename*=UTF-8''GTA_VI_Menu_LeonidaLoader.rar",
+      "archiveVerified": true
+    }
+  ],
+  "localLinksPassed": true,
+  "nativeCardsPreserved": true,
+  "browser": {
+    "passed": true,
+    "checks": [
+      "PS5 mods hub GTA VI link opens the new page",
+      "Both supplied images render on their matching cards",
+      "Both screenshot dialogs open and close",
+      "Americas setup dialog includes PPSA38500 / 01.002.001, separate 7.xx and 13.60 routes, ARISE v52 not included",
+      "Leonida setup names both ELF files and preserves unspecified compatibility",
+      "Two cards and original MediaFire links remain accessible"
+    ]
+  },
+  "tests": {
+    "focused": {
+      "command": "node --test scripts/tests/ps5-gta6-mods.test.cjs scripts/tests/console-guide-dialog.test.cjs",
+      "passed": 22,
+      "failed": 0
+    },
+    "existingNativeCheats": {
+      "command": "node --test scripts/tests/ps5-game-cheat-pages.test.cjs",
+      "passed": 1,
+      "failed": 2,
+      "reason": "Existing collect() returns no archived native cheat builds in this environment; rendered directory still retains 17 games / 20 builds. New hub card assertions pass; existing native directory/build availability assertions fail. Native pages and downloads were not regenerated."
+    }
+  },
+  "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps5-gta6-mod-menus-20261129.json",
+  "payloadExecuted": false,
+  "builderIdempotent": true
+}

@@ -6,6 +6,13 @@ const {page, section, grid, resource, link, ps5nav} = require('./build-console-g
 const root = path.resolve(__dirname, '..');
 const otherGamesURL = '/console/ps5/game-cheats.html';
 const featuredGameSlug = 'gta-v';
+const retiredGtaBuilds = new Set([
+  'PPSA04263_01.010.002.mc4',
+  'PPSA04264_01.005.000.mc4',
+  'PPSA04264_01.010.002.mc4'
+]);
+const gtaV = {slug: featuredGameSlug, title: 'GTA V', image: '/assets/images/gta52.png', files: []};
+const gtaVUnavailable = 'No native PS5 cheat builds are currently listed here.';
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const h = value => String(value || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const fallback = '/assets/images/consoles/ps5-featured-image.avif';
@@ -27,6 +34,7 @@ function collect() {
   }))];
   const groups = new Map();
   for (const entry of entries) {
+    if (retiredGtaBuilds.has(entry.filename)) continue;
     validateIdentity(entry);
     // A site rebuild can use the verified archive record when the backup drive is offline.
     const file = files.find(file => file.local === entry.url && file.sha256 === entry.sha256 && file.bytes === entry.bytes &&
@@ -44,6 +52,7 @@ function collect() {
 }
 function gameURL(game) { return '/console/ps5/game-cheats/'+game.slug+'/'; }
 function gameCard(game) {
+  if (!game.files.length) return resource(game.title, gtaVUnavailable, link(gameURL(game), 'View GTA V page'), game.image);
   const builds = game.files.length === 1 ? '1 build' : game.files.length + ' builds';
   const search = game.files.map(file => file.titleId.toLowerCase() + ' ' + file.gameVersion).join(' ');
   return resource(h(game.title), builds + ' · native PS5', link(gameURL(game), 'View downloads'), game.image === fallback ? '' : game.image)
@@ -60,12 +69,13 @@ function build({indexOnly = false} = {}) {
   const nav = [...ps5nav,[otherGamesURL,'Native game cheats']];
   const index = otherGamesURL.slice(1);
   const pages = [index];
-  for (const game of indexOnly ? [] : games) {
+  const gamePages = games.some(game => game.slug === featuredGameSlug) ? games : [...games, gtaV];
+  for (const game of indexOnly ? [] : gamePages) {
     const file = gameURL(game).slice(1)+'index.html'; pages.push(file);
-    page(file,game.title+' · PS5 Cheats','Native PS5 cheat downloads. Match the PPSA title ID and installed game update.',game.image,nav,
-      section('files','Choose your installed build',grid(rows(game)))+
-      section('setup','Use with your cheat manager','<p>Save the file, then follow Setup &amp; source for its folder and matching game build. Enable individual options through the compatible cheat manager.</p>')+
-      section('more-games','More native PS5 games',`<div class="guide-links">${link(otherGamesURL,'All native PS5 cheats')}${link('/console/ps5/mods.html','Game mods')}</div>`),'#files','View downloads');
+    page(file,game.title+' · PS5 Cheats',game.files.length ? 'Native PS5 cheat downloads. Match the PPSA title ID and installed game update.' : gtaVUnavailable,game.image,nav,
+      (game.files.length ? section('files','Choose your installed build',grid(rows(game)))+
+      section('setup','Use with your cheat manager','<p>Save the file, then follow Setup &amp; source for its folder and matching game build. Enable individual options through the compatible cheat manager.</p>') : '')+
+      section('more-games','More native PS5 games',`<div class="guide-links">${link(otherGamesURL,'All native PS5 cheats')}${link('/console/ps5/mods.html','Game mods')}</div>`),game.files.length ? '#files' : '#more-games',game.files.length ? 'View downloads' : 'Browse related pages');
   }
   const otherGames = games.filter(game => game.slug !== featuredGameSlug).sort((a, b) => a.title.localeCompare(b.title, 'en'));
   const search = `<div class="extra-game-filter"><label for="extraGameSearch">Search games, title IDs or updates</label>
@@ -90,5 +100,5 @@ function build({indexOnly = false} = {}) {
   console.log('Built native PS5 cheat downloads: '+games.length+' games.');
   return {games:games.length,pages};
 }
-module.exports = {collect,cards,gameCard,gameURL,validateIdentity,featuredGameSlug,otherGamesURL,build};
+module.exports = {collect,cards,gameCard,gameURL,validateIdentity,featuredGameSlug,gtaV,otherGamesURL,build};
 if (require.main === module) build({indexOnly: process.argv.includes('--index-only')});
