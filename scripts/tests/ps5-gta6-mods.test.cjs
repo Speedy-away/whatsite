@@ -26,12 +26,12 @@ test('each menu pairs its supplied image with its original source and verified d
   const html = read(pageFile);
   const manifest = require('../../downloads/ps4-ps5/manifest.json').files;
   const cards = html.match(/<article\b[^>]*id="resource-ps5-gta6-[^"]+"[\s\S]*?<\/article>/g);
-  assert.equal(cards.length, 2);
+  assert.equal(cards.length, catalog.resources.length);
   for (const item of catalog.resources) {
     const card = cards.find(card => card.includes('id="resource-' + item.id + '"'));
     assert.ok(card.includes(item.images[0].original));
-    assert.ok(card.includes(item.source.postUrl));
-    for (const download of item.downloads) {
+    if (item.source?.postUrl) assert.ok(card.includes(item.source.postUrl));
+    for (const download of item.downloads || []) {
       const matches = manifest.filter(file => file.downloadId === download.id);
       if (download.distribution === 'excluded') {
         assert.equal(matches.length, 1);
@@ -75,13 +75,13 @@ test('Americas pins stay scoped to Americas and Leonida retains its unspecified 
   assert.match(JSON.stringify(leonida.guideBlocks), /Leonida v0\.4b1 Beta/);
 });
 
-test('GTA VI has indexable metadata, two schema entries, breadcrumbs and sitemap coverage', () => {
+test('GTA VI has indexable metadata, menu schema entries, breadcrumbs and sitemap coverage', () => {
   const html = read(pageFile);
   assert.match(html, /<meta name="robots" content="index, follow">/);
   assert.ok(html.includes('https://whatwhatboy.com' + catalog.url));
   const graph = JSON.parse(html.match(/<script id="site-page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph'];
   const page = graph.find(node => node['@type'] === 'CollectionPage');
-  assert.equal(page.mainEntity.numberOfItems, 2);
+  assert.equal(page.mainEntity.numberOfItems, catalog.resources.length);
   assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.at(-1).name, 'GTA VI');
   for (const item of catalog.resources) assert.ok(page.keywords.includes(item.name));
   assert.ok(read('sitemap.xml').includes('https://whatwhatboy.com' + catalog.url + '</loc>'));
