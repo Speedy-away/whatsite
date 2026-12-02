@@ -159,10 +159,10 @@ function buildPs3Pages(options = {}) {
     'RetroArch for PS3, with its platform information and project link.', '/assets/images/emulators/retroarch.png', ps3nav,
     section('emulators', 'Emulators on PS3', list([byTitle('RetroArch · PS3')])) + related(), '#emulators', 'Browse emulators');
   page('console/ps3/mods.html', 'PS3 Mods / Mod Menus',
-    'GTA V 1.27, GTA IV, Call of Duty, Uncharted and Dead Island mods, console files and compatibility notes.', '/assets/images/custom-mod-art/mods-ps3.jpg', ps3nav,
-    catalog.chooser() + catalog.compatibility() + section('mods', 'Console mod utilities & legacy resources', list(modCards.filter(item => !saveTitles.has(item.title)))) +
+    'Download Corrupts Mod Installer for PS3 DEX/CEX or HEN. Browse PS3 SPRX menus and mod loaders for GTA V, GTA IV, Call of Duty and more.', '/assets/images/custom-mod-art/mods-ps3.jpg', ps3nav,
+    catalog.featuredInstaller() + catalog.chooser() + catalog.compatibility() + section('mods', 'Console mod utilities & legacy resources', list(modCards.filter(item => !saveTitles.has(item.title)))) +
     section('other-consoles', 'Mods on other consoles', `<div class="guide-links">${fullPageLink('/console/mods/', 'Choose another console')}</div>`) +
-    related(), '#games', 'Choose a game', ['GTA V 1.27','GTA IV','BO1','BO2','Call of Duty','Uncharted','SPRX','mod loader','HEN','CFW','CEX','DEX','RTM']);
+    related(), '#games', 'Choose a game', [...catalog.installerKeywords,'GTA V 1.27','GTA IV','BO1','BO2','Call of Duty','Uncharted','SPRX','mod loader','HEN','CFW','CEX','DEX','RTM']);
   page('console/ps3/downloads.html', 'PS3 Downloads',
     'PS3 homebrew packages and game-mod files, with browser downloads, archive extraction and installation steps.', '/assets/images/ps3-resources/pkgi.png', ps3nav,
     section('console-files', 'Downloads for your PS3', grid(

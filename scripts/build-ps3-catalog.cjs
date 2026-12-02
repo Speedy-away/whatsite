@@ -10,6 +10,21 @@ const guideRenderer=require('./console-resource-renderer.cjs').createResourceRen
 const menuMedia=require('./console-menu-media.cjs').createMenuMedia({root});
 const multiGame=require('./ps3-multicod-metadata.cjs');
 const downloadContext=require('./ps3-download-context.cjs');
+const corruptsInstaller = {
+  id: 'corrupts-mod-installer',
+  name: 'Corrupts Mod Installer',
+  gameId: 'multicod',
+  gameIds: ['world-at-war', 'modern-warfare-3', 'advanced-warfare', 'cod4', 'gta-v', 'gta-iv'],
+  category: 'loader',
+  description: '100+ SPRX menus, mod loaders and more.',
+  tags: ['PS3', 'DEX/CEX', 'HEN', 'SPRX menus', 'Mod loaders'],
+  keywords: ['Corrupts Mod Installer PS3', 'Corrupts PS3 installer download', 'PS3 SPRX mod menus', 'PS3 mod loader pack', 'PS3 MultiCOD mod installer', 'PS3 GTA V mod menus', 'PS3 GTA IV mod menus'],
+  downloads: [
+    {label: 'Download DEX/CEX', url: 'https://www.mediafire.com/file/eybh1srmyvta5d7/'},
+    {label: 'Download HEN', url: 'https://www.mediafire.com/file/psig5theqfvfkf9/?action=check'}
+  ],
+  showSourceDownloads: true
+};
 const matchesGame=(item,id)=>item.gameId===id || (item.gameIds || []).includes(id) || (item.indexIds || []).includes(id);
 const games = require('./console-mod-navigation.cjs').applyGameImages(multiGame.mergeGameDefinitions([
   {id:'gta-v', title:'Grand Theft Auto V', short:'GTA V', url:'/console/ps3/mods/gta-v/', image:'/assets/images/gta52.png', summary:'Title update 1.27 loaders and SPRX menus, with HEN, DEX and region notes.', aliases:['GTA 5','GTA V','Grand Theft Auto 5','1.27']},
@@ -28,7 +43,7 @@ const labels = {sprx:'SPRX menus', loader:'Mod loaders', script:'Scripts', eboot
 function data() {
   const base=read('docs/ps3-mod-resources.json',{resources:[]});
   const extra=read('docs/discord-ps3-resources.json',{resources:[]});
-  const resources=[...base.resources,...extra.resources].map(multiGame.enhanceResource);
+  const resources=[corruptsInstaller,...base.resources,...extra.resources].map(multiGame.enhanceResource);
   if(new Set(resources.map(item=>item.id)).size!==resources.length)throw Error('Duplicate PS3 resource ID');
   return {...base,resources};
 }
@@ -115,7 +130,7 @@ function card(item) {
   const files = `<div class="menu-downloads">${readyFiles}${archives.current.map(fileMarkup).join('')}${extra.length?`<details><summary>Supporting files &amp; preserved copies (${extra.length})</summary>${extra.map(fileMarkup).join('')}</details>`:''}</div>`;
   // Preserve attachment URLs in the inventory. Discord renews signatures from
   // the source post; the bare CDN URL expires. Hosted files remain above.
-  const originals = (item.downloads || []).filter(download => /^https?:\/\//.test(download.url) && !expiresOnDiscord(download,item) && attempts.some(entry=>entry.url===download.url)).map(download => ext(download.url, h(multiGame.downloadLabel(item,download)))).join('');
+  const originals = (item.showSourceDownloads ? [] : item.downloads || []).filter(download => /^https?:\/\//.test(download.url) && !expiresOnDiscord(download,item) && attempts.some(entry=>entry.url===download.url)).map(download => ext(download.url, h(multiGame.downloadLabel(item,download)))).join('');
   const references=(item.references || []).filter(reference=>{try{const url=new URL(reference.url);return url.protocol==='https:'&&!url.username&&!url.password;}catch{return false;}}).map(reference=>ext(reference.url,h(reference.label || 'Source reference'))).join('');
   const backupOnly = attempts.flatMap(entry=>(entry.files||[]).filter(file=>!localFile(file) && file.backupPath && fs.existsSync(file.backupPath) && fs.statSync(file.backupPath).size===file.bytes));
   const largeSource = attempts.some(entry=>(entry.files||[]).some(file=>file.bytes>=MAX_MIRROR_BYTES)) && item.source && !(discordPost(item.source) && originals)
@@ -125,9 +140,9 @@ function card(item) {
   const availability = incomplete?'Incomplete source distribution · archived for reference':siteBuilds.length ? siteBuilds.length + ' file download' + (siteBuilds.length === 1 ? '' : 's') + (backupOnly.length ? ' · larger build saved in local archive' : '') : backupOnly.length ? 'Build saved in local archive · external source download' : skippedForSize ? 'Source reachable · not archived (exceeds selected size limit)' : attempts.length ? 'Unavailable locally · source retrieval failed' : item.status==='source-marks-down' ? 'Unavailable · source marks this link down' : item.category.includes('reference') ? 'Compatibility reference · no package download' : 'Source reference · no local build archived';
   const lanAccess=!incomplete&&backupOnly.some(file=>(file.archiveRole||[])?.[0]==='Builds')?`<div class="guide-links">${fullLink('/console/ps3/archive-server.html?resource='+encodeURIComponent(item.id),'Download files from local archive')}</div>`:'';
   const backupRecords = backupOnly.length ? `<details class="menu-card-links"><summary>Local backup downloads (${backupOnly.length})</summary>${backupOnly.map(file=>`<div class="menu-download" data-sha256="${h(file.sha256)}">${variantMarkup(file)}<p data-i18n-skip translate="no">${h(filename(file))} ${fileTags(file)} · ${bytes(file.bytes)}</p></div>`).join('')}</details>` : '';
-  const visibleTags=[...new Set(tags(item).filter(tag=>/HEN|DEX|CEX|GOTY|incomplete|mismatch/i.test(tag)))];
+  const visibleTags = item === corruptsInstaller ? item.tags : tags(item).filter(tag => /HEN|DEX|CEX|GOTY|incomplete|mismatch/i.test(tag));
   const update=String(item.gameUpdate||'Not specified');
-  return `<article class="guide-resource menu-card" id="${h(item.id)}" data-ps3-entry data-game="${h(item.gameId)}" data-games="${h([...new Set([item.gameId,...(item.gameIds || []),...(item.indexIds || [])])].join(' '))}" data-type="${h(item.category)}" data-search="${h(terms(item))}">${media}<h3>${h(item.name)}</h3><p class="menu-description">${h(item.description)}</p><ul class="guide-resource-tags" aria-label="Resource tags">${visibleTags.map(tag => `<li class="feature-tag">${h(tag)}</li>`).join('')}</ul><dl class="menu-card-meta">${item.version?`<dt>Menu</dt><dd>${h(item.version)}</dd>`:''}<dt>Game update</dt><dd>${h(update.length>85?'See per-game guide':update)}</dd></dl>${incomplete?'<p class="menu-card-note">Source limitations · read guide</p>':''}${guide}${lanAccess}${largeSource}${files}${backupRecords}<details class="menu-card-links"><summary>Sources</summary><div class="guide-links">${originals}${references}${item.source ? ext(item.source, discordPost(item.source) ? 'Original Discord post (sign-in may be needed)' : 'Source & requirements') : ''}</div></details></article>`;
+  return `<article class="guide-resource menu-card" id="${h(item.id)}" data-ps3-entry data-game="${h(item.gameId)}" data-games="${h([...new Set([item.gameId,...(item.gameIds || []),...(item.indexIds || [])])].join(' '))}" data-type="${h(item.category)}" data-search="${h(terms(item))}">${media}<h3>${h(item.name)}</h3><p class="menu-description">${h(item.description)}</p><ul class="guide-resource-tags" aria-label="Resource tags">${visibleTags.map(tag => `<li class="feature-tag">${h(tag)}</li>`).join('')}</ul><dl class="menu-card-meta">${item.version?`<dt>Menu</dt><dd>${h(item.version)}</dd>`:''}<dt>Game update</dt><dd>${h(update.length>85?'See per-game guide':update)}</dd></dl>${incomplete?'<p class="menu-card-note">Source limitations · read guide</p>':''}${guide}${item.showSourceDownloads ? sourceDownloads(item) : ''}${lanAccess}${largeSource}${files}${backupRecords}<details class="menu-card-links"><summary>Sources</summary><div class="guide-links">${originals}${references}${item.source ? ext(item.source, discordPost(item.source) ? 'Original Discord post (sign-in may be needed)' : 'Source & requirements') : ''}</div></details></article>`;
 }
 function filters(items, allGames = false) {
   const types = [...new Set(items.map(item => item.category))];
@@ -141,6 +156,12 @@ function chooser() {
   const cod = resource('Call of Duty', h(games.filter(game=>game.parent==='call-of-duty').map(game=>game.short).join(', ')+': console menus, game files and separately labelled RTM helpers.'), fullLink('/console/ps3/mods/call-of-duty/', 'Choose a Call of Duty game'), '/assets/images/covers/cod-black-ops-2.jpg').replace('class="guide-resource"', 'class="guide-resource ps3-game-card"');
   const main=games.filter(game=>!game.parent&&game.kind!=='collection'), first=main.find(game=>game.id==='gta-v'), third=main.find(game=>game.id==='gta-iv');
   return section('games', 'Choose your PS3 game', grid(...[first&&gameCard(first),cod,third&&gameCard(third),...main.filter(game=>!['gta-v','gta-iv'].includes(game.id)).map(gameCard)].filter(Boolean)).replace('class="games-grid"','class="games-grid ps3-game-grid"'), 'Game catalogues open as full pages. Start with the title update and build listed for each resource.') + section('directory', 'Find a specific menu', `<div class="guide-links">${fullLink('/console/ps3/mods/menus.html','Search all PS3 menus')}${games.filter(game=>game.kind==='collection').map(game=>fullLink(game.url,game.title)).join('')}${fullLink('/console/ps3/browser-downloads.html','Open PS3 console file list')}${fullLink('/console/ps3/desktop-tools.html','Windows RTM helpers')}</div>`);
+}
+function featuredInstaller() {
+  return `<div class="section"><div class="container"><article class="guide-resource" id="${corruptsInstaller.id}"><h2>${h(corruptsInstaller.name)}</h2><p>${h(corruptsInstaller.description)}</p><ul class="guide-resource-tags" aria-label="Installer tags">${corruptsInstaller.tags.map(tag => `<li class="feature-tag">${h(tag)}</li>`).join('')}</ul>${sourceDownloads(corruptsInstaller)}</article></div></div>`;
+}
+function sourceDownloads(item) {
+  return `<div class="guide-links">${item.downloads.map(download => ext(download.url, h(download.label))).join('')}</div>`;
 }
 function compatibility() {
   return section('compatibility', 'Match the build before copying files', note('<p><strong>Game update, title ID and firmware type are separate requirements.</strong> A HEN-labelled archive does not establish support for every HFW version. DEX-only SPRX files require the stated DEX environment; do not treat CEX, DEX and HEN as interchangeable.</p><p>Keep a backup of the original game files. Use each archive’s readme for the exact file destinations and loader. Downloading an SPRX does not load it; downloading a PKG does not install it. Windows RTM tools run on a computer and need the documented console-side connection method.</p>'));
@@ -185,13 +206,13 @@ function build(nav, options = {}) {
     const children = games.filter(item=>item.parent===game.id);
     const navigation=game.parent==='call-of-duty'?[['/console/ps3/mods/call-of-duty/','Call of Duty games'],...gameNav]:gameNav;
     page('console/ps3/mods/' + game.url.split('/mods/')[1] + 'index.html', game.short + ' · PS3 Mods', game.summary || 'PS3 mod menus, RTM tools and compatibility resources for ' + game.short + '.', game.image, navigation,
-      (children.length?section('games','Choose an Uncharted game',grid(...children.map(gameCard)).replace('class="games-grid"','class="games-grid menu-game-grid"')):'') + section('resources', game.title + ' resources', filters(entries) + grid(...entries.map(card)).replace('class="games-grid"','class="games-grid menu-resource-grid"'), 'Compatibility labels are taken from the cited source. Unknown details stay labelled.') + compatibility() + '<script defer src="/assets/ps3-catalog.js?v=1"></script>', '#resources', 'Browse resources', [...game.aliases,'PS3','CFW','HEN','CEX','DEX',...entries.flatMap(item => [item.name,...tags(item)])]);
+      (children.length?section('games','Choose an Uncharted game',grid(...children.map(gameCard)).replace('class="games-grid"','class="games-grid menu-game-grid"')):'') + section('resources', game.title + ' resources', filters(entries) + grid(...entries.map(card)).replace('class="games-grid"','class="games-grid menu-resource-grid"'), 'Compatibility labels are taken from the cited source. Unknown details stay labelled.') + compatibility() + '<script defer src="/assets/ps3-catalog.js?v=1"></script>', '#resources', 'Browse resources', [...game.aliases,'PS3','CFW','HEN','CEX','DEX',...entries.flatMap(item => [item.name,...tags(item),...(item.keywords || [])])]);
   }
   multiGame.writeAliasPages(selectedGames);
   if (!selectedGames || options.updateCategories) page('console/ps3/mods/call-of-duty/index.html','Call of Duty · PS3 Mods','Choose a PS3 Call of Duty title for its menus, console files, RTM helpers and compatibility references.','/assets/images/covers/cod-black-ops-2.jpg',gameNav,
     section('games','Choose a Call of Duty game',grid(...games.filter(game=>game.parent==='call-of-duty').map(gameCard)).replace('class="games-grid"','class="games-grid menu-game-grid"')) + section('collections','Multi-game collections',`<p>These packs contain resources for several source-listed games. Their entries also appear on each supported game's page.</p><div class="guide-links">${games.filter(game=>game.kind==='collection').map(game=>fullLink(game.url,game.title)).join('')}</div>`) + compatibility(),'#games','Choose a game',['BO1','BO2','BO3','Ghosts','Modern Warfare 3','Advanced Warfare','SPRX','RTM','GSC','Black Ops','DLC','PS3']);
   page('console/ps3/mods/menus.html','PS3 Menu Directory','Search PS3 game mods by menu name, title update, build type and resource format.','/assets/images/custom-mod-art/mods-ps3.jpg',gameNav,
-    section('resources','Search PS3 mods',filters(items,true)+grid(...items.map(card)).replace('class="games-grid"','class="games-grid menu-resource-grid"')) + '<script defer src="/assets/ps3-catalog.js?v=1"></script>','#resources','Search menus',['GTA V 1.27','GTA IV','BO1','BO2','Uncharted','SPRX','HEN','CEX','DEX','RTM']);
+    section('resources','Search PS3 mods',filters(items,true)+grid(...items.map(card)).replace('class="games-grid"','class="games-grid menu-resource-grid"')) + '<script defer src="/assets/ps3-catalog.js?v=1"></script>','#resources','Search menus',[corruptsInstaller.name,...corruptsInstaller.keywords,'GTA V 1.27','GTA IV','BO1','BO2','Uncharted','SPRX','HEN','CEX','DEX','RTM']);
   const helpers = items.filter(item => item.category === 'rtm');
   if (!selectedGames) page('console/ps3/desktop-tools.html','PS3 Desktop RTM Helpers','Windows-side RTM tools for the listed PS3 games. These helpers run on a computer.','/assets/images/consoles/ps3.png',nav,
     section('helpers','Windows helpers for PS3',note('<p>Extract these archives on Windows and follow the author’s requirements. CCAPI/TMAPI/PS3MAPI support depends on the specific tool and console build. A Windows executable cannot be installed with PS3 Package Manager.</p>')+grid(...helpers.map(card)).replace('class="games-grid"','class="games-grid menu-resource-grid"'))+compatibility(),'#helpers','Browse helpers',['PS3','Windows','RTM','CCAPI','TMAPI','PS3MAPI','BO1','BO2']);
@@ -200,5 +221,5 @@ function build(nav, options = {}) {
   fs.writeFileSync(path.join(root,'docs/seo/ps3-resources.json'),JSON.stringify(metadata,null,2)+'\n');
   console.log(`Built PS3 ${selectedGames?.join(', ') || 'game catalogues'} and directory: ${items.length} resources.`);
 }
-module.exports = {games,data,inventory,localFile,archivedFor,filename,bytes,card,chooser,compatibility,transferWorkflow,buildArchiveServer,extraApps,build};
+module.exports = {games,data,inventory,localFile,archivedFor,filename,bytes,card,chooser,featuredInstaller,installerKeywords: [corruptsInstaller.name, ...corruptsInstaller.keywords],compatibility,transferWorkflow,buildArchiveServer,extraApps,build};
 if (require.main === module) build(require('./build-ps3-pages.cjs').ps3nav);

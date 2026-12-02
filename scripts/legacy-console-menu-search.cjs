@@ -72,7 +72,7 @@ function searchTerms(record, card) {
     ...(require('./ps3-multicod-metadata.cjs').entryForResource(item)?.variants || [])
       .flatMap(variant => String(variant.label).match(/\b(?:HEN|DEX|CEX|CFW)\b/g) || [])
   ]) : [];
-  return unique([name, `${name} ${label}`, `${name} ${longLabel}`, `${name} ${kind}`,
+  return unique([name, ...(item.showSourceDownloads ? item.keywords || [] : []), `${name} ${label}`, `${name} ${longLabel}`, `${name} ${kind}`,
     ...gameNames.map(game => `${name} ${game}`),
     ...(hasDownload ? [`${name} download`, `${name} downloads`, `download ${name}`, `${name} ${label} download`] : []),
     ...(hasGuide ? [`${name} guide`, `${name} setup`, `${name} requirements`] : []),
