@@ -59,7 +59,7 @@ function localFile(file) {
   return target.startsWith(base) && !!stored && stored.bytes === file.bytes && /^[a-f0-9]{64}$/i.test(file.sha256 || '');
 }
 function archivedFor(item) {
-  const urls = new Set([item.source, ...(item.downloads || []).map(d => d.url)]);
+  const urls = new Set([item.source, ...(item.downloads || []).map(d => d.url)].filter(Boolean));
   const files = inventory().filter(entry => entry.resourceId === item.id || entry.id === item.id || urls.has(entry.url) || urls.has(entry.sourceUrl))
     .flatMap(entry => (entry.files || []).filter(localFile).map(file => ({...file, owner:entry})));
   // Multiple preserved archive roles can refer to the same site mirror.
