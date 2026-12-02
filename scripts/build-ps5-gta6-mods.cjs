@@ -45,6 +45,11 @@ function buildPage() {
         link('/console/ps5/mods.html', 'PS5 Mods / Mod Menus') +
         link('/console/ps5/game-saves/gta-6/', 'GTA VI game saves') + '</div>'),
     '#mod-menus', 'Browse mod menus', '<a class="btn btn-outline" href="/console/ps5/mods.html">All PS5 game mods</a>');
+  const pagePath = path.join(root, pageFile);
+  const html = fs.readFileSync(pagePath, 'utf8')
+    .replace('</head>', '<link rel="stylesheet" href="/assets/gta5-plugin-downloads.css?v=8"></head>')
+    .replace('</body>', '<script defer src="/assets/gta5-menu-downloads.js?v=1"></script></body>');
+  fs.writeFileSync(pagePath, html);
 }
 
 function updateHub() {
