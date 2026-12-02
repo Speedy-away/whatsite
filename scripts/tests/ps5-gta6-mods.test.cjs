@@ -42,8 +42,8 @@ test('each menu pairs its supplied image with its original source and verified d
         assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), download.sha256);
         continue;
       }
-      if (download.id === "ps5-gta6-leonida-v04b1-beta") {
-        const capture = require("../../docs/sources/gta6/leonida-v0.4b1-beta.json");
+      if (["ps5-gta6-leonida-v04b1-beta", "ps5-gta6-americas-v01272"].includes(download.id)) {
+        const capture = require("../../" + (item.id === "ps5-gta6-americas" ? "docs/sources/gta6/americas-v0.1.272.json" : item.source.captureFile));
         assert.equal(matches.length, 0);
         assert.ok(card.includes(download.url));
         assert.equal(download.sha256, capture.sha256);

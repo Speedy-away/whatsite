@@ -28,7 +28,8 @@
         "capturedAt": "2026-11-29",
         "captureFile": "docs/sources/gta6/americas.json",
         "originalDownloadUrls": [
-          "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file"
+          "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
+          "https://www.mediafire.com/file/960axs8v7fuz5lt/Americas_PS5_Menu_v0.1.272_Release.zip/file"
         ]
       },
       "downloads": [
@@ -40,12 +41,25 @@
           "distribution": "include",
           "bytes": 1696647,
           "sha256": "7508d231443bb1420cba77dd41e695eaa82902f47af1304e7914e3069a60a5da"
+        },
+        {
+          "id": "ps5-gta6-americas-v01272",
+          "label": "v0.1.272",
+          "filename": "Americas PS5 Menu v0.1.272 Release.zip",
+          "url": "https://www.mediafire.com/file/960axs8v7fuz5lt/Americas_PS5_Menu_v0.1.272_Release.zip/file",
+          "distribution": "include",
+          "bytes": 20571807,
+          "sha256": "56cc0d80bf62b95c548dd22a1cfbd2c581f6ba7a2326c1cce4195c9d1f503cf2"
         }
       ],
       "relatedLinks": [
         {
           "url": "https://www.mediafire.com/file/c6oji38lmh4b9iz/Americas+PS5+Menu+v0.1.100+Release.zip/file",
-          "label": "MediaFire source"
+          "label": "MediaFire · v0.1.100"
+        },
+        {
+          "url": "https://www.mediafire.com/file/960axs8v7fuz5lt/Americas_PS5_Menu_v0.1.272_Release.zip/file",
+          "label": "MediaFire · v0.1.272"
         }
       ],
       "guideLabel": "Setup & requirements",
@@ -72,7 +86,9 @@
         "Americas GTA VI menu screenshot",
         "Americas PS5 setup requirements",
         "Americas GTA 6 PS5 story mode menu",
-        "Americas GTA VI firmware compatibility"
+        "Americas GTA VI firmware compatibility",
+        "Americas v0.1.272",
+        "Americas v0.1.272 PS5 download"
       ],
       "searchKeywords": [
         "GTA 6 mod menus",
@@ -94,7 +110,9 @@
         "Americas GTA VI menu screenshot",
         "Americas PS5 setup requirements",
         "Americas GTA 6 PS5 story mode menu",
-        "Americas GTA VI firmware compatibility"
+        "Americas GTA VI firmware compatibility",
+        "Americas v0.1.272",
+        "Americas v0.1.272 PS5 download"
       ],
       "controls": [
         {
@@ -104,7 +122,7 @@
       ],
       "videos": [],
       "description": "Self, weapons, vehicle, teleport, world and money options shown in the supplied preview.",
-      "compatibilityText": "PS5 · PPSA38500 · 01.002.001 · Story mode only. Firmware 7.xx or 13.60 with the matching loader.",
+      "compatibilityText": "PS5 · PPSA38500 · 01.002.001 · Story mode only. Check the setup notes for your selected release.",
       "titleIds": [
         "PPSA38500"
       ],
@@ -122,7 +140,12 @@
       "guideBlocks": [
         {
           "type": "paragraph",
-          "title": "Exact compatibility",
+          "title": "v0.1.272 compatibility",
+          "text": "The included README pins this release to story mode and PPSA38500 update 01.002.001. It describes a unified loader and says ARISE is not required. The firmware-specific instructions below apply to v0.1.100."
+        },
+        {
+          "type": "paragraph",
+          "title": "v0.1.100 compatibility",
           "text": "The included README identifies GTA VI story mode, PPSA38500 game update 01.002.001 only. It states that options lock while PSN is reachable. Use the package folder matching your firmware; the two PRX builds are different files."
         },
         {
@@ -168,11 +191,7 @@
         }
       ],
       "gameVersionDropdown": true,
-      "versionDropdownLabel": "Americas version",
-      "unavailableVersions": [
-        "v0.1 · Unavailable",
-        "v0.1.272 · Unavailable"
-      ]
+      "versionDropdownLabel": "Americas version"
     },
     {
       "id": "ps5-gta6-leonida",
