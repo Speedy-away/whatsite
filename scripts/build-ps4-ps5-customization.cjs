@@ -1,28 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {page, section, grid, resource, note, steps, link, ext, sourceList, esc} = require('./build-console-guides.cjs');
-const {sourceKey} = require('./console-archived-mirrors.cjs');
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'docs/ps4-ps5-customization.json'), 'utf8'));
 const {themes: ps4Themes} = require('../docs/ps4-theme-link-catalog.json');
 const image = '/assets/images/ps4-ps5/customization.svg';
-const release = data.themeRelease;
-const repo = 'https://github.com/Blaze414/ps5-theme';
-function savedDownload(filename, label) {
-  const descriptor = data.resources.find(item => item.filename === filename);
-  const inventory = JSON.parse(fs.readFileSync(path.join(root, 'docs/download-audit.json'), 'utf8'));
-  const item = inventory.items.find(item => sourceKey(item.url) === sourceKey(descriptor.source) && item.status === 'downloaded');
-  const file = item?.files?.find(file => file.name === filename || file.filename === filename) || item?.files?.[0];
-  const local = file?.sitePath || file?.local;
-  const href = local && fs.existsSync(path.join(root, local.replace(/^\//, ''))) ? '/' + local.replace(/^\//, '') : descriptor.source;
-  return `<a class="btn btn-primary" href="${esc(href)}"${href.startsWith('/') ? ' download' : ' target="_blank" rel="noopener noreferrer"'}>${esc(label)}</a>`;
-}
-function metadata(file, keywords, script = '') {
-  const target = path.join(root, file);
-  let html = fs.readFileSync(target, 'utf8').replace(/<meta name="keywords" content="[^"]*">/, `<meta name="keywords" content="${esc(keywords.join(', '))}">`);
-  if (script) html = html.replace('</body>', `<script defer src="${script}"></script></body>`);
-  fs.writeFileSync(target, html);
-}
 function ps4ThemeLibrary() {
   const themes = ps4Themes;
   const gallery = `<div class="themes-gallery" data-theme-catalog="/docs/ps4-theme-link-catalog.json"></div>
@@ -71,30 +52,9 @@ function buildPs4Themes() {
 
 function build() {
   buildPs4Themes();
-  const managerForm = `<form data-theme-manager class="guide-note"><label for="theme-console-ip"><strong>PS5 local IP address</strong></label><p>Start PS5 Themes first. Use the address shown in its notification, or enter the PS5’s local IPv4 address below. On the PS5 itself, <code>127.0.0.1</code> opens its own running service.</p><div class="guide-links"><input id="theme-console-ip" name="console-ip" inputmode="decimal" autocomplete="off" placeholder="192.168.1.50" required style="min-height:44px;padding:10px 14px;background:#101713;color:#fff;border:1px solid #466356;border-radius:8px"><button type="submit" class="btn btn-primary">Open theme manager</button></div><p role="status" aria-live="polite">The documented manager runs on HTTP port 8095. Opening it does not start a payload.</p></form>`;
-  page('console/ps5/themes.html', 'PS5 Themes & Customization', 'Supported system appearance options and the PS5 Themes 1.80 homebrew plugin, with explicit firmware requirements and a working manager shortcut.', image,
+  page('console/ps5/themes.html', 'PS5 Themes & Customization', '', image,
     [['/console/ps5/', 'PS5 Hub'], ['/console/ps5/downloads.html', 'PS5 Downloads'], ['/console/ps5/apps.html', 'Apps'], ['/console/ps5/payloads.html', 'Payloads'], ['/console/ps5/themes.html', 'Customization'], ['/console/ps4/themes.html', 'PS4 Themes']],
-    section('choose', 'Choose your PS5 setup', grid(
-      resource('System appearance · stock PS5', 'Use the console’s supported Appearance settings and Welcome hub background picker. Available options depend on the installed system software and region.', link('#system', 'Use system customization'), image),
-      resource('PS5 Themes 1.80 · homebrew', 'Read-only theme overlays for a jailbroken PS5. The author targets firmware 13.60 and below and reports hardware testing on 13.42.', link('#homebrew', 'Check requirements & files'), image))) +
-    section('system', 'Use supported system options', steps([
-      ['Customize the Welcome hub', 'Open Welcome hub and select <strong>Change Background</strong>. Choose an image from From PlayStation, Games or Media Gallery.'],
-      ['Choose a console-generation design', 'Where your system software provides it, open <strong>Settings &gt; System &gt; Appearance &gt; Appearance and Sound</strong> and choose a generation design.'],
-      ['Keep the formats separate', 'PS4 theme PKGs and PS5 homebrew payloads use different installation systems. Select the route intended for your console and its current firmware.']
-    ]) + sourceList([['https://www.playstation.com/en-us/support/account/welcome-hub/', 'PlayStation: Welcome hub backgrounds and Appearance settings']])) +
-    section('homebrew', 'PS5 Themes 1.80', note('<p><strong>Requirements:</strong> a jailbroken PS5 with etaHEN or a standard PS5 ELF loader. The author targets firmware up to 13.60, with testing on 13.42 using etaHEN 2.5B unified and PS5 Payload Manager. Other targeted firmware remains untested by this site. This does not establish a jailbreak for every firmware in that range.</p>') + grid(
-      resource('etaHEN plugin', 'Copy ps5-theme.plugin to /data/etaHEN/plugins/, then start it in etaHEN Toolbox. Optional auto-start uses an empty ps5-theme.plugin.auto_start file beside it.', savedDownload('ps5-theme.plugin', 'Download .plugin · 1.80')),
-      resource('Standalone ELF', 'Put ps5-theme.elf in its own folder under /data/pldmgr/payloads/, import from USB, or use Payload Manager’s repository settings. Launch explicitly from a compatible loader.', savedDownload('ps5-theme.elf', 'Download .elf · 1.80') + link('/console/ps5/payload-manager.html', 'Open payload manager guide')),
-      resource('Recovery stop ELF', 'The author supplies ps5-theme-stop.elf for an unreachable manager. It stops the running program and leaves the applied look; it is not the Restore stock action.', savedDownload('ps5-theme-stop.elf', 'Download stop .elf · 1.80'))
-    ) + `<h3>Payload Manager repository</h3><p>In Payload Manager, open Settings &gt; Manage Sources and add:</p><pre class="guide-code"><code>https://raw.githubusercontent.com/Blaze414/ps5-theme/main/pldmgr/repository.json</code></pre>`) +
-    section('manager', 'Open the running theme manager', managerForm + steps([
-      ['Create a theme', 'Use the generated Themes home-screen tile or open the manager at your PS5’s address on port 8095. Select New theme and give it a name.'],
-      ['Add your artwork', 'Edit the theme, enable Background, and upload your picture. Save the theme, then choose Apply to console. The manager handles theme ZIP or folder imports; these are data for the running homebrew tool.'],
-      ['Return to the system look', 'Choose <strong>No theme / Restore stock</strong> in the manager before stopping the plugin, especially when changing game icons or fonts. Follow the project’s recovery instructions if the manager is unavailable.']
-    ])) +
-    section('sources', 'Release, requirements and recovery', sourceList([[release, 'PS5 Themes 1.80 release and publisher SHA-256 checksums'], [repo, 'Project setup, firmware limits and recovery documentation'], ['/console/ps5/transfer-tools.html', 'PS5 file-transfer tools']])), '#choose', 'Choose a route');
-  require('./playstation-nonmod-card-images.cjs').repairFiles(['console/ps5/themes.html']);
-  metadata('console/ps5/themes.html', ['PS5 themes', 'PS5 customization', 'PS5 Themes 1.80', 'etaHEN plugin', 'PS5 ELF', 'Payload Manager', '13.42', '13.60', 'Welcome hub', 'Appearance', '8095'], '/assets/console-theme-manager.js');
+    '', '/console/ps5/', 'Back to PS5 Hub');
 }
 module.exports = {build, buildPs4Themes};
 if (require.main === module) build();

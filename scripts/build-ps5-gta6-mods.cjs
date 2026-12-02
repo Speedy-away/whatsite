@@ -8,7 +8,7 @@ const hubDescription = 'Browse GTA VI mod menus, native PS5 cheat downloads for 
 
 function gameCard() {
   const {resource, link} = require('./build-console-guides.cjs');
-  return resource('GTA VI', 'Americas and Leonida mod menus for PS5. Downloads, previews and setup requirements.',
+  return resource('GTA VI', 'Americas and Leonida v0.4b1 Beta mod menus for PS5. Downloads, previews and setup requirements.',
     link(catalog.url, 'View mod menus'), catalog.cover, 'Grand Theft Auto VI artwork')
     .replace('<article ', '<article id="ps5-gta6-mods-card" ')
     .replace('data-search="', 'data-search="gta 6 mod menus gta 6 mods gta 6 hack gta 6 ps5 mod menu download grand theft auto vi ps5 mods gta 6 gta6 grand theft auto vi grand theft auto 6 americas leonida ');
@@ -37,7 +37,7 @@ function buildPage() {
   const files = require('../downloads/ps4-ps5/manifest.json').files;
   const renderer = require('./console-resource-renderer.cjs').createResourceRenderer({root, files});
   page(pageFile, 'GTA VI PS5 Mod Menus',
-    'Download Americas and Leonida mod menus for GTA 6 on PS5. View menu screenshots and check each package’s version and setup requirements.',
+    'Download Americas and Leonida v0.4b1 Beta mod menus for GTA 6 on PS5. View menu screenshots and check each package’s version and setup requirements.',
     catalog.cover, ps5nav,
     section('mod-menus', 'GTA VI mod menus', grid(...catalog.resources.map(renderer.card))) +
       catalog.resources.map(renderer.details).join('\n') +

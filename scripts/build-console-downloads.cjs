@@ -88,7 +88,7 @@ function buildConsoleDownloads(options = {}) {
       ])) + '</div>';
 
     const output = `console/${platform}/downloads.html`;
-    page(output, `${config.name} Console Downloads`,
+    page(output, platform === "ps5" ? "PS5 Downloads" : `${config.name} Console Downloads`,
       `Download ${config.name} apps, homebrew, mod files and payloads to console storage with native catalogues and the ezRemote console downloader.`,
       config.image, platform === 'ps4' ? ps4nav : ps5nav, content, '#files', `Browse ${config.name} files`);
     const file = path.join(root, output);

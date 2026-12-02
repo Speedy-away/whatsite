@@ -10,10 +10,10 @@
   <link rel="canonical" href="https://whatwhatboy.com/console/playstation-library/">
   <link rel="icon" href="/assets/images/logo.png">
   <script src="/assets/playstation-library-theme.js?v=1"></script>
-<link rel="stylesheet" href="/assets/playstation-library.css?v=12">
+<link rel="stylesheet" href="/assets/playstation-library.css?v=18">
   <script defer src="/languages/i18n.js?v=4"></script>
-  <script type="module" src="/assets/playstation-library.js?v=20261111-search"></script>
-<link rel="stylesheet" href="/assets/site-ads.css?v=3">
+  <script type="module" src="/assets/playstation-library.js?v=20261202-standalone"></script>
+<link rel="stylesheet" href="/assets/site-ads.css?v=8">
     <meta name="robots" content="index, follow">
     <meta name="keywords" content="PlayStation Game Library: PS2 to PS5, PSP &amp; Vita, WWBsgames PlayStation, PlayStation games by genre, PlayStation game downloads, PlayStation game package catalog, PS4 game region filter, PS5 game region filter, PS2 and PS3 game title IDs, PS Vita title IDs, PlayStation package version lookup, WWBsgames PlayStation library, PlayStation game genre filter, PlayStation game title ID search, PS2 game library, PS3 game library, PSP game library, PS Vita game library, PS2 game downloads, PS3 game downloads, PSP game downloads, PS Vita game downloads, WWB game library, WhatWhatBoy game library, PlayStation game catalog, PS4 game library, PS5 game library, PS4 game downloads, PS4 games downloads, download PS4 games, PS5 game downloads, PS5 games downloads, download PS5 games, PlayStation 4 game downloads, PlayStation 5 game downloads, PS4 game download links, PS5 game download links, PS4 PKG library, PS4 game PKG downloads, PS5 package links, PS4 DLC downloads, PS5 DLC downloads, PlayStation DLC, PS4 game updates, PS5 game updates, PlayStation title updates, PS4 FPKG fixes, CUSA title ID lookup, PPSA title ID lookup, PlayStation game regions, PS4 package firmware requirements, OnlyGames catalog, God of War III Remastered PS4, Bloodborne PS4, Astro Bot PS5, Black Ops 2 1.11 crash fix, PlayStation base game packages, PlayStation DLC catalog, PS4 CUSA package search, PS5 PPSA package search, PS2 SLUS title ID, PS2 SLES title ID, PS3 BLUS title ID, PS3 BLES title ID, PS3 NPUB title ID, PSP ULUS title ID, PS Vita PCSE title ID, PS Vita PCSB title ID, role playing game search, platforming games, turn based games, PlayStation 2, PS2, PS 2, PlayStation 5, PS5, PS 5, PlayStation Portable, PSP, whatwhatboy">
     <meta property="og:type" content="website">
@@ -42,7 +42,7 @@
       <a class="wordmark" href="/"><img class="wwb-games-logo" src="/assets/images/wwbsgames.svg" alt="WWBsgames" width="152" height="36"></a>
       <nav aria-label="PlayStation">
         <a href="/console/ps4/">PS4</a><a href="/console/ps5/">PS5</a>
-        <a class="back-link" href="/console/ps4/game-downloads.html">Downloads <span aria-hidden="true">↗</span></a>
+        <a class="back-link" id="library-downloads-link" href="/console/game-downloads/">Game downloads</a>
       </nav>
       <div class="library-controls">
         <span data-language-switcher data-language-first-visit></span>
@@ -54,18 +54,16 @@
     </div>
   </header>
   <main id="main-content" class="main-content wrap">
+<div class="site-ad-layout"><div class="site-ad-content">
     <section class="library-hero" aria-labelledby="library-title">
-      <div class="hero-copy">
-        <p class="kicker"><span aria-hidden="true"></span> WWB’s PlayStation collection</p>
-        <h1 id="library-title">PlayStation<br><em>Game Library</em></h1>
-        <p class="hero-note">Find games, updates, DLC and fixes. Check the title ID, region and firmware before you download.</p>
-        <a class="action primary" href="#catalog">Browse the library <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-label="Featured games">
-        <a href="?game=e976cc73314ef2f9" class="art-tile art-left" data-game="e976cc73314ef2f9" aria-label="Browse Bloodborne packages"><img src="/assets/images/playstation-library/bloodborne.webp" alt="" width="220" height="290"></a>
-        <a href="?game=d06a91f493c8561a" class="art-tile art-main" data-game="d06a91f493c8561a" aria-label="Browse God of War III Remastered packages"><img src="/assets/images/playstation-library/god-of-war-iii.webp" alt="" width="260" height="344" fetchpriority="high"></a>
-        <a href="?game=4c3996451f8ce0fa" class="art-tile art-right" data-game="4c3996451f8ce0fa" aria-label="Browse Astro Bot packages"><img src="/assets/images/playstation-library/astro-bot.png" alt="" width="220" height="290"></a>
-      </div>
+      <h1 id="library-title">PlayStation <em>Game Library</em></h1>
+      <p class="hero-note">Find games, updates, DLC and fixes. Check the title ID, region and firmware before you download.</p>
+      <nav class="platform-links" aria-label="Browse by platform">
+        <a href="/console/playstation-library/" data-library-platform="" aria-current="page">All platforms</a>
+        <a href="/console/playstation-library/ps5.html" data-library-platform="PS5">PS5</a><a href="/console/playstation-library/ps4.html" data-library-platform="PS4">PS4</a>
+        <a href="/console/playstation-library/ps3.html" data-library-platform="PS3">PS3</a><a href="/console/playstation-library/ps2.html" data-library-platform="PS2">PS2</a>
+        <a href="/console/playstation-library/psp.html" data-library-platform="PSP">PSP</a><a href="/console/playstation-library/ps-vita.html" data-library-platform="PS Vita">PS Vita</a>
+      </nav>
     </section>
     <section id="catalog" class="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
@@ -79,7 +77,15 @@
         <label>Region<select id="region" name="region"><option value="">All regions</option></select></label>
         <label>Package<select id="kind" name="kind"><option value="">All packages</option><option value="base">Base game</option><option value="update">Update</option><option value="dlc">DLC</option><option value="bundle">Bundle</option><option value="fix">Fix</option><option value="patch">Patch</option><option value="other">Other</option></select></label>
         <label>Sort<select id="sort" name="sort"><option value="recent">Latest listed dates</option><option value="az">Title: A to Z</option><option value="za">Title: Z to A</option><option value="count">Most links</option><option value="largest">Largest listed size</option><option value="smallest">Smallest listed size</option></select></label>
+        <div class="format-controls">
+          <label>Format<select id="format" name="format"><option value="">All formats</option></select></label>
+          <div id="format-quick-filters" class="format-quick-filters" role="group" aria-label="Quick format filters"></div>
+        </div>
       </form>
+      <section class="release-shelf" id="recent-releases" aria-labelledby="release-title" hidden>
+        <h3 id="release-title">Recent releases</h3>
+        <div id="release-results" class="cover-grid"></div>
+      </section>
       <div class="results-bar">
         <p id="results-count" role="status" aria-atomic="true">Loading the catalog…</p>
         <div><button type="button" class="text-button" id="clear-filters" hidden>Clear filters</button>
@@ -90,11 +96,19 @@
       <div class="more-row"><button type="button" class="action secondary" id="more-results" hidden>Show more games <span aria-hidden="true">↓</span></button></div>
       <noscript><p>Enable JavaScript to search this library, or <a href="https://onlygames.pages.dev/">browse the original catalog</a>.</p></noscript>
     </section>
-<!-- BEGIN SITE AD -->
-<aside class="site-ad" id="page-advertisement" aria-label="Advertisement"><div class="container"><div class="site-ad-panel"><span class="site-ad-label">Advertisement</span><div class="site-ad-stage"><div id="container-fd0a4dcec74a63f4d2662af5273f9d5b"></div><script async="async" data-cfasync="false" src="https://aloudalimonyexplosion.com/fd0a4dcec74a63f4d2662af5273f9d5b/invoke.js"></script><p class="site-ad-empty" hidden>Ad unavailable.</p></div></div></div></aside>
-<!-- END SITE AD -->
 
-  </main>
+
+</div>
+<!-- BEGIN SITE AD -->
+<aside class="site-ad" id="page-advertisement" aria-label="Advertisement">
+<div class="site-ad-panel"><span class="site-ad-label">Advertisement</span>
+<a class="site-ad-sponsored" href="https://araplhn.org/4/ac85b864baf2e2322b99cd2ad051fbc2" target="_blank" rel="sponsored noopener noreferrer">Sponsored link</a>
+<div class="site-ad-stage"><div id="container-fd0a4dcec74a63f4d2662af5273f9d5b"></div>
+<script async="async" data-cfasync="false" src="https://bauval.org/21/fd0a4dcec74a63f4d2662af5273f9d5b"></script>
+</div></div></aside>
+<!-- END SITE AD -->
+</div>
+</main>
   <footer class="library-footer wrap">
     <div><strong>WhatWhatBoy</strong><p>Catalog sources include <a href="https://onlygames.pages.dev/" rel="noreferrer">OnlyGames</a>, <a href="https://dlpsgame.com/" rel="noreferrer">DLPSGame</a>, <a href="https://downloadgamepsp.org/" rel="noreferrer">DownloadGamePSP</a> and the WWB PS4 guides. Download files are served by the listed hosts.</p></div>
     <nav aria-label="Download guides and game libraries">
@@ -103,10 +117,6 @@
     </nav>
     <button type="button" class="text-button" data-language-picker hidden>Choose your language</button>
   </footer>
-  <dialog id="game-dialog" class="library-dialog" aria-labelledby="game-title">
-    <form method="dialog" class="close-dialog"><button type="submit" aria-label="Close game details" autofocus>×</button></form>
-    <div id="game-detail"></div>
-  </dialog>
   <dialog id="help-dialog" class="library-dialog help-dialog" aria-labelledby="help-title">
     <form method="dialog" class="close-dialog"><button type="submit" aria-label="Close download help" autofocus>×</button></form>
     <h2 id="help-title">Download help</h2>

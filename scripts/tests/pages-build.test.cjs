@@ -191,6 +191,12 @@ test('Pages publishes exact-revision routes for offloaded legacy library details
     assert.equal(JSON.parse(fs.readFileSync(path.join(output, index), 'utf8')).legacyDetails['00'], rawURL(legacy, revision));
     assert.ok(fs.existsSync(path.join(output, modern)));
     assert.ok(!fs.existsSync(path.join(output, legacy)));
+    sizes.set(modern, LIMIT);
+    const constrained = path.join(root, 'constrained');
+    build({root, output: constrained, names, sizes, revision});
+    const details = JSON.parse(fs.readFileSync(path.join(constrained, index), 'utf8'));
+    assert.equal(details.modernDetails['00'], rawURL(modern, revision));
+    assert.equal(details.legacyDetails['00'], rawURL(legacy, revision));
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
   }
@@ -225,7 +231,7 @@ test('Pages can offload build records while retaining linked docs and delivery d
 test('deployment link verification follows HTML base paths and decodes quoted filenames', () => {
  const root=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pages-link-base-'));
  try {
-  const files={'pages-build.json':JSON.stringify({bytes:100}),'pages-download-map.json':'{}','games/test/index.html':'<base href="/games/test/"><script src="../../script.js"></script><a href="/downloads/What&#39;s%20new.txt">Readme</a>','script.js':'// kept',"downloads/What's new.txt":'Original notes'};
+  const files={'pages-build.json':JSON.stringify({bytes:LIMIT+1,plannedBytes:LIMIT}),'pages-download-map.json':'{}','games/test/index.html':'<base href="/games/test/"><script src="../../script.js"></script><a href="/downloads/What&#39;s%20new.txt">Readme</a>','script.js':'// kept',"downloads/What's new.txt":'Original notes'};
   for(const[name,value]of Object.entries(files)){const target=path.join(root,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,value);}
   const result=require('node:child_process').execFileSync(process.execPath,[path.resolve(__dirname,'../verify-pages-build.cjs'),root],{encoding:'utf8'});
   assert.equal(JSON.parse(result).issues,0);

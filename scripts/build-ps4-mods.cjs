@@ -49,6 +49,7 @@ const image='/assets/images/ps4-gta5/oxagon.png';
 const rdr2image='/assets/images/ps4-rdr2/north.png';
 const rdr2menus=[
  {name:'Scooby',resourceId:'rdr2-scooby',url:'https://scoobymenu.cc/console/products/rdr2/',downloadsRendered:true,showVersion:true},
+ {name:'Tuberculosis Mods',resourceId:'rdr2-tuberculosis-mods',url:imported.forGame('rdr2').find(item=>item.id==='rdr2-tuberculosis-mods').downloads[0].url,downloadsRendered:true,showVersion:true},
  {name:'ACE-HIGH',resourceId:'rdr2-ace-high-v1-1',url:imported.forGame('rdr2').find(item=>item.id==='rdr2-ace-high-v1-1').downloads[0].url,downloadsRendered:true,showVersion:true},
  {name:'North',image:'north.png',url:'https://www.mediafire.com/file/25tajv70j2bocmu/NorthBeta011.rar/file',downloadsRendered:true},
  {name:'Oyster',resourceId:'rdr2-oyster',url:imported.forGame('rdr2').find(item=>item.id==='rdr2-oyster').downloads[0].url,downloadsRendered:true},

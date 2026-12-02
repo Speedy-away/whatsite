@@ -33,7 +33,9 @@ function walk(directory) {
   }
 }
 walk(root);
-if (bytes >= 1_000_000_000 || report.bytes > LIMIT) failures.push('Pages artifact exceeds size budget');
+// The 900 MiB plan leaves room for link rewriting. Check the measured
+// artifact against the hard limit after those URLs have been expanded.
+if (report.plannedBytes > LIMIT || bytes >= 1_000_000_000) failures.push('Pages artifact exceeds size budget');
 for (const url of Object.values(mapping)) if (!upstream.has(url) && !/^https:\/\/raw\.githubusercontent\.com\/Speedy-away\/whatsite\/(?:main|[a-f0-9]{40})\//.test(url)) failures.push('Unexpected download origin');
 for (const failure of failures.slice(0, 30)) console.error(failure);
 console.log(JSON.stringify({bytes, pages, links, offloadedFiles:Object.keys(mapping).length, issues:failures.length}));

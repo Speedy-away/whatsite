@@ -175,26 +175,36 @@
       "platforms": [
         "ps5"
       ],
-      "version": "v0.1 beta · supplied preview",
+      "version": "v0.4b1 Beta",
       "images": [
         {
-          "original": "/assets/images/ps5-gta6/leonida-user-preview.png",
-          "caption": "Leonida Mod Menu preview"
+          "original": "/assets/images/ps5-gta6/leonida-v0.4b1-beta.png",
+          "caption": "Leonida v0.4b1 Beta main menu for GTA VI, credited to AlexZero."
         }
       ],
       "screenshotPopup": true,
       "source": {
-        "postUrl": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
-        "capturedAt": "2026-11-29",
-        "captureFile": "docs/sources/gta6/leonida.json",
+        "postUrl": "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
+        "capturedAt": "2026-12-02",
+        "captureFile": "docs/sources/gta6/leonida-v0.4b1-beta.json",
         "originalDownloadUrls": [
+          "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
           "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file"
         ]
       },
       "downloads": [
         {
+          "id": "ps5-gta6-leonida-v04b1-beta",
+          "label": "Download v0.4b1 Beta",
+          "filename": "Leonida_v0.4b1_Beta.zip",
+          "url": "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
+          "distribution": "include",
+          "bytes": 21518352,
+          "sha256": "8fff6655762f106374638ad7fa9f2ff014b30c65ccd620577f2ba48d3273ec44"
+        },
+        {
           "id": "ps5-gta6-leonida-archive",
-          "label": "Download",
+          "label": "Download earlier Leonida build",
           "filename": "GTA_VI_Menu_LeonidaLoader.rar",
           "url": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
           "distribution": "include",
@@ -204,12 +214,13 @@
       ],
       "relatedLinks": [
         {
-          "url": "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file",
+          "url": "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
           "label": "MediaFire source"
         }
       ],
       "guideLabel": "Setup & requirements",
       "tags": [
+        "v0.4b1 Beta",
         "GTA 6 mod menus",
         "GTA 6 mods",
         "PS5",
@@ -221,11 +232,14 @@
         "PS5 mod menu download"
       ],
       "keywords": [
+        "Leonida v0.4b1 Beta",
+        "Leonida v0.4b1 Beta GTA 6 PS5",
+        "Leonida v0.4b1 Beta download",
+        "Leonida_v0.4b1_Beta.zip",
         "Leonida Mod Menu",
         "Leonida Mod Menu PS5",
         "Leonida Mod Menu GTA VI",
         "Leonida Mod Menu GTA 6 download",
-        "GTA_VI_Menu_LeonidaLoader.rar",
         "Leonida GTA 6 PS5 mod menu",
         "Leonida Grand Theft Auto VI menu",
         "Leonida PS5 menu download",
@@ -233,6 +247,10 @@
         "Leonida PS5 setup requirements"
       ],
       "searchKeywords": [
+        "Leonida v0.4b1 Beta",
+        "Leonida v0.4b1 Beta GTA 6 PS5",
+        "Leonida v0.4b1 Beta download",
+        "Leonida_v0.4b1_Beta.zip",
         "GTA 6 mod menus",
         "GTA 6 mods",
         "GTA 6 hack",
@@ -241,7 +259,6 @@
         "Leonida Mod Menu PS5 download",
         "Leonida Mod Menu GTA VI mod menu",
         "Leonida Mod Menu GTA 6 PS5",
-        "GTA_VI_Menu_LeonidaLoader.rar",
         "Leonida Mod Menu",
         "Leonida Mod Menu PS5",
         "Leonida Mod Menu GTA VI",
@@ -254,28 +271,28 @@
       ],
       "controls": [],
       "videos": [],
-      "description": "Debug, teleport, player-model, vehicle and world menu categories shown in the supplied preview.",
-      "compatibilityText": "Exact firmware, game update, title ID and loading requirements are not specified in the archive.",
+      "description": "Leonida v0.4b1 Beta by AlexZero. The supplied screenshot shows player, vehicle, teleport, weapon and world menus.",
+      "compatibilityText": "PS5 · Exact supported firmware, game update and title ID have not been verified for this release.",
       "gameVersions": [],
       "titleIds": [],
       "featureTags": [
         "PS5",
         "GTA VI",
         "Leonida",
-        "v0.1 beta preview",
-        "ELF loader",
-        "AlexZero"
+        "v0.4b1 Beta",
+        "AlexZero",
+        "Mod menu"
       ],
       "guideBlocks": [
         {
           "type": "paragraph",
-          "title": "Archive contents",
-          "text": "The original RAR contains LeonidaLoader.elf, ps5debug-NG_v1.3.2.elf and an empty credit text file thanking AlexZero. Both ELF files are preserved together in the download."
+          "title": "Leonida v0.4b1 Beta",
+          "text": "The ZIP contains the versioned Leonida loader, a language file, and changelog, configuration and translation documents. The supplied screenshot identifies v0.4b1 and credits AlexZero."
         },
         {
           "type": "paragraph",
-          "title": "Version and compatibility",
-          "text": "The supplied screenshot shows v0.1 beta and credits AlexZero. The archive does not provide written firmware, title-ID, game-update or loading-order requirements. Its compatibility is not inferred from the separate Americas package."
+          "title": "Earlier release",
+          "text": "The earlier RAR remains available as a separate download. Its supplied screenshot showed v0.1 beta."
         }
       ]
     }

@@ -4,9 +4,10 @@ function buildPs5Software() {
   const path = require('node:path');
   const {page, section, grid, resource, note, steps, ext, link, sourceList, esc, ps5nav: nav} = require('./build-console-guides.cjs');
   const expansion = require('../docs/expansion-ps4-ps5.json').platforms.ps5;
-  const extraCards = cards => cards.map(item => resource(
+  const downloadButton = (url, label) => `<a class="btn btn-primary" href="${esc(url)}" download>${esc(label)}</a>`;
+  const extraCards = (cards, renderDownload = (url, label) => ext(url, esc(label))) => cards.map(item => resource(
     esc(item.title), item.description,
-    item.downloads.map(download => ext(download.url, esc(download.label))).join('') + ext(item.source, 'Setup & requirements'),
+    item.downloads.map(download => renderDownload(download.url, download.label)).join('') + ext(item.source, 'Setup & requirements'),
     item.image
   ));
   const imageFile = path.join(__dirname, '../docs/console-software-images.json');
@@ -49,24 +50,24 @@ function buildPs5Software() {
     'PS5 apps and stores including Playden, ProsperoStore, Orbit, Payload Manager, FFplay, PKGInstall and Garlic SaveMgr. Find file clients on the Transfer Tools page.',
     image('playden'),
     nav,
-    require('./console-store-cards.cjs').storeIntro('ps5') + intro('ps5') + require('./console-store-cards.cjs').storeCards('ps5') + section('apps', 'Apps & homebrew stores', grid(
+    section('apps', 'Apps & homebrew stores', grid(
       resource(
         'PlaydenPS5',
         'Run supported Windows games from your Steam library or local game folders on the PS5 using Wine, without installing Linux. Experimental; game compatibility varies.',
-        archivedRelease('/console/ps5/downloads.html?file=ps5-036a862b2f14-playden-ps5-0-8-0-zip#files', 'https://github.com/leolobato/playden-ps5/releases') + ext('https://github.com/leolobato/playden-ps5', 'Setup & requirements'),
+        downloadButton('https://github.com/leolobato/playden-ps5/releases/download/v0.8.0/playden-ps5-0.8.0.zip', 'Download ZIP') + ext('https://github.com/leolobato/playden-ps5/releases', 'All releases') + ext('https://github.com/leolobato/playden-ps5', 'Setup & requirements'),
         image('playden')
       ),
       resource(
         'ProsperoStore',
         'Native PS5 app for the homebrew catalog. Browse project requirements before installing the store.',
-        archivedRelease('/console/ps5/downloads.html?file=ps5-ddcf24160dd6-ppsa99000-zip#files', 'https://github.com/darkxex/ProsperoStore/releases') + ext('https://homebrew.page/', 'Homebrew catalog'),
+        downloadButton('https://github.com/darkxex/ProsperoStore/releases/download/v1.000.116/PPSA99000.zip', 'Download ZIP') + ext('https://github.com/darkxex/ProsperoStore/releases', 'All releases') + ext('https://homebrew.page/', 'Homebrew catalog'),
         image('prosperostore')
       ),
       require('./console-game-directories.cjs').orbitStoreCard(),
       resource(
         'PS5 Payload Manager · v0.6.3',
         'Load the pinned ELF through your compatible homebrew environment, then open its dashboard on port 8084. Import and launch payloads with explicit actions inside the manager.',
-        link('/console/ps5/payload-manager.html', 'Open payload manager') + expansion.apps.find(item => item.id === 'payload-manager').downloads.map(download => ext(download.url, esc(download.label))).join('') + ext('https://github.com/itsPLK/ps5-payload-manager/tree/v0.6.3', 'Pinned setup & source'),
+        expansion.apps.find(item => item.id === 'payload-manager').downloads.map(download => downloadButton(download.url, download.label)).join('') + link('/console/ps5/payload-manager.html', 'Open payload manager') + ext('https://github.com/itsPLK/ps5-payload-manager/tree/v0.6.3', 'Pinned setup & source'),
         '/assets/images/expansion-ps4-ps5/payload-manager.png'
       ),
       resource(
@@ -75,15 +76,15 @@ function buildPs5Software() {
         link('/console/ps5/site-launcher.html', 'Get site shortcut'),
         '/console/ps5/site-launcher-assets/icon0.png'
       ),
-      ...extraCards(expansion.apps.filter(item => !transferAppIds.has(item.id) && item.id !== 'payload-manager'))
-    )) + section('install', 'Install Orbit from the ELF payload', steps([
+      ...extraCards(expansion.apps.filter(item => !transferAppIds.has(item.id) && item.id !== 'payload-manager'), downloadButton)
+    )) + require('./console-store-cards.cjs').storeCards('ps5') + require('./console-store-cards.cjs').storeIntro('ps5') + intro('ps5') + section('install', 'Install Orbit from the ELF payload', steps([
       ['Download orbit_store.elf', 'Use the 1.8.1 link above for the release supplied with this guide.'],
       ['Start your jailbreak and loader', 'Use an already working homebrew environment and the ELF loader required by that Orbit release.'],
       ['Send and run the ELF', 'Use your payload manager or supported upload tool. Let the installer finish and check the PS5 home screen for the Orbit tile.'],
       ['Open the installed app', 'Use content you own or have permission to download. Read the release’s setup guide for storage, downloads and installation behavior.']
     ]) + `<div class="guide-links">${ext('https://github.com/saawant12/orbit-store-ps5', 'Orbit setup documentation')}</div>`) +
     section('playden', 'Playden requirements', note('<p>Playden’s project tests on firmware 13.60 and requires kstuff, ShadowMountPlus and an ELF loader. Installation also needs a supported transfer service. It uses a separate runtime kit and does not promise compatibility with every Windows game.</p><p>Back up Steam Cloud saves before testing: Playden can upload saves. Games with anti-cheat and online multiplayer are not supported by the documented setup.</p>') + sourceList([['https://github.com/leolobato/playden-ps5', 'Playden installation and limitations']])) + related(),
-    '#selected-apps',
+    '#apps',
     'Browse apps'
   );
   page(

@@ -27,7 +27,7 @@
   "targetedChecks": "Two separately labelled required Download buttons in v3.25; no selector implying alternatives. Both mirrors and F: originals match size/SHA-256. Older Spectrum, Nware, Mags Apex and original download URLs preserved. Unique anchors, keywords, social/structured metadata, directory search and sitemap verified.",
   "browser": "Verified both required links in v3.25 and the Load both files guide popup.",
   "payloadExecuted": false,
-  "published": false,
+  "published": true,
   "seoUpdate": {
     "date": "2026-11-28",
     "keywordPhrases": 24,
@@ -45,7 +45,68 @@
     ],
     "status": "Expanded PS4 / PlayStation 4, Apex / Apex Legends, v3.25, ImGui/main SPRX, exact filenames, download/setup and load-both search terms. Card tags, page metadata, social/schema keywords and menu directory regenerated; canonical sitemap dates checked.",
     "verification": "32 focused metadata/search/deployment tests passed; both required downloads and hashes, load-both text, old Spectrum and Nware, card search, structured keywords and unique sitemap entries verified.",
-    "published": false,
-    "publicationStatus": "User authorized push; preparing commit."
+    "published": true,
+    "publicationStatus": "Published and verified live."
+  },
+  "publicationStatus": "Published and verified live.",
+  "repositoryCommit": "61fd9a4cfe7d41a50f76f67f9c10ad808c4466fe",
+  "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46151233846",
+  "live": {
+    "checkedAt": "2026-11-28T13:52:23.709Z",
+    "repositoryCommit": "61fd9a4cfe7d41a50f76f67f9c10ad808c4466fe",
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46151233846",
+    "status": "success",
+    "routes": [
+      {
+        "url": "https://whatwhatboy.com/console/mods/ps4/apex-legends/",
+        "status": 200,
+        "bytes": 51449
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/61fd9a4cfe7d41a50f76f67f9c10ad808c4466fe/downloads/ps4/apex-legends/spectrum-3-25/d64d9362bd9a/Spectrum_Apex_ImGui.sprx",
+        "status": 200,
+        "bytes": 3070656
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/61fd9a4cfe7d41a50f76f67f9c10ad808c4466fe/downloads/ps4/apex-legends/spectrum-3-25/1179e5d4ec87/Spectrum_Apex.sprx",
+        "status": 200,
+        "bytes": 483104
+      },
+      {
+        "url": "https://whatwhatboy.com/console/mods/ps4/menus.html",
+        "status": 200,
+        "bytes": 1649388
+      },
+      {
+        "url": "https://whatwhatboy.com/sitemap.xml",
+        "status": 200,
+        "bytes": 69434
+      }
+    ],
+    "files": [
+      {
+        "name": "Spectrum_Apex_ImGui.sprx",
+        "bytes": 3070656,
+        "sha256": "d64d9362bd9aa66a711c3239aa9d33c16b1af1fde576568b6dfa1d4393e8554e"
+      },
+      {
+        "name": "Spectrum_Apex.sprx",
+        "bytes": 483104,
+        "sha256": "1179e5d4ec87b73f0be0ca202c052276e9c02bbd535bdb2bc56a22f416deb80c"
+      }
+    ],
+    "tags": [
+      "PS4",
+      "Apex Legends",
+      "Game 3.25",
+      "SPRX",
+      "Spectrum Apex",
+      "ImGui",
+      "Both files required",
+      "Load both files",
+      "Mod menu",
+      "PlayStation 4"
+    ],
+    "verification": "Spectrum_Apex is live once under v3.25, with two required download buttons, explicit load-both text and guide, exact filename/size/SHA-256 matches for both files, updated tags/keywords/schema/directory/sitemap, and preserved older Spectrum and Nware."
   }
 }

@@ -26,6 +26,6 @@ function storeCard(platform,id,options={}){
 function storeCards(platform,{exclude=[],hideCompatibilityFor=[]}={}){
   const items=resources(platform).filter(item=>!exclude.includes(item.id));if(!items.length)return '';
   const audit=downloadAudit();
-  return `<section class="section" id="selected-apps"><div class="container"><div class="section-header"><h2 class="section-title">More ${platform.toUpperCase()} apps & utilities</h2><p class="section-subtitle">Publisher builds with their actual package or complete app-bundle format. Downloading, extracting and installing remain separate actions.</p></div><div class="games-grid">${items.map(item=>renderStoreCard(platform,item,audit,{hideCompatibility:hideCompatibilityFor.includes(item.id)})).join('')}</div></div></section>`;
+  return `<section class="section" id="selected-apps"><div class="container"><div class="section-header"><h2 class="section-title">More ${platform.toUpperCase()} apps & utilities</h2>${platform === "ps4" ? '<p class="section-subtitle">Publisher builds with their actual package or complete app-bundle format. Downloading, extracting and installing remain separate actions.</p>' : ""}</div><div class="games-grid">${items.map(item=>renderStoreCard(platform,item,audit,{hideCompatibility:hideCompatibilityFor.includes(item.id)})).join('')}</div></div></section>`;
 }
 module.exports={storeIntro,storeCard,storeCards,resources};

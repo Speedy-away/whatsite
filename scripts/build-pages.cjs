@@ -12,6 +12,7 @@ const libraryArtwork = new Set([
   'bloodborne.webp', 'god-of-war-iii.webp', 'astro-bot.png'
 ].map(name => 'assets/images/playstation-library/' + name).concat('assets/images/wwbsgames.svg'));
 const legacyLibraryShard = /^assets\/playstation-library\/legacy\/([a-f0-9]{2})\.json$/;
+const modernLibraryShard = /^assets\/playstation-library\/([a-f0-9]{2})\.json$/;
 const siteDownloads = new Set([
   'downloads/ps4/BO3/both/MatrixMenusPS4.rar',
   'downloads/ps4-ps5/aw-matrixmods/MatrixMenusPS4.rar',
@@ -82,12 +83,13 @@ function plan(root = ROOT, names, revision = 'main', sizes, reservedBytes = 0, p
   let bytes = reservedBytes + files.reduce((sum, f) => sum + f.bytes, 0);
   const candidates = files.filter(f =>
     (f.name.startsWith('downloads/') && !protectedFiles.has(f.name) && !siteDownloads.has(f.name) && !/\.(?:html|js|mjs|css|json|wasm|txt|md|xml|ini|cfg|conf|lua|gsc|csc|c|cc|cpp|h|hpp|py|ps1|sh|bat|cmd|ct|cht|csv|tsv|yml|yaml|toml|svg|png|jpe?g|webp|gif|avif|ico)$/i.test(f.name)) ||
-    legacyLibraryShard.test(f.name) ||
+    legacyLibraryShard.test(f.name) || modernLibraryShard.test(f.name) ||
     isBuildRecord(f.name) ||
     /^scooby\/(?:FSL\/)?WINMM\.dll$/i.test(f.name) ||
     (/^assets\/images\/.+\.(?:png|jpe?g|webp|gif|avif|svg|ico)$/i.test(f.name) && !libraryArtwork.has(f.name) && !f.name.startsWith('assets/images/transfer-guides/') && f.name !== 'assets/images/expansion-ps4-ps5/ps5-ezremote.jpg') ||
     /^hosts\/runtime\/karo-[^/]+\/web\/.+\.(?:bin|elf|bz2|zip)$/i.test(f.name)
-  ).sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name));
+  ).sort((a, b) => Number(modernLibraryShard.test(a.name)) - Number(modernLibraryShard.test(b.name)) ||
+    b.bytes - a.bytes || a.name.localeCompare(b.name));
   const offloaded = sourceLinks(root);
   for (const file of files) if (offloaded.has(file.name)) bytes -= file.bytes;
   for (const file of candidates) {
@@ -96,7 +98,7 @@ function plan(root = ROOT, names, revision = 'main', sizes, reservedBytes = 0, p
     offloaded.set(file.name, rawURL(file.name, revision));
     bytes -= file.bytes;
   }
-  if (bytes > LIMIT) throw Error('Required Pages files exceed the 900 MiB deployment budget');
+  if (bytes > LIMIT) throw Error(`Required Pages files exceed the 900 MiB deployment budget by ${bytes - LIMIT} bytes`);
   return {files, offloaded, bytes, protectedFiles};
 }
 function rewriter(offloaded) {
@@ -133,10 +135,11 @@ function build({root = ROOT, output = path.join(ROOT, 'tmp/pages-build'), revisi
   if(sparse&&hasLocales)materializeLocaleSources(root);
   const localization=hasLocales?require('./build-localized-pages.cjs'):null;
   const localizedContext=localization?localization.load(root):null;
-  const addAds = (source, name) => publishAds(name, source);
+  const standaloneGame = name => /^console\/playstation-library\/games\/[a-f0-9]{2}\/[a-f0-9]{16}\.html$/.test(name);
+  const addAds = (source, name) => standaloneGame(name) ? source : publishAds(name, source);
   const {apply: addConsoleDownloadNav} = require('./console-download-navigation.cjs');
   const siteShell = require('./site-shell.cjs').create(root);
-  const prepare = (source, name) => addConsoleDownloadNav(name, siteShell(name, source))
+  const prepare = (source, name) => (standaloneGame(name) ? source : addConsoleDownloadNav(name, siteShell(name, source)))
     .replaceAll('href="/assets/catalog-layout.css?v=1"', 'href="/assets/catalog-layout.css?v=2"');
   const estimatedLocales=localization?localization.generate({root,context:localizedContext,estimate:true,prepare,rewrite:addAds}):{bytes:0};
   const reservedBytes = Math.max(0, estimatedLocales.bytes);
@@ -152,6 +155,10 @@ function build({root = ROOT, output = path.join(ROOT, 'tmp/pages-build'), revisi
     const shard = legacyLibraryShard.exec(name);
     return shard ? [[shard[1], url]] : [];
   }));
+  const modernDetails = Object.fromEntries([...result.offloaded].flatMap(([name, url]) => {
+    const shard = modernLibraryShard.exec(name);
+    return shard ? [[shard[1], url]] : [];
+  }));
   const runtimeFiles = Object.fromEntries([...result.offloaded].filter(([name]) => name.startsWith('hosts/runtime/')).map(([name, url]) => ['/' + name, url]));
   for (const {name} of result.files) {
     if (result.offloaded.has(name)) continue;
@@ -163,8 +170,8 @@ function build({root = ROOT, output = path.join(ROOT, 'tmp/pages-build'), revisi
       if(name.endsWith('.html')&&!name.startsWith('hosts/runtime/'))source=require('./canonical-host-links.cjs').apply(source);
       if(name.endsWith('.html'))source=require('./source-download-notes.cjs').annotate(source,name,deliveryEntries);
       let content = rewrite(source, name);
-      if (name === 'assets/playstation-library/index.json' && Object.keys(legacyDetails).length) {
-        content = JSON.stringify({...JSON.parse(content), legacyDetails});
+      if (name === 'assets/playstation-library/index.json' && (Object.keys(legacyDetails).length || Object.keys(modernDetails).length)) {
+        content = JSON.stringify({...JSON.parse(content), legacyDetails, modernDetails});
       }
       if (/^hosts\/runtime\/karo-[^/]+\/web\/.+\.html$/i.test(name) && Object.keys(runtimeFiles).length) {
         const adapter = '<script src="/pages-runtime-map.js"></script><script src="/assets/pages-runtime-files.js"></script>';
@@ -182,7 +189,7 @@ function build({root = ROOT, output = path.join(ROOT, 'tmp/pages-build'), revisi
   const errorPage = path.join(output, '404.html');
   fs.appendFileSync(errorPage, fallback);
   const localized=localization?localization.generate({root,output,rewrite,prepare,context:localizedContext}):{pages:0,bytes:0};
-  const report = {revision, bytes: result.bytes-reservedBytes+localized.bytes, budget: LIMIT, hostedFiles: result.files.filter(file => !result.offloaded.has(file.name)).length+localized.pages, repositoryFiles: result.offloaded.size, protectedNativeFiles: result.protectedFiles.size,localized};
+  const report = {revision, bytes: result.bytes-reservedBytes+localized.bytes, plannedBytes: result.bytes, budget: LIMIT, hostedFiles: result.files.filter(file => !result.offloaded.has(file.name)).length+localized.pages, repositoryFiles: result.offloaded.size, protectedNativeFiles: result.protectedFiles.size,localized};
   fs.writeFileSync(path.join(output, 'pages-build.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
   return report;

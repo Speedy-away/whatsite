@@ -17,7 +17,7 @@ function apply(file,html){
  const setup=cards.filter(card=>/href="\/console\/ps[45]\/(?:jailbreaks|y2jb)\.html/.test(card));
  const group=(id,title,cards)=>cards.length?`<div class="console-hub-group" id="${id}"><p class="console-hub-group-label">${title}</p><div class="games-grid console-hub-library">${cards.join('\n')}</div></div>`:'';
  const gameRoutes = [platform === 'ps4' ? '/console/mods/ps4/' : '/console/ps5/mods.html',
-  `/console/${platform}/save-tools.html`, '/console/ps4/game-downloads.html', '/console/ps4/game-patches.html'];
+  `/console/${platform}/save-tools.html`, `/console/${platform}/game-downloads.html`, '/console/ps4/game-patches.html'];
  const gameOrder = card => gameRoutes.findIndex(route => card.includes(`href="${route}"`) || card.includes(`href="${route}#`));
  const resources = cards.filter(card => !setup.includes(card));
  const isApps = card => card.includes(`href="/console/${platform}/apps.html"`);

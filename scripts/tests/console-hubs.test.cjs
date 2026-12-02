@@ -48,7 +48,7 @@ test('PS5 hub rebuilds keep the chosen covers when the category artwork changes'
   const {ps5HubSections} = require('../build-console-guides.cjs');
   const file = 'console/ps5/index.html';
   const covers = {
-    '/console/ps4/game-downloads.html': ['god-of-war-iii.webp', 'astro-bot.png'],
+    '/console/ps5/game-downloads.html': ['god-of-war-iii.webp', 'astro-bot.png'],
     '/console/ps5/apps.html': ['prosperostore.png', 'playden.jpg', 'orbit.jpg'],
     '/console/ps5/save-tools.html': ['ps5-saved-data-official.jpg']
   };

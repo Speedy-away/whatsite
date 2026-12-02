@@ -1,11 +1,16 @@
 import {extraSearchTerms, matchesSearchTerm} from './game-library-search.mjs?v=1';
+import {fileFormats, formatLabels, matchesFormat, regionKey} from './playstation-library-formats.mjs?v=1';
 const $ = id => document.getElementById(id);
-const root = new URL('./', document.querySelector('link[rel="canonical"]').href).pathname;
+const root = '/console/playstation-library/';
+if (location.pathname.startsWith(root + 'games/')) import('./playstation-library-theme.js?v=1');
 const locale = document.documentElement.lang;
 const dataRoot = '/assets/playstation-library/';
 const pageSize = 24;
 const order = ['base', 'bundle', 'update', 'dlc', 'fix', 'patch', 'other'];
-const messages = Object.fromEntries([...$('library-copy').content.querySelectorAll('[data-message]')]
+const copyTemplate = $('library-copy') || new DOMParser().parseFromString(
+  await fetch(root + 'game.html').then(response => response.text()), 'text/html'
+).getElementById('library-copy');
+const messages = Object.fromEntries([...copyTemplate.content.querySelectorAll('[data-message]')]
   .map(node => [node.dataset.message, node.textContent]));
 const msg = (key, values = {}) => messages[key].replace(/\{([a-z]+)\}/g, (token, name) => values[name] ?? token);
 const labels = Object.fromEntries(order.map(kind => [kind, msg('kind-' + kind)]));
@@ -32,16 +37,23 @@ function searchText(game) {
     game.platform === 'PSP' ? 'PlayStation Portable PPSSPP' : 'PlayStation Vita PSVita';
   return normalize([title, numbered, roman, blackOps && `BO${blackOps} BO ${blackOps}`,
     gta && `GTA${gta} GTA ${gta} GTA ${romanNumerals[gta]}`, game.platform, platform,
-    ...(game.titleIds || []), ...(game.genres || []), extraSearchTerms(game.name, game.genres), game.source].filter(Boolean).join(' '));
+    ...(game.titleIds || []), ...(game.genres || []), 'files', /^PS[45]$/.test(game.platform) && 'PKG',
+    extraSearchTerms(game.name, game.genres), game.source].filter(Boolean).join(' '));
 }
-const regionKey = value => ({US: 'USA', EU: 'EUR'}[value] || value || 'Unspecified');
+
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const label = (key, values) => esc(msg(key, values));
 const countLabel = (key, count) => msg(key, {count: fmt.format(count)});
 const option = (value, text = value) => new Option(text, value);
 const regionOption = value => option(value, value === 'Unspecified' ? msg('unspecified') : value);
 const query = () => new URLSearchParams(location.search);
-const gameUrl = id => root + '?game=' + encodeURIComponent(id);
+const platformPages = {PS2: 'ps2.html', PS3: 'ps3.html', PS4: 'ps4.html', PS5: 'ps5.html', PSP: 'psp.html', 'PS Vita': 'ps-vita.html'};
+const gameUrl = (id, filters = new URLSearchParams(), slug) => {
+  const params = new URLSearchParams(filters);
+  params.delete('game');
+  const path = slug || 'games/' + id.slice(0, 2) + '/' + id;
+  return root + path + '.html' + (params.size ? '?' + params : '');
+};
 const transferUrl = (id, file) => root + 'download.html?game=' + encodeURIComponent(id) + '&file=' + encodeURIComponent(file);
 const isSuperPSX = g => g.source === 'SuperPSX';
 
@@ -65,7 +77,9 @@ const json = async url => {
   return response.json();
 };
 let indexPromise;
-const index = () => indexPromise ||= json(dataRoot + 'index.json?v=legacy-platforms-2');
+const index = () => indexPromise ||= json(dataRoot + 'index.json?v=standalone-games-1');
+const releases = () => json(dataRoot + 'recent-releases.json').catch(() => []);
+const sourceEditions = () => json(dataRoot + 'pspkg-editions.json?v=2').catch(() => ({}));
 const shards = new Map();
 async function getGame(id, catalog) {
   if (!gameId.test(id || '')) return null;
@@ -74,7 +88,8 @@ async function getGame(id, catalog) {
   const legacy = listing.platform !== 'PS4' && listing.platform !== 'PS5';
   const key = (parseInt(id.slice(0, 2), 16) % 32).toString(16).padStart(2, '0');
   const name = (legacy ? 'legacy/' : '') + key + '.json';
-  const url = (legacy && catalog.legacyDetails?.[key]) || dataRoot + name + '?v=' + encodeURIComponent(catalog.revision);
+  const hostedDetails = legacy ? catalog.legacyDetails : catalog.modernDetails;
+  const url = hostedDetails?.[key] || dataRoot + name + '?v=' + encodeURIComponent(catalog.revision);
   if (!shards.has(url)) {
     const request = json(url);
     shards.set(url, request);
@@ -134,10 +149,29 @@ function sourceLink(url, label, {button = false} = {}) {
   return href ? `<a${button ? ' class="action secondary"' : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>` : '';
 }
 
-function renderGame(id, game, initialRegion, initialKind, related) {
+function updateDownloadsLink(platform) {
+  const link = $('library-downloads-link');
+  if (!link) return;
+  const scoped = Object.hasOwn(platformPages, platform);
+  link.href = scoped ? `/console/${platform.replace(' ', '').toLowerCase()}/game-downloads.html` : '/console/game-downloads/';
+  link.textContent = scoped ? `${platform} game downloads` : 'Game downloads';
+}
+
+function listedEditions(record) {
+  if (!record?.editions?.length) return '';
+  return `<details class="source-notes"><summary>Editions listed by PSPKG</summary>
+    <p>PSPKG requires verification to reveal the host URLs for these editions.</p>
+    <ul>${record.editions.map(edition => `<li>${esc(edition)}</li>`).join('')}</ul>
+  </details>`;
+}
+
+function renderGame(id, game, filters, related, sourceRecord) {
   const detail = $('game-detail');
   const regionOptions = [...new Set(game.files.map(file => regionKey(file.region)))].sort();
   const kinds = order.filter(kind => game.files.some(file => file.kind === kind));
+  const files = game.files.map(file => ({...file, formats: fileFormats(file, game)}))
+    .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  const formats = Object.keys(formatLabels).filter(format => files.some(file => file.formats.includes(format)));
   const sourcePage = safeUrl(game.page);
   const sourceUrls = [...new Set((game.sourcePages || []).map(safeUrl).filter(url => url && url !== sourcePage))];
   const sourceDownloads = sourceUrls.map((url, i) =>
@@ -149,25 +183,30 @@ function renderGame(id, game, initialRegion, initialKind, related) {
   const password = isSuperPSX(game) ? `<p class="meta-line package-password">${label('password-note')}
     <button type="button" class="inline-copy" data-copy="SuperPSX">SuperPSX <span aria-hidden="true">⧉</span></button></p>` : '';
   const otherListings = related.length ? `<div class="source-notes"><h3>${label('related-title-ids')}</h3><ul>${related.map(listing =>
-    `<li><a href="${gameUrl(listing.id)}" data-game="${listing.id}">${esc(listing.name)}</a></li>`).join('')}</ul></div>` : '';
+    `<li><a href="${esc(gameUrl(listing.id, undefined, listing.slug))}">${esc(listing.name)}</a></li>`).join('')}</ul></div>` : '';
+  const genres = detail.querySelector(':scope > .genre-labels')?.outerHTML || '';
   detail.innerHTML = `
     <div class="detail-header">
       ${cover(game)}
       <div><p class="label-line">${esc(game.platform)}</p>
-        <h2 id="game-title">${esc(game.name)}</h2>
+        <h1 id="game-title">${esc(game.name)}</h1>
         <p class="meta-line">${(game.titleIds || []).map(esc).join(' · ')}</p>
+        ${sourceRecord?.store ? sourceLink(sourceRecord.store, 'PlayStation Store', {button: true}) : ''}
         ${sourceDownloads.length ? `<div class="library-source">${sourceDownloads.join('')}</div>` : ''}
       </div>
     </div>
+    ${genres}
     <p class="detail-note">${label(legacy ? 'legacy-install-note' : 'install-note')}</p>
     ${game.notes || legacySource ? `<details class="source-notes"><summary>${label('source-notes')}</summary>
       ${game.notes ? `<p>${esc(game.notes)}</p>` : ''}${legacySource}</details>` : ''}
+    ${listedEditions(sourceRecord)}
     ${game.files.length ? `
     <div class="file-filter">
       <h3>${label('package-links')}</h3>
       <div>
         <label>${label('region')}<select id="file-region"><option value="">${label('all-regions')}</option></select></label>
         <label>${label('type')}<select id="file-kind"><option value="">${label('all-types')}</option></select></label>
+        ${formats.length ? '<label>Format<select id="file-format"><option value="">All formats</option></select></label>' : ''}
       </div>
     </div>
     <p id="file-count" class="meta-line" role="status"></p>
@@ -175,18 +214,20 @@ function renderGame(id, game, initialRegion, initialKind, related) {
     <p class="detail-note">${label('source-unavailable')}</p>`}
     ${otherListings}`;
   if (!game.files.length) return;
-  const regionSelect = $('file-region'), kindSelect = $('file-kind');
+  const regionSelect = $('file-region'), kindSelect = $('file-kind'), formatSelect = $('file-format');
   regionSelect.append(...regionOptions.map(regionOption));
   kindSelect.append(...kinds.map(k => option(k, labels[k])));
-  if (regionOptions.includes(initialRegion)) regionSelect.value = initialRegion;
-  if (kinds.includes(initialKind)) kindSelect.value = initialKind;
-  const files = game.files.slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  formatSelect?.append(...formats.map(format => option(format, formatLabels[format])));
+  if (regionOptions.includes(filters.get('region'))) regionSelect.value = filters.get('region');
+  if (kinds.includes(filters.get('kind'))) kindSelect.value = filters.get('kind');
+  if (formats.includes(filters.get('format'))) formatSelect.value = filters.get('format');
   function renderFiles() {
     const filtered = files.filter(file => (!regionSelect.value || regionKey(file.region) === regionSelect.value) &&
-      (!kindSelect.value || file.kind === kindSelect.value));
+      (!kindSelect.value || file.kind === kindSelect.value) &&
+      (!formatSelect?.value || file.formats.includes(formatSelect.value)));
     $('file-count').textContent = countLabel('link-count', filtered.length);
     $('file-list').innerHTML = filtered.length ? filtered.map(file => {
-      const meta = [labels[file.kind], file.titleId, file.region, file.version && 'v' + file.version,
+      const meta = [labels[file.kind], ...file.formats.map(format => formatLabels[format]), file.titleId, file.region, file.version && 'v' + file.version,
         file.firmware && 'FW ' + file.firmware, file.size].filter(Boolean).map(esc).join(' · ');
       const url = safeUrl(file.url);
       const action = file.direct
@@ -200,6 +241,7 @@ function renderGame(id, game, initialRegion, initialKind, related) {
   }
   regionSelect.addEventListener('change', renderFiles);
   kindSelect.addEventListener('change', renderFiles);
+  formatSelect?.addEventListener('change', renderFiles);
   renderFiles();
 }
 
@@ -207,9 +249,13 @@ async function library() {
   const controls = $('catalog-controls');
   const fields = ['query', 'platform', 'genre', 'region', 'kind', 'sort'].map($);
   const [search, platform, genre, region, kind, sort] = fields;
-  const results = $('results'), state = $('catalog-state'), dialog = $('game-dialog');
+  const format = $('format'), quickFilters = $('format-quick-filters');
+  const heading = $('library-title'), defaultHeading = heading?.innerHTML, defaultTitle = document.title;
+  const defaultPlatform = platform.dataset.defaultPlatform || '';
+  const platformLinks = [...document.querySelectorAll('[data-library-platform]')];
+  const results = $('results'), state = $('catalog-state');
   const more = $('more-results'), clear = $('clear-filters'), view = $('view-toggle');
-  let visible = pageSize, list = false, data, titles, activeGame, request = 0;
+  let visible = pageSize, list = false, data, titles, recent = [], fileFacets = {};
   const sorted = new Map();
   try { list = localStorage.getItem('playstation-library-view') === 'list'; } catch {}
   const currentView = () => {
@@ -219,20 +265,37 @@ async function library() {
   };
   currentView();
 
+  function updatePlatformHeading() {
+    const selected = platform.value;
+    const name = `${selected} Games`;
+    if (heading) {
+      if (selected) heading.textContent = name;
+      else heading.innerHTML = defaultHeading;
+      document.title = selected && selected !== defaultPlatform ? name + ' | WhatWhatBoy' : defaultTitle;
+    }
+    for (const link of platformLinks) {
+      if (link.dataset.libraryPlatform === selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    updateDownloadsLink(selected);
+  }
+
   function loadFilters(selected = fields) {
     const params = query();
     for (const field of selected) {
-      const value = params.get(field.name);
+      const value = params.get(field.name) ?? (field === platform ? defaultPlatform : null);
       field.value = field === search ? (value || '') :
         [...field.options].some(o => o.value === value) ? value : field.options[0].value;
     }
   }
   // Region and genre options are populated after the catalogue loads.
   loadFilters(search.value ? [platform, kind, sort] : [search, platform, kind, sort]);
+  updatePlatformHeading();
   function writeFilters() {
     const url = new URL(location.href);
     for (const field of fields) {
-      if (field.value && !(field === sort && field.value === 'recent')) url.searchParams.set(field.name, field.value);
+      const fallback = field === sort ? 'recent' : field === platform ? defaultPlatform : '';
+      if (field.value && field.value !== fallback) url.searchParams.set(field.name, field.value);
       else url.searchParams.delete(field.name);
     }
     history.replaceState(history.state, '', url);
@@ -249,101 +312,78 @@ async function library() {
     return sorted.get(key);
   }
   function render(reset = true) {
+    if (reset) updatePlatformHeading();
     if (!data) return;
     if (reset) { visible = pageSize; writeFilters(); }
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
     const filtered = sortTitles(sort.value).filter(g =>
       (!platform.value || g.platform === platform.value) && terms.every(term => matchesSearchTerm(g.search, term)) &&
       (!genre.value || g.genres.includes(genre.value)) &&
+      (format?.value ? matchesFormat(fileFacets[g.id], format.value, region.value, kind.value) :
       (!region.value || g.regions?.includes(region.value)) && (!kind.value || g.facets?.some(facet => {
         const [r, k] = facet.split(':');
         return k === kind.value && (!region.value || r === region.value);
-      })));
+      }))));
     $('results-count').textContent = filtered.length === titles.length ? countLabel('listing-count', titles.length) :
       msg('filtered-count', {count: fmt.format(filtered.length), total: fmt.format(titles.length)});
-    clear.hidden = ![search, platform, genre, region, kind].some(f => f.value) && sort.value === 'recent';
+    clear.hidden = platform.value === defaultPlatform &&
+      ![search, genre, region, kind, format].some(f => f?.value) && sort.value === 'recent';
+    for (const button of quickFilters?.children || []) {
+      button.setAttribute('aria-pressed', String(button.dataset.format === format.value));
+    }
     state.hidden = filtered.length > 0;
     state.textContent = msg('no-games');
     more.hidden = visible >= filtered.length;
     // Append the next page so previously loaded images and focus remain intact.
     const start = reset ? 0 : results.childElementCount;
-    const cards = filtered.slice(start, visible).map(g => `
-      <a href="${gameUrl(g.id)}" class="game-card" data-game="${g.id}">
+    const filters = query();
+    if (defaultPlatform) filters.set('platform', defaultPlatform);
+    const card = g => `
+      <a href="${esc(gameUrl(g.id, filters, g.slug))}" class="game-card">
         ${cover(g, true)}
         <div><p class="card-meta"><strong>${esc(g.platform)}</strong></p><h3>${esc(g.name)}</h3>${g.genres.length ? `<p class="genre-labels">${g.genres.map(name => `<span>${esc(name)}</span>`).join('')}</p>` : ''}</div>
-      </a>`).join('');
+      </a>`;
+    const cards = filtered.slice(start, visible).map(card).join('');
+    if (reset && $('release-results')) {
+      const recentIds = new Set(recent.map(g => g.id));
+      const shelf = filtered.filter(g => recentIds.has(g.id))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      $('release-results').innerHTML = shelf.map(card).join('');
+      $('recent-releases').hidden = !shelf.length;
+    }
     if (reset) results.innerHTML = cards; else results.insertAdjacentHTML('beforeend', cards);
     if (!reset) results.children[start]?.focus();
-  }
-
-  async function open(id) {
-    if (!gameId.test(id || '')) return;
-    const serial = ++request;
-    activeGame = id;
-    $('game-detail').innerHTML = `<h2 id="game-title">${label('game-details')}</h2><p class="meta-line">${label('loading-links')}</p>`;
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    try {
-      const game = await getGame(id, await index());
-      if (serial !== request || !dialog.open) return;
-      if (!game) throw Error('Listing not found');
-      const titleIds = new Set(game.titleIds || []);
-      const related = game.files.some(file => !file.landing) || !titleIds.size ? [] : (titles || []).filter(listing =>
-        listing.id !== id && listing.platform === game.platform && listing.count > 0 &&
-        listing.titleIds?.some(titleId => titleIds.has(titleId))).slice(0, 8);
-      renderGame(id, game, region.value, kind.value, related);
-    } catch {
-      if (serial === request) $('game-detail').innerHTML = `<h2 id="game-title">${label('game-details')}</h2><p class="empty-state">${label('listing-error')}</p>`;
-    }
   }
 
   let typing;
   controls.addEventListener('submit', event => { event.preventDefault(); clearTimeout(typing); render(); });
   search.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(render, 100); });
-  fields.slice(1).forEach(field => field.addEventListener('change', () => render()));
+  fields.slice(1).forEach(field => field.addEventListener('change', () => {
+    if (field === platform && defaultPlatform && platform.value !== defaultPlatform) {
+      const url = new URL(root + (platformPages[platform.value] || ''), location.origin);
+      url.search = location.search;
+      url.searchParams.delete('platform');
+      location.assign(url);
+      return;
+    }
+    render();
+  }));
+  format?.addEventListener('change', () => render());
+  quickFilters?.addEventListener('click', event => {
+    const value = event.target.closest('button[data-format]')?.dataset.format;
+    if (!value) return;
+    format.value = format.value === value ? '' : value;
+    render();
+  });
   clear.addEventListener('click', () => { controls.reset(); render(); search.focus(); });
   more.addEventListener('click', () => { visible += pageSize; render(false); });
   view.addEventListener('click', () => {
     list = !list; currentView();
     try { localStorage.setItem('playstation-library-view', list ? 'list' : 'grid'); } catch {}
   });
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-game]');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const id = link.dataset.game;
-    const url = new URL(location.href);
-    url.searchParams.set('game', id);
-    history.pushState({...history.state, libraryGame: true}, '', url);
-    open(id);
-  });
-  dialog.addEventListener('close', () => {
-    ++request;
-    const id = activeGame;
-    activeGame = null;
-    if (query().get('game') === id) {
-      if (history.state?.libraryGame) history.back();
-      else {
-        const url = new URL(location.href);
-        url.searchParams.delete('game');
-        history.replaceState(history.state, '', url);
-      }
-    }
-  });
-  window.addEventListener('popstate', () => {
-    if (data) {
-      const previous = fields.map(field => field.value);
-      loadFilters();
-      // Opening and closing a listing changes only the game parameter.
-      // Keep the loaded results and the dialog's focus return target in place.
-      if (fields.some((field, i) => field.value !== previous[i])) render();
-    }
-    const id = query().get('game');
-    if (id && id !== activeGame) open(id);
-    else if (!id && dialog.open) dialog.close();
-  });
   $('open-help').addEventListener('click', () => $('help-dialog').showModal());
-  for (const modal of [dialog, $('help-dialog')]) {
+  {
+    const modal = $('help-dialog');
     modal.addEventListener('click', event => {
       if (event.target !== modal) return;
       const r = modal.getBoundingClientRect();
@@ -351,20 +391,34 @@ async function library() {
     });
   }
   try {
-    const [catalog, genres] = await Promise.all([index(), json(dataRoot + 'genres.json?v=1').catch(() => ({}))]);
+    const [catalog, genres, verified, fetchedFacets, sourceRecords] = await Promise.all([
+      index(), json(dataRoot + 'genres.json?v=1').catch(() => ({})), releases(),
+      format ? json(dataRoot + 'formats.json?v=1').catch(() => null) : null, sourceEditions()
+    ]);
+    recent = verified;
     data = catalog;
-    titles = data.titles.map(g => {
-      const game = {...g, genres: genres[g.id] || []};
+    if (format && fetchedFacets) {
+      fileFacets = fetchedFacets;
+      fields.push(format);
+      format.append(...Object.entries(formatLabels).map(([value, name]) => option(value, name)));
+      quickFilters.innerHTML = ['pfs', 'fpkg', 'zstd', 'lz4', 'packizard'].map(value =>
+        `<button type="button" data-format="${value}" aria-pressed="false">${formatLabels[value]}</button>`).join('');
+      loadFilters([format]);
+    } else if (format) {
+      format.disabled = true;
+    }
+    titles = [...recent, ...data.titles].map(g => {
+      const game = {...g, slug: g.slug || sourceRecords[g.id]?.slug, genres: g.genres || genres[g.id] || []};
       return {...game, timestamp: listedDate(g.date) || 0, search: searchText(game)};
     });
     const genreOptions = [...new Set(titles.flatMap(game => game.genres))].sort();
     genre.append(...genreOptions.map(name => option(name)));
     genre.disabled = !genreOptions.length;
     region.append(...[...new Set(titles.flatMap(g => g.regions || []))].sort().map(regionOption));
-    $('library-totals').textContent = countLabel('listing-count', data.stats.titles) + ' · ' + countLabel('package-count', data.stats.links);
+    $('library-totals').textContent = countLabel('listing-count', titles.length) + ' · ' + countLabel('package-count', data.stats.links);
     loadFilters([genre, region]);
     render();
-    if (query().has('game')) open(query().get('game'));
+
   } catch {
     $('results-count').textContent = msg('catalog-unavailable');
     state.hidden = false;
@@ -422,5 +476,67 @@ async function download() {
   }
 }
 
-if ($('results')) library();
+async function gamePage() {
+  const params = query();
+  const detail = $('game-detail');
+  const id = detail.dataset.gameId || params.get('game');
+  const fallback = detail.dataset.gameId ? detail.innerHTML : '';
+  params.delete('game');
+  const platform = params.get('platform') || detail.dataset.platform;
+  const platformPage = Object.hasOwn(platformPages, platform) ? platformPages[platform] : '';
+  if (platformPage) params.delete('platform');
+  $('back-to-library').href = root + platformPage + (params.size ? '?' + params : '') + '#catalog';
+  try {
+    const [recent, sourceRecords] = await Promise.all([releases(), sourceEditions()]);
+    const sourceRecord = sourceRecords[id];
+    const official = recent.find(game => game.id === id);
+    if (official) {
+      if (!detail.dataset.gameId) {
+        location.replace(gameUrl(id, query(), official.slug));
+        return;
+      }
+      updateDownloadsLink(official.platform);
+      const links = [{url: official.store, label: 'Digital game', button: 'PlayStation Store'}, ...(official.links || [])];
+      detail.innerHTML = `
+        <header class="detail-header">${cover(official)}<div>
+          <p class="label-line">${esc(official.platform)} · ${esc(dateFmt.format(new Date(official.date)))}</p>
+          <h1>${esc(official.name)}</h1><p class="meta-line">${(official.titleIds || []).map(esc).join(' · ')}</p>
+        </div></header>
+        <h2>Downloads &amp; support</h2>
+        <p class="detail-note">Get the digital game from PlayStation Store, then download it from your console’s Game Library.</p>
+        <div class="file-list">${links.map(({url, label, button}) => `
+          <article class="package-row"><h3>${esc(label)}</h3>${sourceLink(url, button || 'Open', {button: true})}</article>`).join('')}</div>
+        ${listedEditions(sourceRecord)}`;
+      return;
+    }
+    const catalog = await index();
+    const game = await getGame(id, catalog);
+    if (!game) throw Error('Listing not found');
+    if (!detail.dataset.gameId) {
+      location.replace(gameUrl(id, query(), sourceRecord?.slug));
+      return;
+    }
+    updateDownloadsLink(game.platform);
+    const titleIds = new Set(game.titleIds || []);
+    const related = (!sourceRecord && game.files.some(file => !file.landing)) || !titleIds.size ? [] : catalog.titles.filter(listing =>
+      listing.id !== id && listing.platform === game.platform && listing.count > 0 &&
+      listing.titleIds?.some(titleId => titleIds.has(titleId))).slice(0, 8)
+      .map(listing => ({...listing, slug: sourceRecords[listing.id]?.slug}));
+    renderGame(id, game, params, related, sourceRecord);
+  } catch {
+    if (fallback) {
+      detail.innerHTML = fallback;
+      return;
+    }
+    document.querySelector('meta[name="robots"]').content = 'noindex, follow';
+    detail.innerHTML = `<h1>${label('game-details')}</h1><p class="empty-state">${label('listing-error')}</p>`;
+  }
+}
+
+if ($('results')) {
+  const id = query().get('game');
+  if (gameId.test(id || '')) location.replace(root + 'game.html?' + query());
+  else library();
+}
+if ($('back-to-library')) gamePage();
 if ($('transfer-card')) download();

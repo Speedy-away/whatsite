@@ -25,10 +25,10 @@ function isMain(tag) {
 
 function eligible(file, html) {
   const relative = relativePath(file);
-  const packagePage = relative === 'console/playstation-library/download.html';
+  const libraryDetailPage = /^console\/playstation-library\/(?:game|download)\.html$/.test(relative);
   return publicPage(relative) &&
     !relative.startsWith('hosts/') &&
-    (packagePage || !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) &&
+    (libraryDetailPage || !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) &&
     !/http-equiv=["']refresh/i.test(html) &&
     !/\bclass=["'][^"']*receiver-/.test(html) &&
     [...html.matchAll(/<(?:main|div)\b[^>]*>/gi)].some(([tag]) => isMain(tag));
@@ -86,8 +86,9 @@ function configureAds(file, html, {sponsored = false} = {}) {
   if (!eligible(file, html)) return html;
   const route=relativePath(file).replace(/^(?:es|pt|fr|de|ru|tr|pl|it|zh|ja|ko|th|vi|id|hi|sr|nl|ka|ar|he)\//,'');
   const interactiveGuide=/^console\/(?:ps[45]\/file-transfer-guide\.html|download-center\/index\.html)$/.test(route);
+  const gameBrowser=/^console\/(?:playstation-library\/|ps[45]\/game-downloads\.html$)/.test(route);
   // Transfer choices need direct pointer input; the native ad panel remains enabled.
-  const publisherLayers=sponsored&&!interactiveGuide;
+  const publisherLayers=sponsored&&!interactiveGuide&&!gameBrowser;
   // Delete unwrapped legacy embeds before inserting exactly one native unit.
   // Marked banners are replaced separately by addRail.
   const nativeUnit = /<div\b[^>]*\bid=["']container-fd0a4dcec74a63f4d2662af5273f9d5b["'][^>]*>\s*<\/div>/gi;

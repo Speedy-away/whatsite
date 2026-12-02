@@ -1,7 +1,7 @@
 // Add existing canonical pages without replacing any shared sitemap entries.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-function addSitemapPages(files){
+function addSitemapPages(files,{lastmod='2026-11-02'}={}){
  const urls=files.map(file=>{
   const target=path.resolve(root,file),relative=path.relative(root,target);
   if(relative.startsWith('..')||path.isAbsolute(relative))throw Error('Page outside checkout');
@@ -12,7 +12,7 @@ function addSitemapPages(files){
  });
  const sitemap=path.join(root,'sitemap.xml');let xml=fs.readFileSync(sitemap,'utf8');
  const added=[...new Set(urls)].filter(url=>!xml.includes('<loc>'+url+'</loc>'));
- if(added.length){if(!xml.includes('</urlset>'))throw Error('Sitemap closing element missing');xml=xml.replace('</urlset>',added.map(url=>'  <url><loc>'+url+'</loc><lastmod>2026-11-02</lastmod></url>').join('\n')+'\n</urlset>');fs.writeFileSync(sitemap,xml);}
+ if(added.length){if(!xml.includes('</urlset>'))throw Error('Sitemap closing element missing');xml=xml.replace('</urlset>',added.map(url=>'  <url><loc>'+url+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('\n')+'\n</urlset>');fs.writeFileSync(sitemap,xml);}
  return added;
 }
 module.exports={addSitemapPages};

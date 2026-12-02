@@ -1,6 +1,7 @@
 // Reconcile against real, canonical, indexable pages. Runtime/download HTML is excluded.
 const fs=require('node:fs'),path=require('node:path'),scope=require('./site-public-pages.cjs');
 const {execFileSync}=require('node:child_process');
+const {game:libraryGamePage}=require('./playstation-library-routes.cjs');
 function pageDates(date){
  const git=args=>execFileSync('git',['-c','core.safecrlf=false','-c','core.quotepath=false',...args],{cwd:scope.root,encoding:'utf8',maxBuffer:64*1024*1024,stdio:['ignore','pipe','pipe']});
  const dates=new Map();let current;
@@ -27,7 +28,7 @@ function refresh(write=false,{date=new Date().toISOString().slice(0,10),pageScop
  const target=path.join(scope.root,'sitemap.xml'),before=fs.readFileSync(target,'utf8');
  const old=[...before.matchAll(/<url>\s*([\s\S]*?)<\/url>/g)].map(m=>({xml:m[0],url:m[1].match(/<loc>([^<]+)<\/loc>/)?.[1]}));
  const expected=new Set(),externalCanonicals=[],lastmods=new Map();
- for(const file of scope.pages()){const html=fs.readFileSync(file,'utf8');if(/http-equiv=["']refresh["']/i.test(html)||/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(html))continue;
+ for(const file of scope.pages()){const relative=scope.relativePath(file);if(relative===libraryGamePage||relative.startsWith('console/playstation-library/games/'))continue;const html=fs.readFileSync(file,'utf8');if(/http-equiv=["']refresh["']/i.test(html)||/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(html))continue;
   const url=html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];if(!url)throw Error('Missing canonical: '+file);
   const parsed=new URL(url);if(parsed.search||parsed.hash)throw Error('Invalid canonical: '+file);
   if(parsed.origin!=='https://whatwhatboy.com'){externalCanonicals.push({page:scope.relativePath(file),canonical:url});continue;}expected.add(url);

@@ -8,13 +8,11 @@ const rules={
  'console/ps4/emulators.html':{'Resonance · Dreamcast':['/assets/images/xbox-one-series/flycast.png','Flycast upstream emulator logo; Resonance is its PS4 port']},
  'console/ps5/emulators.html':{'PSFlycast · Dreamcast':['/assets/images/xbox-one-series/flycast.png','Flycast upstream emulator logo; PSFlycast is its PS5 port']},
  'console/ps5/relapse.html':{'etaHEN':['/assets/images/console-software/etahen.jpg','Official etaHEN project artwork']},
- 'console/ps5/y2jb.html':{'Y2JB Installer':['/assets/images/console-software/y2jb-installer-official.png','Official Y2JB Installer app icon'],'itsPLK Autoloader':['/assets/images/console-software/y2jb-autoloader-official.png','Official itsPLK Y2JB Autoloader screenshot; source v0.5 interface reference']},
- 'console/ps5/themes.html':{'etaHEN plugin':['/assets/images/console-software/ps5-themes-official.png','Official PS5 Themes project icon'],'Standalone ELF':['/assets/images/console-software/ps5-themes-official.png','Official PS5 Themes project icon']}
+ 'console/ps5/y2jb.html':{'Y2JB Installer':['/assets/images/console-software/y2jb-installer-official.png','Official Y2JB Installer app icon'],'itsPLK Autoloader':['/assets/images/console-software/y2jb-autoloader-official.png','Official itsPLK Y2JB Autoloader screenshot; source v0.5 interface reference']}
 };
 const exceptions=[
  {file:'console/ps5/relapse.html',title:'DNS tool',reason:'The supplied archive has no verified tool identity or project-specific image. Its download and setup explanation remain text-only.'},
- {file:'console/ps5/y2jb.html',title:'Maj0r’s Y2JB',reason:'This is the original userland entry-point code and manual-reference card. The project repository contains no images; the different itsPLK autoloader screenshot is not substituted.'},
- {file:'console/ps5/themes.html',title:'Recovery stop ELF',reason:'Headless emergency-stop action with no interface. Keeping its recovery explanation text-only distinguishes it from launching the theme manager.'}
+ {file:'console/ps5/y2jb.html',title:'Maj0r’s Y2JB',reason:'This is the original userland entry-point code and manual-reference card. The project repository contains no images; the different itsPLK autoloader screenshot is not substituted.'}
 ];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function decorate(file,html,added=[]){

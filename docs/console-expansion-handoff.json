@@ -1,4 +1,54 @@
 {
+  "playstationTitleIndexes20261202": {
+    "date": "2026-12-02",
+    "status": "Added paginated A–Z indexes for all six PlayStation consoles with canonical game links in plain HTML and sitemap entries. Each platform catalog links to its index.",
+    "published": false
+  },
+  "playstationStandaloneCatalog20261202": {
+    "date": "2026-12-02",
+    "status": "Generated standalone HTML for all 22,196 catalog listings. Pages carry recorded download/source links, keywords and genre tags, VideoGame metadata and a single ad placement. The game sitemap points at the standalone URLs and legacy query links resolve through the existing catalog. No packages were fetched or mirrored. Pages retains its 900 MiB planning limit and verifies final measured files against the 1 GB artifact cap after URL rewriting.",
+    "published": false
+  },
+  "playstationLegacyCatalogAndFeaturedPages20261202": {
+    "date": "2026-12-02",
+    "status": "Extended dedicated catalog routes to PS2, PS3, PSP and PS Vita. Generated six featured game pages with clean canonical URLs and initial HTML content. Updated the game sitemap and kept the older game URLs resolvable.",
+    "published": false
+  },
+  "playstationCatalogPages20261202": {
+    "date": "2026-12-02",
+    "status": "Removed both PS5 download-page subtitles and retained the game downloads section above patches. Added crawlable PS4 and PS5 catalog pages with static game links, dedicated metadata and sitemap entries. Applied a single sponsored ad unit with desktop rail and compact library placement.",
+    "published": false
+  },
+  "ps4DownloadSectionCopy20261202": {
+    "date": "2026-12-02",
+    "status": "Confirmed PlayStation 4 game downloads appears above PS4 game fixes and patches, and removed the two requested subtitles from the PS4 game downloads page and its generators.",
+    "published": false
+  },
+  "playstationPlatformNavigation20261202": {
+    "date": "2026-12-02",
+    "status": "The library heading and header download link follow the selected console. PS5 hub game-download links now target the PS5 directory. The PS4 and PS5 game directory sections precede their patches and add-ons, and library filters precede Recent releases.",
+    "published": false
+  },
+  "playstationLibraryFormats20261202": {
+    "date": "2026-12-02",
+    "status": "Added format filters and quick controls using file-level evidence for 2,617 library listings. The catalogue importers rebuild the format index. Recorded the four public PSPKG edition labels each for GTA VI and Marvel's Wolverine. PSPKG withheld mirror URLs pending verification. Wolverine links to its existing related listings and PlayStation Store.",
+    "published": false
+  },
+  "playstationLibraryMetadata20261202": {
+    "date": "2026-12-02",
+    "status": "Added per-game search and social metadata, VideoGame structured data, canonical URLs, and a dedicated sitemap for 22,196 PlayStation library entries. Metadata renders with the game page JavaScript.",
+    "published": false
+  },
+  "playstationLibraryPages20261202": {
+    "date": "2026-12-02",
+    "status": "Game library entries now open in a full-page template with ads. Added five checked PlayStation Store releases including GTA VI. PSPKG mirror URLs were behind its verification prompt and were not imported.",
+    "published": false
+  },
+  "ps5DownloadLayout20261202": {
+    "date": "2026-12-02",
+    "status": "Moved Apps & homebrew stores ahead of More PS5 apps & utilities, removed the PS5 utility subtitle and added direct buttons for existing pinned builds. Renamed the download center heading to PS5 Downloads. No archive updates were required.",
+    "published": false
+  },
   "iwRatzRecovery20261126": {
     "date": "2026-11-26",
     "page": "/console/mods/ps4/call-of-duty/infinite-warfare/#resource-iw-ratz-recovery",
@@ -14260,5 +14310,37 @@
     "validation": "22 focused tests passed, browser verified. Existing native-cheat availability suite has 2 pre-existing failures because collect() returns 0 in this environment. Do not rebuild the existing native cheat catalogue from empty input.",
     "next": "PS5 hub card uses the Americas screenshot and GTA VI search terms. Removed the three GTA V MC4 build cards from the GTA V page and disabled their regeneration in the native cheat page builder. Original download files and inventory were retained.",
     "seoExpanded": "Added GTA 6 mod menus, GTA 6 mods, GTA 6 hack and PS5 download aliases to the hub, mods collection and individual resource cards. Refreshed canonical sitemap dates. Removed the PS5 hub Avatars card and switched the shared patch catalogue to grayscale."
+  },
+  "rdr2TuberculosisMods20261202": {
+    "status": "Added under Scooby on the PS4 RDR2 mods page with the supplied screenshot and MediaFire link.",
+    "gameVersion": "1.32",
+    "sourceCapture": "docs/sources/rdr2/tuberculosis-mods.json",
+    "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps4-rdr2-tuberculosis-mods-20261202.json",
+    "sha256": "a9479804a3dcefc255a323bef231686f76b057ee6b7dd3307ea35c32167d56f7",
+    "published": false
+  },
+  "leonidaV04b1Beta20261202": {
+    "version": "v0.4b1 Beta",
+    "sourceCapture": "docs/sources/gta6/leonida-v0.4b1-beta.json",
+    "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps5-gta6-leonida-v0.4b1-beta-20261202.json",
+    "sha256": "8fff6655762f106374638ad7fa9f2ff014b30c65ccd620577f2ba48d3273ec44",
+    "previousReleaseRetained": true,
+    "published": false
+  },
+  "spectrumApex20261202": {
+    "date": "2026-12-02",
+    "status": "The 2 December ImGui and main SPRX files are the only Spectrum Apex downloads listed on the site. Older archive files and compatibility records are preserved.",
+    "page": "/console/mods/ps4/apex-legends/#resource-apex-legends-spectrum-2026-12-02",
+    "source": "docs/sources/apex-legends/spectrum-2026-12-02.json",
+    "archiveInventory": "F:\\whatsite-backup-downloads-etc\\inventories\\apex-legends-spectrum-2026-12-02.json",
+    "published": false
+  },
+  "nwareR6Update20261202": {
+    "date": "2026-12-02",
+    "status": "Only the verified 2 December Nware R6 build is publicly listed. Older files, manifest entries, archive copies and compatibility records are retained.",
+    "page": "/console/mods/ps4/rainbow-six-siege/#resource-r6s-nware-2026-12-02",
+    "source": "docs/sources/rainbow-six-siege/nware-2026-12-02.json",
+    "archiveInventory": "F:\\whatsite-backup-downloads-etc\\inventories\\r6s-nware-2026-12-02.json",
+    "published": false
   }
 }

@@ -8,7 +8,9 @@
     var terms=searchText(search.value).split(/\s+/),kind=filter.value,visible=0;
     for(var i=0;i<cards.length;i++){
       var card=cards[i],text=searchText(card.getAttribute('data-search'));
-      var matches=terms.every(function(term){return text.indexOf(term)!==-1;})&&(!kind||card.getAttribute('data-kinds').split(' ').indexOf(kind)!==-1)&&(!platform.value||card.getAttribute('data-platforms').split(' ').indexOf(platform.value)!==-1);
+      var platforms=card.getAttribute('data-platforms').split(' ');
+      var platformMatches=!platform.value||platforms.includes(platform.value)||(platform.value==='ps5'&&platforms.includes('native'));
+      var matches=terms.every(function(term){return text.indexOf(term)!==-1;})&&(!kind||card.getAttribute('data-kinds').split(' ').indexOf(kind)!==-1)&&platformMatches;
       card.hidden=!matches;
       if(matches)visible++;
     }

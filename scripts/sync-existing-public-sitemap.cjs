@@ -5,6 +5,7 @@ function sync(write=false){
   const target=path.join(scope.root,'sitemap.xml'),before=fs.readFileSync(target,'utf8');
   let after=before;const added=[];
   for(const file of scope.pages()){
+    if(scope.relativePath(file).startsWith('console/playstation-library/games/'))continue;
     const html=fs.readFileSync(file,'utf8');
     if(/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html))continue;
     const robots=[...html.matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]).filter(tag=>/name=["']robots["']/i.test(tag));

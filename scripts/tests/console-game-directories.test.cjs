@@ -119,7 +119,8 @@ test('PlayStation directory cards preselect the corresponding WWBsgames platform
     const card = page.match(/<article id="playstation-game-library"[^>]*>[\s\S]*?<\/article>/)?.[0];
     assert.ok(card, id);
     assert.ok(card.includes('/assets/images/wwbsgames.svg'));
-    assert.ok(hrefs(card).includes('/console/playstation-library/?platform=' + encodeURIComponent(value)));
+    const platformPage = (id === 'psvita' ? 'ps-vita' : id) + '.html';
+    assert.ok(hrefs(card).includes('/console/playstation-library/' + platformPage));
     assert.ok(options.includes('<option>' + value + '</option>'));
   }
 });

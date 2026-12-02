@@ -51,7 +51,8 @@ for (const [platform, nav] of [['ps4', ps4nav], ['ps5', ps5nav]]) {
 }
 ps5nav.splice(ps5nav.findIndex(([url]) => url.endsWith('/mods.html')) + 1, 0, ['/console/ps5/save-tools.html', 'Game saves']);
 const ps4AddOns = require('./ps4-game-add-ons.cjs');
-const ps5HubNav = [...ps5nav, [ps4AddOns.hub, 'Game downloads']];
+const ps5GameDownloads = '/console/ps5/game-downloads.html';
+const ps5HubNav = [...ps5nav, [ps5GameDownloads, 'PS5 game downloads']];
 const softwareImage = (id, fallback) => {
   const file = path.join(root, 'docs/console-software-images.json');
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))[id]?.image || fallback : fallback;
@@ -76,7 +77,7 @@ const hubCardWithFixedArt = (...args) => resource(...args).replace('<article ', 
 const ps5Resources = () => grid(
   hubCardWithFixedArt('Game mods / Mod Menus', 'GTA VI Americas and Leonida mod menus, native PS5 cheats, and PS4 mod collections for GTA V, Red Dead Redemption 2 and Call of Duty.', link('/console/ps5/mods.html', 'Browse game mods'), ps5ModPreview, 'Americas mod menu open in Grand Theft Auto VI on PS5').replace('data-search="', 'data-search="gta 6 mod menus gta 6 mods gta 6 hack gta 6 ps5 mod menu download grand theft auto vi ps5 mods gta 6 grand theft auto vi grand theft auto 6 ps5 mod menus americas mod menu leonida mod menu '),
   hubCardWithFixedArt('Game saves', 'Find community saves and use Garlic SaveMgr to back up and import saves on a homebrew-enabled PS5.', link('/console/ps5/save-tools.html', 'Browse game saves'), ps5SaveImage, ps5SaveImageAlt),
-  hubCardWithFixedArt(esc(ps4AddOns.title), 'Open the shared PS4 and PS5 game library, plus PS4 DLCs, versioned updates and FPKG fixes.', link(ps4AddOns.hub, 'Browse game downloads'), ps5Media.games),
+  hubCardWithFixedArt('PS5 game downloads', 'Browse PS5 games and compare package versions, regions and download options.', link(ps5GameDownloads, 'Browse PS5 games'), ps5Media.games),
   hubCardWithFixedArt('Apps & homebrew stores', 'PlaydenPS5, Orbit, ProsperoStore, payload managers, media players and save tools for PS5.', link('/console/ps5/apps.html', 'Browse apps'), ps5Media.apps),
   hubCardWithFixedArt('PS5 Themes', 'Browse the PS5 theme manager and its separate etaHEN plugin and standalone ELF setups.', link('/console/ps5/themes.html', 'Browse PS5 themes'), '/assets/images/console-software/ps5-themes-official.png'),
   hubCardWithFixedArt('Emulators on PS5', 'PS2, GameCube, Wii, Wii U, Xbox, Xbox 360 and multi-system projects that run on a homebrew-enabled PS5.', link('/console/ps5/emulators.html', 'Browse emulators'), '/assets/images/emulators/retroarch.png', 'RetroArch logo')

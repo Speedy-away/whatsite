@@ -25,7 +25,11 @@ function cards(platform='all'){
  });
  return [infinity,nova,orbit,...jobees];
 }
-function storeSection(platform){return require('./build-console-guides.cjs').section('free-shops','Free shops',require('./build-console-guides.cjs').grid(...cards(platform)),'Infinitykkj STORE, Nova Store, Orbit and JobeesLair. Check the platform and setup requirements on each entry.');}
+function storeSection(platform, showSubtitle = true){
+ const {section,grid}=require('./build-console-guides.cjs');
+ const subtitle=showSubtitle ? 'Infinitykkj STORE, Nova Store, Orbit and JobeesLair. Check the platform and setup requirements on each entry.' : '';
+ return section('free-shops','Free shops',grid(...cards(platform)),subtitle);
+}
 function hubCard(platform){return `<article class="guide-resource" data-free-shops-card="${platform}"><img src="${artwork}" alt="Free shops with PlayStation game covers and shopping bag artwork" width="960" height="540" loading="lazy"><h3>Free shops</h3><p>Infinitykkj STORE, Nova Store and Orbit downloads, with console compatibility and setup links.</p><div class="guide-links"><a href="/console/${platform}/free-shops.html">Browse free shops <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></article>`;}
 function apply(file,html){
  file=file.replaceAll('\\','/').replace(/^\//,'');
@@ -54,7 +58,7 @@ function apply(file,html){
   const directories=/<section\b[^>]*\bid="game-directories"[^>]*>[\s\S]*?<\/section>/;
   if(directories.test(html)){
    html=html.replace(/<section\b[^>]*\bid="free-shops"[^>]*>[\s\S]*?<\/section>/g,'');
-   html=html.replace(directories,section=>section+storeSection(platform));
+   html=html.replace(directories,section=>section+storeSection(platform,false));
   }
  }
  return html;

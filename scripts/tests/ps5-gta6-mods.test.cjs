@@ -31,14 +31,23 @@ test('each menu pairs its supplied image with its original source and verified d
     const card = cards.find(card => card.includes('id="resource-' + item.id + '"'));
     assert.ok(card.includes(item.images[0].original));
     assert.ok(card.includes(item.source.postUrl));
-    const download = item.downloads[0];
-    const matches = manifest.filter(file => file.downloadId === download.id);
-    assert.equal(matches.length, 1);
-    const saved = matches[0];
-    assert.ok(card.includes(saved.local));
-    const bytes = fs.readFileSync(path.join(root, saved.local));
-    assert.equal(bytes.length, download.bytes);
-    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), download.sha256);
+    for (const download of item.downloads) {
+      const matches = manifest.filter(file => file.downloadId === download.id);
+      if (download.id === "ps5-gta6-leonida-v04b1-beta") {
+        const capture = require("../../docs/sources/gta6/leonida-v0.4b1-beta.json");
+        assert.equal(matches.length, 0);
+        assert.ok(card.includes(download.url));
+        assert.equal(download.sha256, capture.sha256);
+        assert.equal(download.bytes, capture.bytes);
+        continue;
+      }
+      assert.equal(matches.length, 1);
+      const saved = matches[0];
+      assert.ok(card.includes(saved.local));
+      const bytes = fs.readFileSync(path.join(root, saved.local));
+      assert.equal(bytes.length, download.bytes);
+      assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), download.sha256);
+    }
   }
 });
 
@@ -53,8 +62,8 @@ test('Americas pins stay scoped to Americas and Leonida retains its unspecified 
   assert.match(guide, /not to use GTA6MenuLoader.elf on firmware 13.60/);
   assert.deepEqual(leonida.titleIds, []);
   assert.deepEqual(leonida.gameVersions, []);
-  assert.match(leonida.compatibilityText, /not specified/);
-  assert.match(JSON.stringify(leonida.guideBlocks), /LeonidaLoader.elf, ps5debug-NG_v1.3.2.elf/);
+  assert.match(leonida.compatibilityText, /not been verified/);
+  assert.match(JSON.stringify(leonida.guideBlocks), /Leonida v0\.4b1 Beta/);
 });
 
 test('GTA VI has indexable metadata, two schema entries, breadcrumbs and sitemap coverage', () => {

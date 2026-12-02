@@ -43,7 +43,9 @@ function normalizedFile(file) {
 }
 function protectedFile(file, html = '') {
   const relative = normalizedFile(file);
-  return !sitePages.eligible(relative) || /(?:^|\/)whatsite-ps[45]\.html$/i.test(relative) || /\bid=["']receiver-catalog["']/i.test(html);
+  return relative === require('./playstation-library-routes.cjs').game ||
+    relative.startsWith('console/playstation-library/games/') ||
+    !sitePages.eligible(relative) || /(?:^|\/)whatsite-ps[45]\.html$/i.test(relative) || /\bid=["']receiver-catalog["']/i.test(html);
 }
 const decode = text => text.replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&(?:#39|lsquo|rsquo);/g, "'").replace(/&nbsp;/g, ' ').replace(/&(?:mdash|ndash);/g, '-').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const plain = text => decode(text.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();

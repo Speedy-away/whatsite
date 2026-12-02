@@ -4,6 +4,16 @@ const legacy = 'console/ps4/game-library/';
 const directory = 'console/playstation-library/';
 const index = directory + "index.html";
 const download = directory + "download.html";
+const game = directory + "game.html";
+const platformPages = Object.fromEntries(Object.entries({
+  PS2: 'ps2', PS3: 'ps3', PS4: 'ps4', PS5: 'ps5', PSP: 'psp', 'PS Vita': 'ps-vita'
+}).map(([platform, slug]) => [platform, directory + slug + '.html']));
+function gamePath({id, slug}) {
+  if (!/^[a-f0-9]{16}$/.test(id) || (slug && !/^ps[45]-[a-z0-9-]+$/.test(slug))) {
+    throw Error('Invalid game page identity: ' + id);
+  }
+  return directory + (slug ? slug + '.html' : 'games/' + id.slice(0, 2) + '/' + id + '.html');
+}
 const redirects = new Map([[legacy + "index.html", index], [legacy + "download.html", download]]);
 
 function moveTranslation(page) {
@@ -32,4 +42,4 @@ function redirectPage(destination, locale = "") {
 `;
 }
 
-module.exports = {legacy, directory, index, download, redirects, moveTranslation, redirectPage};
+module.exports = {legacy, directory, index, download, game, gamePath, platformPages, redirects, moveTranslation, redirectPage};

@@ -13,7 +13,7 @@ const fpkgFixesFile = 'console/ps4/fpkg-fixes.html';
 const blackOps2Mods = '/console/mods/ps4/call-of-duty/black-ops-2/';
 function orbitStoreCard() {
   const image = JSON.parse(fs.readFileSync(path.join(root, 'docs/console-software-images.json'), 'utf8')).orbit.image;
-  return `<article class="guide-resource" id="orbit-store" data-search="orbit store 1.8.1 ps5 playstation 5 download manager game downloads homebrew store orbit_store.elf"><img src="${esc(image)}" alt="Orbit Store 1.8.1 interface on PS5" loading="lazy"><h3>Orbit Store 1.8.1</h3><p>PS5 download manager and store interface. Download the pinned ELF and launch it through Payload Manager or your compatible ELF loader.</p><div class="guide-links"><a href="https://github.com/saawant12/orbit-store-ps5/releases/download/v1.8.1/orbit_store.elf" download="orbit_store.elf">Download orbit_store.elf <i class="fas fa-download" aria-hidden="true"></i></a>${external('https://github.com/saawant12/orbit-store-ps5/releases/tag/v1.8.1', '1.8.1 release')}<a href="/console/ps5/apps.html#install">Setup guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></article>`;
+  return `<article class="guide-resource" id="orbit-store" data-search="orbit store 1.8.1 ps5 playstation 5 download manager game downloads homebrew store orbit_store.elf"><img src="${esc(image)}" alt="Orbit Store 1.8.1 interface on PS5" loading="lazy"><h3>Orbit Store 1.8.1</h3><p>PS5 download manager and store interface. Download the pinned ELF and launch it through Payload Manager or your compatible ELF loader.</p><div class="guide-links"><a class="btn btn-primary" href="https://github.com/saawant12/orbit-store-ps5/releases/download/v1.8.1/orbit_store.elf" download="orbit_store.elf">Download orbit_store.elf <i class="fas fa-download" aria-hidden="true"></i></a>${external('https://github.com/saawant12/orbit-store-ps5/releases/tag/v1.8.1', '1.8.1 release')}<a href="/console/ps5/apps.html#install">Setup guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></article>`;
 }
 function platformFor(file, data = registry()) {
   const current = '/' + normalized(file);
@@ -65,14 +65,14 @@ function applyLibraryCard(html, platform) {
   const playStation = family === 'PlayStation';
   const route = libraryPaths[family];
   const platformFilter = playStation ? (platformId === 'psvita' ? 'PS Vita' : platformId.toUpperCase()) : platformId;
-  const library = route + '?platform=' + encodeURIComponent(platformFilter);
+  const library = libraryRoutes.platformPages[platformFilter] ? '/' + libraryRoutes.platformPages[platformFilter] : route + '?platform=' + encodeURIComponent(platformFilter);
   const id = 'id="' + family.toLowerCase() + '-game-library"';
   const legacy = range(html, 'section', opening => opening.includes(id));
   if (legacy) html = html.slice(0, legacy.start) + html.slice(legacy.end);
   const directory = range(html, 'section', opening => opening.includes('id="game-directories"'));
   if (!directory) return html;
 
-  const name = family + ' Game Library';
+  const name = playStation ? platformFilter + ' Games' : family + ' Game Library';
   const {resource, link} = require('./build-console-guides.cjs');
   const detail = playStation
     ? `Search ${platformFilter} games by title or genre. Compare listings and see the available regions, versions and download links.`
@@ -88,7 +88,7 @@ function applyLibraryCard(html, platform) {
     ...(platformId === 'ps4' ? ['CUSA title ID', 'PS4 PKG games', 'DLC', 'title updates', 'package version lookup'] : []),
     ...(platformId === 'ps5' ? ['PPSA title ID', 'PS5 game packages', 'DLC', 'title updates', 'package version lookup'] : [])
   ];
-  const card = resource(name, detail, link(library, 'Open the game library'))
+  const card = resource(name, detail, link(library, playStation ? 'Browse ' + name : 'Open the game library'))
     .replace('<article class="guide-resource"', '<article ' + id + ' class="guide-resource game-directory-card" data-card-art="fixed" data-search="' + esc(keywords.join(' ').toLowerCase()) + '"')
     .replace('<h3>', '<span class="library-card-brand"><img src="' + libraryLogo + '" alt="WWBsgames" width="152" height="36" loading="lazy"></span><h3>');
   let block = html.slice(directory.start, directory.end);
@@ -97,13 +97,23 @@ function applyLibraryCard(html, platform) {
     ? block.slice(0, existing.start) + card + block.slice(existing.end)
     : block.replace('<div class="games-grid">', opening => opening + card + '\n');
   block = block.replace(/<p class="section-subtitle">[^<]*<\/p>/,
-    family === 'Xbox' ? '<p class="section-subtitle">Browse WWBsgames by console, title or genre.</p>'
+    /^ps[45]$/.test(platformId) ? '' : family === 'Xbox' ? '<p class="section-subtitle">Browse WWBsgames by console, title or genre.</p>'
       : '<p class="section-subtitle">Browse WWBsgames or choose an external download source.</p>');
   html = html.slice(0, directory.start) + block + html.slice(directory.end);
+  if (platformId === 'ps4' || platformId === 'ps5') {
+    const earlier = range(html, 'section', tag => /\bid="(?:fpkg-fixes|games-dlcs|ps5-game-patches)"/.test(tag));
+    if (earlier && earlier.start < directory.start) {
+      html = html.slice(0, earlier.start) + block + '\n' + html.slice(earlier.start, directory.start) + html.slice(directory.start + block.length);
+    }
+  }
   const ps5Downloads = '/console/ps5/game-downloads.html';
   return html.replace(/<nav\b(?=[^>]*class="[^"]*\bguide-nav\b)[^>]*>[\s\S]*?<\/nav>/, nav => {
     nav = nav.replace(/WWB’s PS4 and PS5 Game Library/g, 'PlayStation Game Library');
-    if (playStation) nav = nav.replace('href="' + route + '"', 'href="' + library + '"');
+    if (playStation) {
+      nav = nav.replace('href="' + route + '"', 'href="' + library + '"')
+        .replace('href="' + route + '?platform=' + encodeURIComponent(platformFilter) + '"', 'href="' + library + '"')
+        .replace('href="' + library + '">PlayStation Game Library</a>', 'href="' + library + '">' + name + '</a>');
+    }
     if (!nav.includes('href="' + library + '"')) nav = nav.replace('</nav>', '<a href="' + library + '">' + name + '</a></nav>');
     if (platformId === 'ps4' && !nav.includes('href="' + ps5Downloads + '"')) {
       nav = nav.replace('</nav>', '<a href="' + ps5Downloads + '">PS5 game downloads</a></nav>');
@@ -123,7 +133,7 @@ function apply(file, html, data = registry()) {
   if (currentFile === 'console/game-downloads/index.html' || currentFile === 'games-downloads/index.html') {
     return compactOverview(currentFile, html, data);
   }
-  // The PS5 hub explicitly links to the shared PS4/PS5 game download page.
+  // The PS5 hub supplies its own download navigation and card.
   if (normalized(file) === 'console/ps5/index.html') return html;
   if (protectedFile(file, html) || !/<main\b|<div\b[^>]*\bid="main-content"/i.test(html)) return html;
   const platform = platformFor(file, data);

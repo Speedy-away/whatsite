@@ -3436,7 +3436,7 @@
       "id": "apex-legends-spectrum-3-25",
       "name": "Spectrum_Apex",
       "category": "menu",
-      "publication": "include",
+      "publication": "excluded",
       "gameIds": [
         "apex-legends"
       ],
@@ -3577,6 +3577,61 @@
       "controls": [],
       "videos": [],
       "cardTagLimit": 10
+    },
+    {
+      "id": "apex-legends-spectrum-2026-12-02",
+      "name": "Spectrum Apex",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "apex-legends"
+      ],
+      "platforms": [
+        "ps4"
+      ],
+      "version": "2 December 2026",
+      "description": "Spectrum Apex update with ImGui and main SPRX downloads.",
+      "compatibilityText": "PS4. Game update, title ID, firmware and loader requirements unconfirmed.",
+      "tags": [
+        "PS4",
+        "Apex Legends",
+        "SPRX",
+        "ImGui"
+      ],
+      "keywords": [
+        "Spectrum Apex December 2026",
+        "Spectrum_Apex_ImGui.sprx",
+        "Spectrum_Apex.sprx"
+      ],
+      "source": {
+        "postTitle": "Spectrum Apex",
+        "capturedAt": "2026-12-02",
+        "captureFile": "docs/sources/apex-legends/spectrum-2026-12-02.json",
+        "originalDownloadUrls": [
+          "https://cdn.discordapp.com/attachments/1569900865547145246/1577523825040687144/Spectrum_Apex_ImGui.sprx?ex=6b1187cc&is=6b10364c&hm=51580b6fe8d61f374171cae78c274d2dc3848d3a55d261f98807112ac97898a7&",
+          "https://cdn.discordapp.com/attachments/1569900865547145246/1577523825376100453/Spectrum_Apex.sprx?ex=6b1187cc&is=6b10364c&hm=ac5898e7ce0d2fb99d76d9fb49d95fa29c2840447b9f3b17766b5074dbfdff22&"
+        ]
+      },
+      "downloads": [
+        {
+          "id": "apex-legends-spectrum-2026-12-02-imgui",
+          "label": "Download ImGui",
+          "filename": "Spectrum_Apex_ImGui.sprx",
+          "url": "https://cdn.discordapp.com/attachments/1569900865547145246/1577523825040687144/Spectrum_Apex_ImGui.sprx?ex=6b1187cc&is=6b10364c&hm=51580b6fe8d61f374171cae78c274d2dc3848d3a55d261f98807112ac97898a7&",
+          "distribution": "include",
+          "bytes": 3336320,
+          "sha256": "cdb85deb666a58019e58f01daaa348d36f688f8f3f4477f3f99ab6e24542c1ae"
+        },
+        {
+          "id": "apex-legends-spectrum-2026-12-02-main",
+          "label": "Download Spectrum Apex",
+          "filename": "Spectrum_Apex.sprx",
+          "url": "https://cdn.discordapp.com/attachments/1569900865547145246/1577523825376100453/Spectrum_Apex.sprx?ex=6b1187cc&is=6b10364c&hm=ac5898e7ce0d2fb99d76d9fb49d95fa29c2840447b9f3b17766b5074dbfdff22&",
+          "distribution": "include",
+          "bytes": 483104,
+          "sha256": "af0cb72db161198b829a7f2a9b6cc5c3ae6942629f3d87f82024a9e466faec0d"
+        }
+      ]
     },
     {
       "id": "gta5-no-ps-plus",
@@ -18842,7 +18897,7 @@
       "id": "apex-legends-spectrum",
       "name": "Spectrum Apex",
       "category": "menu",
-      "publication": "include",
+      "publication": "excluded",
       "gameIds": [
         "apex-legends"
       ],
@@ -19249,10 +19304,54 @@
       ]
     },
     {
+      "id": "r6s-nware-2026-12-02",
+      "name": "Nware R6",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "rainbow-six-siege"
+      ],
+      "platforms": [
+        "ps4"
+      ],
+      "version": "2 December 2026",
+      "description": "Nware update for Rainbow Six Siege on PS4.",
+      "compatibilityText": "PS4. Game update, title IDs, and firmware compatibility unconfirmed for this build.",
+      "tags": [
+        "PS4",
+        "Rainbow Six Siege",
+        "SPRX"
+      ],
+      "keywords": [
+        "Nware R6",
+        "Nware Rainbow Six Siege PS4",
+        "r6s.sprx"
+      ],
+      "source": {
+        "postTitle": "Nware R6 update",
+        "capturedAt": "2026-12-02",
+        "captureFile": "docs/sources/rainbow-six-siege/nware-2026-12-02.json",
+        "originalDownloadUrls": [
+          "https://cdn.discordapp.com/attachments/1571822588370620486/1577458637851463791/r6s.sprx?ex=6b114b17&is=6b0ff997&hm=a428cb84e4fa10b39b3d517005a74da20c39bad2035a5c85342e7a2af439fbe1&"
+        ]
+      },
+      "downloads": [
+        {
+          "id": "r6s-nware-2026-12-02-sprx",
+          "label": "Download r6s.sprx",
+          "filename": "r6s.sprx",
+          "url": "https://cdn.discordapp.com/attachments/1571822588370620486/1577458637851463791/r6s.sprx?ex=6b114b17&is=6b0ff997&hm=a428cb84e4fa10b39b3d517005a74da20c39bad2035a5c85342e7a2af439fbe1&",
+          "distribution": "include",
+          "bytes": 355072,
+          "sha256": "cecfabf8c70bdaab6dad619a313355b59be8d809e6848f463f29debd730fa7d0"
+        }
+      ]
+    },
+    {
       "id": "r6s-nware",
       "name": "Nware",
       "category": "menu",
-      "publication": "include",
+      "publication": "excluded",
       "gameIds": [
         "rainbow-six-siege"
       ],
@@ -19750,6 +19849,60 @@
         "Gold",
         "Money",
         "XP"
+      ]
+    },
+    {
+      "id": "rdr2-tuberculosis-mods",
+      "name": "Tuberculosis Mods",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "rdr2"
+      ],
+      "platforms": [
+        "PS4"
+      ],
+      "version": "RDR2 1.32",
+      "gameVersions": [
+        "1.32"
+      ],
+      "description": "Red Dead Redemption 2 mod menu by Dreddsy for PS4 game update 1.32.",
+      "tags": [
+        "PS4",
+        "RDR2",
+        "Game 1.32",
+        "SPRX",
+        "Mod menu"
+      ],
+      "keywords": [
+        "Tuberculosis Mods",
+        "Dreddsy",
+        "RDR2 1.32 PS4 mod menu",
+        "Red Dead Redemption 2 Tuberculosis Mods",
+        "rdr2_menu.sprx"
+      ],
+      "images": [
+        {
+          "original": "/assets/images/ps4-rdr2/tuberculosis-mods-preview.png",
+          "caption": "Tuberculosis Mods menu by Dreddsy in Red Dead Redemption 2."
+        }
+      ],
+      "source": {
+        "postUrl": "https://www.mediafire.com/file/5ojikdb3r20kdcy/rdr2_menu.sprx/file",
+        "originalDownloadUrls": [
+          "https://www.mediafire.com/file/5ojikdb3r20kdcy/rdr2_menu.sprx/file"
+        ],
+        "captureFile": "docs/sources/rdr2/tuberculosis-mods.json",
+        "capturedAt": "2026-12-02"
+      },
+      "downloads": [
+        {
+          "id": "rdr2-tuberculosis-mods",
+          "filename": "rdr2_menu.sprx",
+          "url": "https://www.mediafire.com/file/5ojikdb3r20kdcy/rdr2_menu.sprx/file",
+          "label": "Download",
+          "distribution": "include"
+        }
       ]
     }
   ]
