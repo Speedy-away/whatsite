@@ -33,6 +33,15 @@ test('each menu pairs its supplied image with its original source and verified d
     assert.ok(card.includes(item.source.postUrl));
     for (const download of item.downloads) {
       const matches = manifest.filter(file => file.downloadId === download.id);
+      if (download.distribution === 'excluded') {
+        assert.equal(matches.length, 1);
+        assert.ok(!html.includes(matches[0].local));
+        assert.ok(!html.includes(download.url));
+        const bytes = fs.readFileSync(path.join(root, matches[0].local));
+        assert.equal(bytes.length, download.bytes);
+        assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), download.sha256);
+        continue;
+      }
       if (download.id === "ps5-gta6-leonida-v04b1-beta") {
         const capture = require("../../docs/sources/gta6/leonida-v0.4b1-beta.json");
         assert.equal(matches.length, 0);
