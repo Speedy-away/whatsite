@@ -132,8 +132,8 @@ if (require.main === module) {
   if (!process.argv[2]) throw Error('Usage: node scripts/import-playstation-library.cjs <saved-reference.html>');
   console.log(write(process.argv[2], path.join(root, 'assets/playstation-library')));
   require('./build-playstation-library-sitemap.cjs').build();
-  require('./build-playstation-platform-pages.cjs').build();
-  require('./build-playstation-library-formats.cjs').build().catch(error => {
+  require('./build-playstation-library-formats.cjs').build()
+    .then(() => require('./build-playstation-platform-pages.cjs').build()).catch(error => {
     console.error(error.message);
     process.exitCode = 1;
   });

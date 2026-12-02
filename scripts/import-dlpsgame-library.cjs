@@ -247,8 +247,8 @@ if (require.main === module) {
   const merged = mergeSnapshots(input,readCatalog(directory),key=>fs.existsSync(path.join(root,imagePath.slice(1),key+'.jpg')));
   writeCatalog(directory,merged);
   require('./build-playstation-library-sitemap.cjs').build();
-  require('./build-playstation-platform-pages.cjs').build();
-  require('./build-playstation-library-formats.cjs').build().catch(error => {
+  require('./build-playstation-library-formats.cjs').build()
+    .then(() => require('./build-playstation-platform-pages.cjs').build()).catch(error => {
     console.error(error.message);
     process.exitCode = 1;
   });

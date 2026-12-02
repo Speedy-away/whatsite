@@ -55,9 +55,13 @@ test('new authored text falls back to English while missing catalogued translati
 test('runtime-independent language links and sitemap generation cover all language routes',t=>{
  const {ctx,page,source}=fixture(),folder=fs.mkdtempSync(path.join(os.tmpdir(),'multilingual-seo-'));t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
  ctx.pages=new Map([[page.page,page]]);fs.writeFileSync(path.join(folder,'index.html'),source);const out=path.join(folder,'site');fs.mkdirSync(out);
+ fs.writeFileSync(path.join(out,'sitemap-playstation-games.xml'),'<urlset/>');
  const report=builder.generate({root:folder,output:out,context:ctx});assert.equal(report.pages,20);assert.equal(report.englishPages,1);
  for(const code of html.codes){assert.ok(fs.existsSync(path.join(out,code,'index.html')));assert.ok(fs.readFileSync(path.join(out,'sitemaps',code+'.xml'),'utf8').includes('<loc>'+html.origin+'/'+code+'/</loc>'));}
- assert.ok(fs.readFileSync(path.join(out,'robots.txt'),'utf8').includes('Sitemap: '+html.origin+'/sitemap-index.xml'));assert.equal((fs.readFileSync(path.join(out,'sitemap-index.xml'),'utf8').match(/<sitemap>/g)||[]).length,21);
+ assert.ok(fs.readFileSync(path.join(out,'robots.txt'),'utf8').includes('Sitemap: '+html.origin+'/sitemap-index.xml'));
+ const index=fs.readFileSync(path.join(out,'sitemap-index.xml'),'utf8');
+ assert.ok(index.includes('<loc>'+html.origin+'/sitemap-playstation-games.xml</loc>'));
+ assert.equal((index.match(/<sitemap>/g)||[]).length,22);
 });
 
 test('localized PlayStation packages stay in the selected language without entering its sitemap',t=>{

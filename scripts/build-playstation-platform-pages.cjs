@@ -55,8 +55,9 @@ function buildTitleIndex(platform, catalogPage, listings) {
 
 const formatLink = url => /^(?:\/(?![/\\])|https?:\/\/)/i.test(url || '');
 const packageNames = {base:'Base game', bundle:'Bundle', update:'Update', dlc:'DLC', fix:'Fix', patch:'Patch', other:'Other'};
+const regionNames = {USA: 'North America', US: 'North America', EUR: 'Europe', EU: 'Europe', JPN: 'Japan', ASIA: 'Asia'};
 
-function buildGames(listings, sources, genres) {
+function buildGames(listings, sources, genres, formats) {
   const template = publishAds(game, fs.readFileSync(path.join(root, game), 'utf8'));
   const ad = template.match(/<!-- BEGIN SITE AD -->\s*([\s\S]*?)\s*<!-- END SITE AD -->/)?.[1];
   const native = ad?.match(/<script\b[^>]*src="([^"]+)"[^>]*><\/script>/);
@@ -96,8 +97,11 @@ function buildGames(listings, sources, genres) {
     const kinds = [...new Set(files.map(file => file.kind))];
     const tags = [name, platform, 'game files', ...titleIds, ...categories];
     if (/^PS[45]$/.test(platform)) tags.push(`${name} ${platform} PKG`);
-    for (const kind of kinds) if (['update','dlc','fix','patch'].includes(kind)) tags.push(`${name} ${packageNames[kind]}`);
+    for (const kind of kinds) if (['update','dlc','fix','patch','bundle'].includes(kind)) tags.push(packageNames[kind]);
+    for (const region of listing.regions || []) if (Object.hasOwn(regionNames, region)) tags.push(regionNames[region]);
+    for (const [format] of formats[id] || []) tags.push(format === 'packizard' ? 'Packizard' : format.toUpperCase());
     if (name.includes('(GTA 6)')) tags.push('GTA 6 PKG', 'GTA 6 files');
+    const keywords = [...new Set(tags)];
     const store = listing.store || sources[id]?.store;
     const sourceUrls = [...new Set(detail.sourcePages || [])];
     if (!files.length && !sourceUrls.length && detail.page) sourceUrls.push(detail.page);
@@ -105,11 +109,11 @@ function buildGames(listings, sources, genres) {
       ...sourceUrls.map((url, i) => ({url, label: 'Source listing' + (sourceUrls.length > 1 ? ' ' + (i + 1) : '')}))];
     const editions = sources[id]?.editions || [];
     const schema = {'@context': 'https://schema.org', '@type': 'VideoGame', name, gamePlatform: platform,
-      ...(slug ? {url, description, keywords: tags} : {})};
+      ...(slug ? {url, description, keywords} : {})};
     if (categories.length) schema.genre = categories;
     const header = [
       `<link rel="canonical" href="${url}">`,
-      `<meta name="keywords" content="${escape(tags.join(', '))}">`,
+      `<meta name="keywords" content="${escape(keywords.join(', '))}">`,
       ...(slug ? [`<meta property="og:url" content="${url}">`,
         `<meta property="og:title" content="${escape(title)}">`,
         `<meta property="og:description" content="${escape(description)}">`] : []),
@@ -161,7 +165,7 @@ function build() {
   const sources = asset('pspkg-editions.json');
   const catalog = [...asset('recent-releases.json'), ...asset('index.json').titles]
     .map(listing => ({...listing, slug: listing.slug || sources[listing.id]?.slug}));
-  buildGames(catalog, sources, asset('genres.json'));
+  buildGames(catalog, sources, asset('genres.json'), asset('formats.json'));
   const titleIndexes = [];
   for (const [platform, file] of Object.entries(platformPages)) {
     const titleId = {PS2: 'SLUS and SLES', PS3: 'BLUS and BLES', PS4: 'CUSA', PS5: 'PPSA',

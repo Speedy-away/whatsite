@@ -276,7 +276,9 @@ function generate({root,output,rewrite=(value)=>value,prepare=(source,name)=>req
  }
  if(ctx.icons?.size)ctx.shared.set('assets/locale-shared/navigation-icons.svg','<svg xmlns="http://www.w3.org/2000/svg">'+[...ctx.icons].map(([id,icon])=>'<symbol id="'+id+'" viewBox="'+html.escape(icon.viewBox)+'">'+icon.body+'</symbol>').join('')+'</svg>');
  for(const [name,source]of ctx.shared){const content=rewrite(source,name);bytes+=Buffer.byteLength(content);if(!estimate){const file=path.join(output,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content);}}
- const index='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[html.origin+'/sitemap.xml',...sitemapFiles].map(url=>'<sitemap><loc>'+url+'</loc></sitemap>').join('\n')+'\n</sitemapindex>\n';bytes+=Buffer.byteLength(index);
+ const gameSitemap='sitemap-playstation-games.xml';
+ const gameSitemaps=fs.existsSync(path.join(output||root,gameSitemap))?[html.origin+'/'+gameSitemap]:[];
+ const index='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[html.origin+'/sitemap.xml',...gameSitemaps,...sitemapFiles].map(url=>'<sitemap><loc>'+url+'</loc></sitemap>').join('\n')+'\n</sitemapindex>\n';bytes+=Buffer.byteLength(index);
  if(!estimate){fs.writeFileSync(path.join(output,'sitemap-index.xml'),index);const file=path.join(output,'robots.txt'),before=fs.existsSync(file)?fs.readFileSync(file,'utf8'):'User-agent: *\nAllow: /\n';fs.writeFileSync(file,before.replace(/^Sitemap:.*$/gm,'').trimEnd()+'\nSitemap: '+html.origin+'/sitemap-index.xml\n');}
  return {pages:count,englishPages:ctx.pages.size,languages:html.codes.length,bytes,sharedFiles:ctx.shared.size};
 }
