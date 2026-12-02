@@ -18,6 +18,7 @@ const compact = row => Object.fromEntries(Object.entries(row).filter(([,v]) => v
 const signedQuery = /^(?:token|expires|signature|sig|hm|x-amz-.+|auth|key-pair-id)$/i;
 const legacyPlatforms = new Set(['PS2', 'PS3', 'PSP', 'PS Vita']);
 const handheld = platform => platform === 'PSP' || platform === 'PS Vita';
+const providerHosts = {DLPSGame: 'dlpsgame.com', DownloadGamePSP: 'downloadgamepsp.org', SuperPSX: 'superpsx.com', Romslab: 'romslab.com'};
 const titleIdsByPlatform = {
   PS2: /\b(?:SLUS|SCUS|SLES|SCES|SLPS|SLPM|SCPS|SLAJ|SCAJ)[ _-]?\d{3}\.?\d{2}\b/gi,
   PS3: /\b(?:BL[AEJKU][SM]|BC[AEJKU][SM]|NP[AEJU][ABD])[\s-]?\d{5}\b/gi,
@@ -48,10 +49,10 @@ function webUrl(value, base) {
 
 function coverSource(post) {
   const body = post.content?.rendered || '';
-  const img = /<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(body)?.[1];
+  const img = post.jetpack_featured_media_url || /<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(body)?.[1];
   if (!img) return '';
   const url = webUrl(img, post.link);
-  if (!url || !/(?:^|\.)(?:dlpsgame\.com|downloadgamepsp\.org|googleusercontent\.com|blogspot\.com|imgur\.com|postimg\.cc|ibb\.co)$/i.test(url.hostname)) return '';
+  if (!url || !/(?:^|\.)(?:dlpsgame\.com|superpsx\.com|romslab\.com|downloadgamepsp\.org|googleusercontent\.com|blogspot\.com|imgur\.com|postimg\.cc|ibb\.co)$/i.test(url.hostname)) return '';
   url.protocol = 'https:';
   url.hash = '';
   return url.href;
@@ -61,9 +62,9 @@ function downloadPage(url) {
   return url.hostname.replace(/^www\./, '') === 'downloadgameps3.net' && /^\/archives\/\d+\/?$/.test(url.pathname);
 }
 
-function listingPage(value, platform) {
+function listingPage(value, provider) {
   const url = webUrl(value);
-  const expectedHost = handheld(platform) ? 'downloadgamepsp.org' : 'dlpsgame.com';
+  const expectedHost = providerHosts[provider];
   return url && url.hostname.replace(/^www\./, '') === expectedHost && url.pathname !== '/' &&
     !url.search && !url.hash ? url.href : '';
 }
@@ -160,27 +161,30 @@ function readCatalog(directory) {
   return {index,details};
 }
 
-function mergeSnapshots(snapshots,{index,details},hasCover) {
+function mergeSnapshots(snapshots,{index,details},hasCover,{source,remoteCovers=false}={}) {
+  if (source && !Object.hasOwn(providerHosts, source)) throw Error('Unknown catalog provider');
   const existing = new Map(index.titles.map((game,i)=>[game.id,i]));
   const totals = {};
   for (const [platform,posts] of Object.entries(snapshots)) {
     const legacy = legacyPlatforms.has(platform);
     if ((!legacy && !['PS4','PS5'].includes(platform)) || !Array.isArray(posts) || !posts.length) throw Error('Invalid platform snapshot');
-    const provider = handheld(platform) ? 'DownloadGamePSP' : 'DLPSGame';
+    const provider = source || (handheld(platform) ? 'DownloadGamePSP' : 'DLPSGame');
     const counts = {listings:0,covers:0,withLinks:0,links:0};
     totals[platform] = counts;
     for (const post of posts) {
-      const name = plain(post.title?.rendered);
+      const title = plain(post.title?.rendered);
+      const name = provider === 'SuperPSX' || provider === 'Romslab'
+        ? title.replace(/\s*PS[45](?:\s+PKG)?(?:\s+Free Download)?$/i, '') : title;
       if (!Number.isSafeInteger(post.id) || !name || typeof post.content?.rendered !== 'string') throw Error('Invalid catalog entry');
-      const page = listingPage(post.link, platform);
-      if (legacy && !page) throw Error('Unexpected listing page: ' + post.link);
+      const page = listingPage(post.link, provider);
+      if ((legacy || source) && !page) throw Error('Unexpected listing page: ' + post.link);
       const id = digest(provider.toLowerCase() + ':' + platform + ':' + post.id).slice(0,16);
       const {files,titleIds,regions,notes} = parseLinks(post, platform);
       const image = coverSource(post);
-      const cover = image && hasCover(coverKey(image)) ? imagePath + coverKey(image) + '.jpg' : legacy ? image : '';
+      const cover = image && hasCover(coverKey(image)) ? imagePath + coverKey(image) + '.jpg' : legacy || remoteCovers ? image : '';
       const date = /^\d{4}-\d{2}-\d{2}T/.test(post.modified_gmt || '') ? post.modified_gmt + 'Z' : '';
       const facets = distinct(files.map(file=>(file.region || 'Unspecified')+':'+file.kind));
-      const title = compact({id,name,platform,cover,titleIds,count:files.length,facets,
+      const listing = compact({id,name,platform,cover,titleIds,count:files.length,facets,
         regions:distinct([...regions,...facets.map(facet=>facet.split(':')[0])]),date,source:provider});
       const bucket = details[parseInt(shard(id),16)];
       const detail = {...compact({name,platform,cover,titleIds,date,source:provider,notes,page}),files};
@@ -192,28 +196,34 @@ function mergeSnapshots(snapshots,{index,details},hasCover) {
         detail.files = [...retained.values()];
         if (!detail.page && bucket[id].page) detail.page = bucket[id].page;
         const old = index.titles[position];
-        if (!title.cover && old.cover) detail.cover = title.cover = old.cover;
-        title.titleIds = detail.titleIds = distinct([...(old.titleIds||[]),...titleIds]);
-        title.count = detail.files.length;
-        title.facets = distinct([...(old.facets||[]),...facets]);
-        title.regions = distinct([...(old.regions||[]),...(title.regions||[])]);
-        index.titles[position] = compact(title);
+        if (!listing.cover && old.cover) detail.cover = listing.cover = old.cover;
+        listing.titleIds = detail.titleIds = distinct([...(old.titleIds||[]),...titleIds]);
+        listing.count = detail.files.length;
+        listing.facets = distinct([...(old.facets||[]),...facets]);
+        listing.regions = distinct([...(old.regions||[]),...(listing.regions||[])]);
+        index.titles[position] = compact(listing);
       } else {
         existing.set(id,index.titles.length);
-        index.titles.push(title);
+        index.titles.push(listing);
       }
       bucket[id] = {...compact(detail),files:detail.files};
       counts.listings++;
-      if (title.cover) counts.covers++;
+      if (listing.cover) counts.covers++;
       if (detail.files.length) counts.withLinks++;
       counts.links += detail.files.length;
     }
   }
   index.revision = digest(JSON.stringify(details)).slice(0,16);
-  const {PSP, 'PS Vita': vita, ...dlpsgame} = totals;
-  index.stats = {...index.stats,titles:index.titles.length,links:index.titles.reduce((count,game)=>count+game.count,0),
-    dlpsgame:{...index.stats?.dlpsgame,...dlpsgame}};
-  if (PSP || vita) index.stats.downloadgamepsp = {...index.stats.downloadgamepsp, ...(PSP && {PSP}), ...(vita && {'PS Vita':vita})};
+  index.stats = {...index.stats,titles:index.titles.length,links:index.titles.reduce((count,game)=>count+game.count,0)};
+  for (const platform of Object.keys(totals)) {
+    const provider = source || (handheld(platform) ? 'DownloadGamePSP' : 'DLPSGame');
+    const records = index.titles.filter(game => game.platform === platform && game.source === provider);
+    const key = provider.toLowerCase();
+    index.stats[key] = {...index.stats[key], [platform]: {
+      listings: records.length, covers: records.filter(game => game.cover).length,
+      withLinks: records.filter(game => game.count).length, links: records.reduce((sum, game) => sum + game.count, 0)
+    }};
+  }
   return {index,details,totals};
 }
 

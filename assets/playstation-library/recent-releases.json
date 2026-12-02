@@ -7,7 +7,7 @@
     "titleIds": [
       "PPSA01547"
     ],
-    "cover": "/assets/images/ps5-game-saves/gta-6.avif",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png?w=400",
     "genres": [
       "Action",
       "Adventure"
@@ -18,6 +18,24 @@
         "label": "Editions, upgrades and troubleshooting",
         "url": "https://www.playstation.com/en-gb/support/games/gta-vi-support/",
         "button": "PlayStation support"
+      },
+      {
+        "label": "Backport 4.xx+ with fixes",
+        "notes": "PPSA38500 · v01.002.001 · Direct PKG",
+        "button": "Open PKG host",
+        "url": "https://vik1ngf1le.online/f/gLNced2xaa",
+        "section": "downloads",
+        "format": "PKG",
+        "kind": "bundle"
+      },
+      {
+        "label": "PPSA38500 archive",
+        "notes": "v01-002 as listed by FileKeeper · RAR",
+        "button": "Open archive host",
+        "url": "https://filekeeper.net/x4lakce5cdfd/Grand-Theft-Auto-VI-PPSA38500-v01-002.rar",
+        "section": "downloads",
+        "format": "RAR",
+        "kind": "base"
       }
     ],
     "slug": "ps5-grand-theft-auto-vi"
@@ -35,7 +53,8 @@
       "Party"
     ],
     "store": "https://store.playstation.com/en-us/product/EP8021-CUSA60037_00-WINXCLUBMOONQPS4",
-    "slug": "ps4-winx-club-moonlight-quest"
+    "slug": "ps4-winx-club-moonlight-quest",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/0212/48ac14138c624893d5aa17344d2e6ab4ec4bb74385a3eb4c.png?w=400"
   },
   {
     "id": "6a7a515000000003",
@@ -47,7 +66,8 @@
       "Adventure"
     ],
     "store": "https://store.playstation.com/en-us/concept/10015844/",
-    "slug": "ps5-shrek-2-remastered"
+    "slug": "ps5-shrek-2-remastered",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1520/55a2d8335f4cf30e94ae7747778dc007fda46a2c963e44ac.png?w=400"
   },
   {
     "id": "6a7a515000000004",
@@ -62,7 +82,8 @@
       "Role-Playing"
     ],
     "store": "https://store.playstation.com/en-us/product/JP6347-PPSA35790_00-0987547802872025",
-    "slug": "ps5-solo-leveling-arise-overdrive"
+    "slug": "ps5-solo-leveling-arise-overdrive",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202604/2202/1da123169d3324ebc636ffc6fd43f1b0560c552a700c9982.png?w=400"
   },
   {
     "id": "6a7a515000000005",
@@ -75,6 +96,15 @@
     ],
     "store": "https://store.playstation.com/en-us/concept/10018112/",
     "cover": "/assets/images/playstation-library/dlpsgame/63f896fd17348c344a8a.jpg",
-    "slug": "ps5-godzilla-destroy-all-monsters-melee-remastered"
+    "slug": "ps5-godzilla-destroy-all-monsters-melee-remastered",
+    "links": [
+      {
+        "label": "Catalogued PS5 package listings",
+        "notes": "Compare the downloads and source information already in the library.",
+        "button": "Browse package links",
+        "url": "/console/playstation-library/games/83/8343362c6c64adec.html",
+        "section": "downloads"
+      }
+    ]
   }
 ]

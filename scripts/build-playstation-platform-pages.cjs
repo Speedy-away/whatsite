@@ -107,7 +107,6 @@ function buildGames(listings, sources, genres, formats) {
     if (!files.length && !sourceUrls.length && detail.page) sourceUrls.push(detail.page);
     const links = [{url: store, label: 'PlayStation Store'}, ...(listing.links || []),
       ...sourceUrls.map((url, i) => ({url, label: 'Source listing' + (sourceUrls.length > 1 ? ' ' + (i + 1) : '')}))];
-    const editions = sources[id]?.editions || [];
     const schema = {'@context': 'https://schema.org', '@type': 'VideoGame', name, gamePlatform: platform,
       ...(slug ? {url, description, keywords} : {})};
     if (categories.length) schema.genre = categories;
@@ -129,14 +128,21 @@ function buildGames(listings, sources, genres, formats) {
         : `<li><a href="${escape(href)}" rel="nofollow">${label}</a> <small>${metadata}</small></li>`;
     });
     const linkRows = links.filter(link => formatLink(link.url)).map(link => `<a class="action secondary" href="${escape(link.url)}">${escape(link.label)}</a>`);
+    const featuredLinks = section => links.filter(link => formatLink(link.url) && (link.section || 'official') === section)
+      .map(({url, label, button, notes}) => `<div class="package-row"><div><h3>${escape(label)}</h3>${notes ? `<p class="meta-line">${escape(notes)}</p>` : ''}</div>
+        <a class="action ${section === 'downloads' ? 'primary' : 'secondary'}" href="${escape(url)}">${escape(button || 'Open PlayStation Store')}</a></div>`).join('\n');
+    const downloadRows = listing.store ? featuredLinks('downloads') : '';
+    const officialRows = listing.store ? featuredLinks('official') : '';
+    const releaseDate = listing.store && /^\d{4}-\d{2}-\d{2}$/.test(listing.date) ? listing.date : '';
     const content = `<article id="game-detail" data-game-id="${id}" data-platform="${platform}" data-slug="${slug || ''}" aria-live="polite">
-      <header class="detail-header">${cover(listing)}<div><p class="label-line">${platform}</p><h1>${escape(name)}</h1><p class="meta-line">${escape(titleIds.join(' · '))}</p></div></header>
+      <header class="detail-header${listing.store ? ' detail-header--featured' : ''}">${cover(listing)}<div><p class="label-line">${platform}${releaseDate ? ` · <time datetime="${releaseDate}">${new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(releaseDate))}</time>` : ''}</p><h1>${escape(name)}</h1><p class="meta-line">${escape(titleIds.join(' · '))}</p></div></header>
       ${categories.length ? `<p class="genre-labels">${categories.map(tag => `<span>${escape(tag)}</span>`).join(' ')}</p>` : ''}
-      <h2>Downloads &amp; support</h2>
+      ${listing.store ? `${downloadRows ? `<section class="featured-downloads"><h2>Downloads</h2><div class="file-list">${downloadRows}</div></section>` : ''}
+      <section class="featured-downloads"><h2>PlayStation Store &amp; support</h2><div class="file-list">${officialRows}</div></section>` : `<h2>Downloads &amp; support</h2>
       ${linkRows.length ? `<div class="file-list">${linkRows.join('\n')}</div>` : ''}
       ${packageRows.length ? (slug ? `<div class="file-list">${packageRows.join('\n')}</div>` : `<ul class="static-game-downloads">${packageRows.join('\n')}</ul>`) : ''}
-      ${packageRows.length || linkRows.length ? '' : '<p>No download links are listed for this game.</p>'}
-      ${editions.length ? `<details class="source-notes"><summary>Editions listed by PSPKG</summary><p>PSPKG requires verification to reveal the host URLs.</p><ul>${editions.map(edition => `<li>${escape(edition)}</li>`).join('')}</ul></details>` : ''}
+      ${packageRows.length || linkRows.length ? '' : '<p>No download links are listed for this game.</p>'}`}
+
     </article>`;
     const back = '/' + platformPages[platform] + '#catalog';
     const html = slug ? template.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
@@ -179,7 +185,7 @@ function build() {
     const url = origin + '/' + file;
     const listings = catalog.filter(listing => listing.platform === platform);
     const featured = listings.filter(listing => listing.store);
-    const latest = listings.slice().sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) ||
+    const latest = listings.filter(listing => !listing.store).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) ||
       a.name.localeCompare(b.name)).slice(0, 24);
     if (!latest.length) throw Error('No games for ' + platform);
     const indexPages = buildTitleIndex(platform, file, listings);

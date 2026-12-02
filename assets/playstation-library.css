@@ -289,6 +289,9 @@
 .release-shelf { margin-block: 22px 26px; }
 .release-shelf h3 { margin-bottom: 10px; }
 .release-shelf .game-card h3 { margin-bottom: 0; }
+#game-detail .detail-header--featured { grid-template-columns: clamp(88px, 13vw, 152px) minmax(0, 1fr); }
+.featured-downloads { margin-top: 24px; }
+.featured-downloads .package-row { padding: 14px; }
 @media (max-width: 1439px), (max-height: 649px) {
   .ps-library .main-content:not(.transfer-main) > .site-ad-layout { display: flex; flex-direction: column; }
   .ps-library .site-ad-layout > .site-ad { order: 1; margin-block: 8px 16px; }

@@ -77,9 +77,9 @@ const json = async url => {
   return response.json();
 };
 let indexPromise;
-const index = () => indexPromise ||= json(dataRoot + 'index.json?v=standalone-games-1');
-const releases = () => json(dataRoot + 'recent-releases.json').catch(() => []);
-const sourceEditions = () => json(dataRoot + 'pspkg-editions.json?v=2').catch(() => ({}));
+const index = () => indexPromise ||= json(dataRoot + 'index.json?v=catalog-refresh-2');
+const releases = () => json(dataRoot + 'recent-releases.json?v=3').catch(() => []);
+const sourceEditions = () => json(dataRoot + 'pspkg-editions.json?v=3').catch(() => ({}));
 const shards = new Map();
 async function getGame(id, catalog) {
   if (!gameId.test(id || '')) return null;
@@ -157,14 +157,6 @@ function updateDownloadsLink(platform) {
   link.textContent = scoped ? `${platform} game downloads` : 'Game downloads';
 }
 
-function listedEditions(record) {
-  if (!record?.editions?.length) return '';
-  return `<details class="source-notes"><summary>Editions listed by PSPKG</summary>
-    <p>PSPKG requires verification to reveal the host URLs for these editions.</p>
-    <ul>${record.editions.map(edition => `<li>${esc(edition)}</li>`).join('')}</ul>
-  </details>`;
-}
-
 function renderGame(id, game, filters, related, sourceRecord) {
   const detail = $('game-detail');
   const regionOptions = [...new Set(game.files.map(file => regionKey(file.region)))].sort();
@@ -199,7 +191,6 @@ function renderGame(id, game, filters, related, sourceRecord) {
     <p class="detail-note">${label(legacy ? 'legacy-install-note' : 'install-note')}</p>
     ${game.notes || legacySource ? `<details class="source-notes"><summary>${label('source-notes')}</summary>
       ${game.notes ? `<p>${esc(game.notes)}</p>` : ''}${legacySource}</details>` : ''}
-    ${listedEditions(sourceRecord)}
     ${game.files.length ? `
     <div class="file-filter">
       <h3>${label('package-links')}</h3>
@@ -333,7 +324,11 @@ async function library() {
     }
     state.hidden = filtered.length > 0;
     state.textContent = msg('no-games');
-    more.hidden = visible >= filtered.length;
+    const showShelf = $('release-results') && sort.value === 'recent' &&
+      ![search, genre, region, kind, format].some(field => field?.value);
+    const recentIds = new Set(showShelf ? recent.map(game => game.id) : []);
+    const gridTitles = recentIds.size ? filtered.filter(game => !recentIds.has(game.id)) : filtered;
+    more.hidden = visible >= gridTitles.length;
     // Append the next page so previously loaded images and focus remain intact.
     const start = reset ? 0 : results.childElementCount;
     const filters = query();
@@ -343,9 +338,8 @@ async function library() {
         ${cover(g, true)}
         <div><p class="card-meta"><strong>${esc(g.platform)}</strong></p><h3>${esc(g.name)}</h3>${g.genres.length ? `<p class="genre-labels">${g.genres.map(name => `<span>${esc(name)}</span>`).join('')}</p>` : ''}</div>
       </a>`;
-    const cards = filtered.slice(start, visible).map(card).join('');
+    const cards = gridTitles.slice(start, visible).map(card).join('');
     if (reset && $('release-results')) {
-      const recentIds = new Set(recent.map(g => g.id));
       const shelf = filtered.filter(g => recentIds.has(g.id))
         .sort((a, b) => b.date.localeCompare(a.date));
       $('release-results').innerHTML = shelf.map(card).join('');
@@ -393,7 +387,7 @@ async function library() {
   try {
     const [catalog, genres, verified, fetchedFacets, sourceRecords] = await Promise.all([
       index(), json(dataRoot + 'genres.json?v=1').catch(() => ({})), releases(),
-      format ? json(dataRoot + 'formats.json?v=1').catch(() => null) : null, sourceEditions()
+      format ? json(dataRoot + 'formats.json?v=2').catch(() => null) : null, sourceEditions()
     ]);
     recent = verified;
     data = catalog;
@@ -496,17 +490,6 @@ async function gamePage() {
         return;
       }
       updateDownloadsLink(official.platform);
-      const links = [{url: official.store, label: 'Digital game', button: 'PlayStation Store'}, ...(official.links || [])];
-      detail.innerHTML = `
-        <header class="detail-header">${cover(official)}<div>
-          <p class="label-line">${esc(official.platform)} · ${esc(dateFmt.format(new Date(official.date)))}</p>
-          <h1>${esc(official.name)}</h1><p class="meta-line">${(official.titleIds || []).map(esc).join(' · ')}</p>
-        </div></header>
-        <h2>Downloads &amp; support</h2>
-        <p class="detail-note">Get the digital game from PlayStation Store, then download it from your console’s Game Library.</p>
-        <div class="file-list">${links.map(({url, label, button}) => `
-          <article class="package-row"><h3>${esc(label)}</h3>${sourceLink(url, button || 'Open', {button: true})}</article>`).join('')}</div>
-        ${listedEditions(sourceRecord)}`;
       return;
     }
     const catalog = await index();

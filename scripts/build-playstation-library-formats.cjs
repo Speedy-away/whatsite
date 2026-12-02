@@ -9,6 +9,7 @@ async function build({check = false} = {}) {
   const {fileFormats, regionKey} = await import('../assets/playstation-library-formats.mjs');
   const directory = path.join(root, 'assets/playstation-library');
   const {titles} = JSON.parse(fs.readFileSync(path.join(directory, 'index.json'), 'utf8'));
+  const releases = JSON.parse(fs.readFileSync(path.join(directory, 'recent-releases.json'), 'utf8'));
   const games = {};
   const shards = new Map();
   for (const {id, platform} of titles) {
@@ -24,6 +25,11 @@ async function build({check = false} = {}) {
       }
     }
     if (facets.size) games[id] = [...facets.values()];
+  }
+  for (const release of releases) {
+    const rows = (release.links || []).filter(link => link.format && link.kind)
+      .flatMap(link => fileFormats(link, release).map(format => [format, regionKey(link.region), link.kind]));
+    if (rows.length) games[release.id] = rows;
   }
   const json = '{\n' + Object.entries(games).map(([id, facets]) =>
     JSON.stringify(id) + ':' + JSON.stringify(facets)).join(',\n') + '\n}\n';
