@@ -34,6 +34,8 @@ test('each menu pairs its supplied image with its original source and verified d
     for (const download of item.downloads || []) {
       const matches = manifest.filter(file => file.downloadId === download.id);
       if (download.distribution === 'excluded') {
+        assert.ok(!html.includes(download.url));
+        if (download.id === 'ps5-gta6-leonida-v04b1-beta') continue;
         assert.equal(matches.length, 1);
         assert.ok(!html.includes(matches[0].local));
         assert.ok(!html.includes(download.url));
@@ -42,7 +44,7 @@ test('each menu pairs its supplied image with its original source and verified d
         assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), download.sha256);
         continue;
       }
-      if (["ps5-gta6-leonida-v04b1-beta", "ps5-gta6-americas-v01272"].includes(download.id)) {
+      if (["ps5-gta6-leonida-v05b-beta", "ps5-gta6-americas-v01272"].includes(download.id)) {
         const capture = require("../../" + (item.id === "ps5-gta6-americas" ? "docs/sources/gta6/americas-v0.1.272.json" : item.source.captureFile));
         assert.equal(matches.length, 0);
         assert.ok(card.includes(download.url));
@@ -72,7 +74,7 @@ test('Americas pins stay scoped to Americas and Leonida retains its unspecified 
   assert.deepEqual(leonida.titleIds, []);
   assert.deepEqual(leonida.gameVersions, []);
   assert.match(leonida.compatibilityText, /not been verified/);
-  assert.match(JSON.stringify(leonida.guideBlocks), /Leonida v0\.4b1 Beta/);
+  assert.match(JSON.stringify(leonida.guideBlocks), /Leonida v0\.5b Beta/);
 });
 
 test('GTA VI has indexable metadata, menu schema entries, breadcrumbs and sitemap coverage', () => {

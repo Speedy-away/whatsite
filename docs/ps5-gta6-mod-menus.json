@@ -194,7 +194,7 @@
       "platforms": [
         "ps5"
       ],
-      "version": "v0.4b1 Beta",
+      "version": "v0.5b Beta",
       "images": [
         {
           "original": "/assets/images/ps5-gta6/leonida-v0.4b1-beta.png",
@@ -203,21 +203,31 @@
       ],
       "screenshotPopup": true,
       "source": {
-        "postUrl": "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
-        "capturedAt": "2026-12-02",
-        "captureFile": "docs/sources/gta6/leonida-v0.4b1-beta.json",
+        "postUrl": "https://www.mediafire.com/file/9wcoxu6ud9x8khc/Leonida_v0.5b_Beta.zip/file",
+        "capturedAt": "2026-12-03",
+        "captureFile": "docs/sources/gta6/leonida-v0.5b-beta.json",
         "originalDownloadUrls": [
+          "https://www.mediafire.com/file/9wcoxu6ud9x8khc/Leonida_v0.5b_Beta.zip/file",
           "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
           "https://www.mediafire.com/file/d9tenfvljaockpv/GTA_VI_Menu_LeonidaLoader.rar/file"
         ]
       },
       "downloads": [
         {
+          "id": "ps5-gta6-leonida-v05b-beta",
+          "label": "Download v0.5b Beta",
+          "filename": "Leonida_v0.5b_Beta.zip",
+          "url": "https://www.mediafire.com/file/9wcoxu6ud9x8khc/Leonida_v0.5b_Beta.zip/file",
+          "bytes": 22044007,
+          "sha256": "c2c700958d76c411eba7c0c4bec41296521ff4d6d015500c67c44568cead468e",
+          "distribution": "include"
+        },
+        {
           "id": "ps5-gta6-leonida-v04b1-beta",
           "label": "Download v0.4b1 Beta",
           "filename": "Leonida_v0.4b1_Beta.zip",
           "url": "https://www.mediafire.com/file/l285ydfa69d7rat/Leonida_v0.4b1_Beta.zip/file",
-          "distribution": "include",
+          "distribution": "excluded",
           "bytes": 21518352,
           "sha256": "8fff6655762f106374638ad7fa9f2ff014b30c65ccd620577f2ba48d3273ec44"
         },
@@ -233,7 +243,7 @@
       ],
       "guideLabel": "Setup & requirements",
       "tags": [
-        "v0.4b1 Beta",
+        "v0.5b Beta",
         "GTA 6 mod menus",
         "GTA 6 mods",
         "PS5",
@@ -245,10 +255,10 @@
         "PS5 mod menu download"
       ],
       "keywords": [
-        "Leonida v0.4b1 Beta",
-        "Leonida v0.4b1 Beta GTA 6 PS5",
-        "Leonida v0.4b1 Beta download",
-        "Leonida_v0.4b1_Beta.zip",
+        "Leonida v0.5b Beta",
+        "Leonida v0.5b Beta GTA 6 PS5",
+        "Leonida v0.5b Beta download",
+        "Leonida_v0.5b_Beta.zip",
         "Leonida Mod Menu",
         "Leonida Mod Menu PS5",
         "Leonida Mod Menu GTA VI",
@@ -261,10 +271,10 @@
         "Leonida v0.4b1 Beta screenshot"
       ],
       "searchKeywords": [
-        "Leonida v0.4b1 Beta",
-        "Leonida v0.4b1 Beta GTA 6 PS5",
-        "Leonida v0.4b1 Beta download",
-        "Leonida_v0.4b1_Beta.zip",
+        "Leonida v0.5b Beta",
+        "Leonida v0.5b Beta GTA 6 PS5",
+        "Leonida v0.5b Beta download",
+        "Leonida_v0.5b_Beta.zip",
         "GTA 6 mod menus",
         "GTA 6 mods",
         "GTA 6 hack",
@@ -286,7 +296,7 @@
       ],
       "controls": [],
       "videos": [],
-      "description": "Leonida v0.4b1 Beta by AlexZero. The supplied screenshot shows player, vehicle, teleport, weapon and world menus.",
+      "description": "Leonida v0.5b Beta for GTA VI on PS5. The screenshot shows the earlier v0.4b1 Beta interface.",
       "compatibilityText": "PS5 · Exact supported firmware, game update and title ID have not been verified for this release.",
       "gameVersions": [],
       "titleIds": [],
@@ -294,15 +304,15 @@
         "PS5",
         "GTA VI",
         "Leonida",
-        "v0.4b1 Beta",
+        "v0.5b Beta",
         "AlexZero",
         "Mod menu"
       ],
       "guideBlocks": [
         {
           "type": "paragraph",
-          "title": "Leonida v0.4b1 Beta",
-          "text": "The ZIP contains the versioned Leonida loader, a language file, and changelog, configuration and translation documents. The supplied screenshot identifies v0.4b1 and credits AlexZero."
+          "title": "Leonida v0.5b Beta",
+          "text": "The ZIP includes the versioned Leonida loader, a language file, and changelog, configuration and translation documents."
         }
       ]
     },
