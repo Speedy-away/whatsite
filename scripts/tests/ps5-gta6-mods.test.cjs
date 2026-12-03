@@ -12,12 +12,12 @@ test('PS5 mods keeps existing games while adding one GTA VI link', () => {
   const section = html.match(/<section\b[^>]*id="native-cheats"[\s\S]*?<\/section>/)[0];
   const cards = section.match(/<article\b[\s\S]*?<\/article>/g);
   assert.equal(cards.length, 3);
-  assert.match(cards[0], /href="\/console\/ps5\/game-cheats\/gta-v\/"/);
-  assert.match(cards[1], /href="\/console\/ps5\/game-mods\/gta-6\/"/);
+  assert.match(cards[1], /href="\/console\/ps5\/game-cheats\/gta-v\/"/);
+  assert.match(cards[0], /href="\/console\/ps5\/game-mods\/gta-6\/"/);
   assert.match(cards[2], /href="\/console\/ps5\/game-cheats.html"/);
-  const without = html.replace(cards[1] + '\n', '');
+  const without = html.replace(cards[0] + '\n', '');
   const injected = withGameCard(without);
-  assert.ok(injected.includes(cards[0]));
+  assert.ok(injected.includes(cards[1]));
   assert.ok(injected.includes(cards[2]));
   assert.equal(withGameCard(injected), injected);
 });
@@ -30,7 +30,7 @@ test('each menu pairs its supplied image with its original source and verified d
   for (const item of catalog.resources) {
     const card = cards.find(card => card.includes('id="resource-' + item.id + '"'));
     assert.ok(card.includes(item.images[0].original));
-    if (item.source?.postUrl) assert.ok(card.includes(item.source.postUrl));
+    assert.doesNotMatch(card, />MediaFire(?: source| ·)/);
     for (const download of item.downloads || []) {
       const matches = manifest.filter(file => file.downloadId === download.id);
       if (download.distribution === 'excluded') {

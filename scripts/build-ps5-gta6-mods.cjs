@@ -20,20 +20,14 @@ function withGameCard(html) {
   const section = /<section\b[^>]*\bid="native-cheats"[^>]*>[\s\S]*?<\/section>/;
   if (!section.test(html)) throw Error('Missing PS5 available-games section');
   return html.replace(section, markup => {
-    let inserted = false;
-    const result = markup.replace(/<article\b[^>]*>[\s\S]*?<\/article>/g, card => {
-      if (!card.includes('href="/console/ps5/game-cheats.html"')) return card;
-      if (inserted) throw Error('Duplicate PS5 other-games card');
-      inserted = true;
-      return gameCard() + '\n' + card;
-    });
-    if (!inserted) throw Error('Missing PS5 other-games card');
-    return result;
+    const firstCard = /<article\b/;
+    if (!firstCard.test(markup)) throw Error('Missing PS5 game cards');
+    return markup.replace(firstCard, opening => gameCard() + '\n' + opening);
   });
 }
 
 function buildPage() {
-  const {page, section, grid, link, ps5nav} = require('./build-console-guides.cjs');
+  const {page, section, grid, link, video, ps5nav} = require('./build-console-guides.cjs');
   const files = require('../downloads/ps4-ps5/manifest.json').files;
   const renderer = require('./console-resource-renderer.cjs').createResourceRenderer({root, files});
   page(pageFile, 'GTA VI PS5 Mod Menus',
@@ -41,6 +35,8 @@ function buildPage() {
     catalog.cover, ps5nav,
     section('mod-menus', 'GTA VI mod menus', grid(...catalog.resources.map(renderer.card))) +
       catalog.resources.map(renderer.details).join('\n') +
+      section('video-guide', 'Video guide', video('1lil__8YkJQ', 'GTA VI PS5 mod menu guide') +
+        '<ul class="guide-resource-tags" aria-label="Video guide tags"><li class="feature-tag">GTA VI</li><li class="feature-tag">PS5</li><li class="feature-tag">Mod menus</li><li class="feature-tag">YouTube</li></ul>') +
       section('more-games', 'More PS5 resources', '<div class="guide-links">' +
         link('/console/ps5/mods.html', 'PS5 Mods / Mod Menus') +
         link('/console/ps5/game-saves/gta-6/', 'GTA VI game saves') + '</div>'),

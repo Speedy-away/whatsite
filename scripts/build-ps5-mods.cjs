@@ -13,8 +13,8 @@ function buildPs5Mods() {
     ps5ModPreview,
     ps5nav,
     section('native-cheats', 'Available games', grid(
-      gameCard(featured),
       gta6.gameCard(),
+      gameCard(featured),
       resource('Other Games', 'Native PS5 cheat downloads by game and update.',
         link(otherGamesURL, 'Browse other games'), '/assets/images/consoles/ps5-featured-image.avif', 'PlayStation 5 console artwork')
     )) +

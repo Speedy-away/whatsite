@@ -12,7 +12,7 @@ test('PS5 mods features GTA V and groups the remaining games in the searchable d
   const gameSection = html => html.match(/<section class="section" id="(?:native-cheats|games)"[\s\S]*?<\/section>/)[0];
   const gameLinks = html => [...gameSection(html).matchAll(/href="(\/console\/ps5\/game-(?:cheats|mods)[^"]+)"/g)].map(match => match[1]);
   assert.equal([...gameSection(hub).matchAll(/<article\b/g)].length, 3);
-  assert.deepEqual(gameLinks(hub), ['/console/ps5/game-cheats/gta-v/', '/console/ps5/game-mods/gta-6/', '/console/ps5/game-cheats.html']);
+  assert.deepEqual(gameLinks(hub), ['/console/ps5/game-mods/gta-6/', '/console/ps5/game-cheats/gta-v/', '/console/ps5/game-cheats.html']);
   const otherGames = collect().filter(game => game.slug !== 'gta-v');
   assert.deepEqual(gameLinks(directory).sort(), otherGames.map(gameURL).sort());
   assert.match(directory, /data-extra-game-grid/);
