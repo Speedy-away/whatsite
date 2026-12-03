@@ -8,7 +8,7 @@ const hubDescription = 'Browse GTA VI mod menus, native PS5 cheat downloads for 
 
 function gameCard() {
   const {resource, link} = require('./build-console-guides.cjs');
-  return resource('GTA VI', 'Americas, Leonida and Ravix Menu for PS5. Downloads, screenshots and setup requirements.',
+  return resource('GTA VI', 'Scooby, Americas, Leonida and Ravix Menu for PS5. Downloads, screenshots and setup requirements.',
     link(catalog.url, 'View mod menus'), catalog.cover, 'Grand Theft Auto VI artwork')
     .replace('<article ', '<article id="ps5-gta6-mods-card" ')
     .replace('data-search="', 'data-search="gta 6 modding gta vi ps5 modding gta 6 mod menus gta 6 mods gta 6 hack gta 6 ps5 mod menu download grand theft auto vi ps5 mods gta 6 gta6 grand theft auto vi grand theft auto 6 americas leonida ravix ');
@@ -26,17 +26,39 @@ function withGameCard(html) {
   });
 }
 
+const sourcesURL = '/console/ps5/game-mods/gta-6/sources/';
+function buildSources() {
+  const {page, section, grid, resource, ext, esc, ps5nav} = require('./build-console-guides.cjs');
+  const repositories = [
+    ["gta6-native-db","GTA VI script native database covering hashes, handlers, names and parameters for PS5 game update 01.002.001.",["Native database","Game 01.002.001"]],
+    ["basic-menu-src","GTA VI story-mode menu source. The author reports testing on PS5 firmware 7.40.",["Source code","Story mode","Firmware 7.40 tested"]],
+    ["gta6-menu-base","Engine-only GTA VI story-mode menu base for PS5.",["Menu base","Story mode"]],
+  ];
+  const cards = repositories.map(([name, description, tags]) =>
+    resource(name, description, ext('https://github.com/OnlyMoisties/' + name, 'View on GitHub'))
+      .replace('<div class="guide-links">', '<ul class="guide-resource-tags" aria-label="Resource tags">' +
+        ['PS5', 'GTA VI', ...tags].map(tag => '<li class="feature-tag">' + esc(tag) + '</li>').join('') +
+        '</ul><div class="guide-links">'));
+  page(sourcesURL.slice(1) + 'index.html', 'GTA VI PS5 Mod Menu Sources &amp; Bases',
+    'Browse GTA 6 PS5 mod menu source code, story-mode menu bases and the GTA VI native database from OnlyMoisties.', catalog.cover, ps5nav,
+    section('repositories', 'Source repositories', grid(...cards)), '#repositories', 'Browse repositories',
+    '<a class="btn btn-outline" href="' + catalog.url + '">GTA VI mod menus</a>');
+}
+
 function buildPage() {
+  buildSources();
   const {page, section, grid, link, video, ps5nav} = require('./build-console-guides.cjs');
   const files = require('../downloads/ps4-ps5/manifest.json').files;
   const renderer = require('./console-resource-renderer.cjs').createResourceRenderer({root, files});
   page(pageFile, 'GTA VI PS5 Mod Menus',
-    'Browse Americas, Leonida and Ravix Menu for GTA 6 on PS5. View screenshots and check version and setup details.',
+    'Browse Scooby, Americas, Leonida and Ravix Menu for GTA 6 on PS5. View screenshots and check version and setup details.',
     catalog.cover, ps5nav,
     section('mod-menus', 'GTA VI mod menus', grid(...catalog.resources.map(renderer.card))) +
       catalog.resources.map(renderer.details).join('\n') +
       section('video-guide', 'Video guide', video('1lil__8YkJQ', 'GTA VI PS5 mod menu guide') +
         '<ul class="guide-resource-tags" aria-label="Video guide tags"><li class="feature-tag">GTA VI</li><li class="feature-tag">PS5</li><li class="feature-tag">Mod menus</li><li class="feature-tag">YouTube</li></ul>') +
+      section('mod-menu-sources', 'PS5 Bases &amp; Mod Menu Sources', '<div class="guide-links">' +
+        link(sourcesURL, 'Browse GTA VI mod menu source code') + '</div>') +
       section('more-games', 'More PS5 resources', '<div class="guide-links">' +
         link('/console/ps5/mods.html', 'PS5 Mods / Mod Menus') +
         link('/console/ps5/game-saves/gta-6/', 'GTA VI game saves') + '</div>'),

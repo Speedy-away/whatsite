@@ -63,7 +63,8 @@ test('each menu pairs its supplied image with its original source and verified d
 });
 
 test('Americas pins stay scoped to Americas and Leonida retains its unspecified requirements', () => {
-  const [americas, leonida] = catalog.resources;
+  const americas = catalog.resources.find(item => item.id === 'ps5-gta6-americas');
+  const leonida = catalog.resources.find(item => item.id === 'ps5-gta6-leonida');
   assert.deepEqual(americas.titleIds, ['PPSA38500']);
   assert.deepEqual(americas.gameVersions, ['01.002.001']);
   const guide = JSON.stringify(americas.guideBlocks);
