@@ -423,6 +423,96 @@
         "Ravix Menu v1.2.13 screenshot",
         "GTA VI NPC menu"
       ]
+    },
+    {
+      "id": "ps5-gta6-mission-replay",
+      "name": "Mission Replay",
+      "category": "menu",
+      "publication": "include",
+      "gameIds": [
+        "gta6"
+      ],
+      "platforms": [
+        "ps5"
+      ],
+      "version": "v1.0.0",
+      "description": "Choose and replay completed GTA VI story missions from an in-game list.",
+      "compatibilityText": "Jailbroken PS5 · PPSA38500 · Game update 01.002.001. Save your game before replaying a mission because replays can disrupt story progression.",
+      "titleIds": [
+        "PPSA38500"
+      ],
+      "gameVersions": [
+        "01.002.001"
+      ],
+      "images": [
+        {
+          "original": "/assets/images/ps5-gta6/mission-replay-preview.png",
+          "caption": "Mission Replay menu showing the GTA VI story mission list"
+        }
+      ],
+      "screenshotPopup": true,
+      "source": {
+        "postUrl": "https://github.com/PhialsBasement/gta6-mission-replay/releases/tag/v1.0.0",
+        "captureFile": "docs/sources/gta6/mission-replay-v1.0.0.json",
+        "originalDownloadUrls": [
+          "https://github.com/PhialsBasement/gta6-mission-replay/releases/download/v1.0.0/mission-replay.elf"
+        ]
+      },
+      "downloads": [
+        {
+          "id": "ps5-gta6-mission-replay-v100",
+          "label": "Download v1.0.0",
+          "filename": "mission-replay.elf",
+          "url": "https://github.com/PhialsBasement/gta6-mission-replay/releases/download/v1.0.0/mission-replay.elf",
+          "distribution": "include",
+          "bytes": 290544,
+          "sha256": "d8bce7b2e6d9d043c3b1a9d8d654f60e99078c906e6f8043ae667df2afdf68b6"
+        }
+      ],
+      "relatedLinks": [
+        {
+          "url": "https://github.com/PhialsBasement/gta6-mission-replay/releases/tag/v1.0.0",
+          "label": "Release notes"
+        }
+      ],
+      "featureTags": [
+        "PS5",
+        "GTA VI",
+        "Mission Replay",
+        "Story missions",
+        "Game 01.002.001"
+      ],
+      "keywords": [
+        "GTA 6 replay missions",
+        "GTA 6 mission replay",
+        "GTA VI PS5 mission replay mod",
+        "GTA 6 story mission replay",
+        "Mission Replay v1.0.0",
+        "PhialsBasement",
+        "GTA 6 replay completed missions",
+        "GTA VI story mission replay PS5",
+        "GTA 6 mission select mod",
+        "GTA VI replay story missions PS5"
+      ],
+      "searchKeywords": [
+        "GTA 6 replay missions",
+        "GTA 6 mission replay",
+        "GTA VI PS5 mission replay mod",
+        "GTA 6 story mission replay",
+        "Mission Replay v1.0.0",
+        "PhialsBasement",
+        "GTA 6 replay completed missions",
+        "GTA VI story mission replay PS5",
+        "GTA 6 mission select mod",
+        "GTA VI replay story missions PS5"
+      ],
+      "tags": [
+        "Mission select",
+        "Completed missions",
+        "Story mode",
+        "PPSA38500",
+        "v1.0.0"
+      ]
     }
   ]
 }
