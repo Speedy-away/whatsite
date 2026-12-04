@@ -1,4 +1,12 @@
 {
+  "ps3CorruptsModInstaller20261202": {
+    "date": "2026-12-02",
+    "status": "Added Corrupts Mod Installer above Choose your PS3 game, to the menu directory and MultiCOD index, and to the six game pages shown in the supplied installer screenshot. Both original MediaFire variant links are retained.",
+    "archive": "MediaFire returned a browser challenge on both source URLs. The PS3 download inventory records the filenames, sizes and SHA-256 values advertised by MediaFire. Archive copies and independent hash verification remain pending. MediaFire did not provide package versions.",
+    "published": true,
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46983020078",
+    "liveVerification": "HTTP 200. Verified the installer above Choose your PS3 game, both MediaFire links, visible tags and installer keywords."
+  },
   "gtaViGameDrive20261202": {
     "date": "2026-12-02",
     "status": "Added the public GameDrive listing to the GTA VI PS5 game page. The source lists EUR PPSA38500 v01.002.001 FPKG and Dump options for the 4.xx backport. The listing link is retained and package contents were not fetched.",
@@ -14372,6 +14380,61 @@
     "date": "2026-12-02",
     "status": "Retired Beach 6.4 and 6.5 for GTA V 1.50 and Beach 6.8 v3 Offline for 1.53. Kept the latest 30/60 FPS and offline variants. Retired Expulsion 5.0 in favor of 7.0 for GTA V 1.57. Restored and verified five older archive files.",
     "retained": "Distinct game updates, dual and offline variants, full packages with supporting files, and Fortnite builds with unconfirmed overlap.",
+    "published": false
+  },
+  "ps5MenuVersionAudit20261202": {
+    "date": "2026-12-02",
+    "status": "Published only Leonida v0.4b1 Beta on the GTA VI PS5 menu page. Verified both Leonida builds in the F: archive by SHA-256. Preserved Americas and its firmware and game update pins.",
+    "published": true,
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46933995487",
+    "liveVerification": "PS5 mods hub, GTA VI page, and current Leonida MediaFire landing page returned HTTP 200. Earlier Leonida download absent."
+  },
+  "fortniteWeDoItBetter20261202": {
+    "date": "2026-12-02",
+    "page": "/console/mods/ps4/fortnite/#resource-fortnite-wedoitbetter",
+    "status": "Added screenshot-only listing with unverified compatibility.",
+    "published": true,
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46944148072",
+    "liveVerification": "Screenshot HTTP 200 and matching SHA-256, all four visible feature tags and keywords, directory entry and unique sitemap entries verified."
+  },
+  "ps5Gta6Ravix20261202": {
+    "date": "2026-12-02",
+    "status": "Added Ravix Menu v1.2.13 screenshot and metadata. Game and firmware compatibility unverified.",
+    "page": "/console/ps5/game-mods/gta-6/#resource-ps5-gta6-ravix",
+    "published": true,
+    "deployment": "https://github.com/Speedy-away/whatsite/actions/runs/46938009680",
+    "liveVerification": "Verified Ravix screenshot HTTP 200 and matching SHA-256, tags, GTA 6 modding keywords and unique sitemap entries for the GTA VI page and PS5 mods hub."
+  },
+  "americasV01272": {
+    "sourceCapture": "docs/sources/gta6/americas-v0.1.272.json",
+    "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps5-gta6-americas-v0.1.272-20261202.json",
+    "status": "Added an exact v0.1.272 download and preserved v0.1.100. The older showcase called its linked v0.1.100 archive v0.1; no distinct v0.1 file was verified.",
+    "published": false
+  },
+  "gta6Ps5VideoGuide20261203": {
+    "page": "/console/ps5/game-mods/gta-6/#video-guide",
+    "youtubeVideoId": "1lil__8YkJQ",
+    "published": false
+  },
+  "leonidaV05bBeta20261203": {
+    "sourceCapture": "docs/sources/gta6/leonida-v0.5b-beta.json",
+    "archiveInventory": "F:/whatsite-backup-downloads-etc/inventories/ps5-gta6-leonida-v0.5b-beta-20261203.json",
+    "status": "Updated the current Leonida download to v0.5b Beta. Earlier builds remain archived. The preview is labelled v0.4b1 Beta.",
+    "published": false
+  },
+  "gta6Ps5ModMenuSources20261203": {
+    "page": "/console/ps5/game-mods/gta-6/sources/",
+    "status": "Added the three OnlyMoisties repositories, developer tags, search metadata and sitemap coverage.",
+    "published": false
+  },
+  "gta6Ps5Scooby20261203": {
+    "page": "/console/ps5/game-mods/gta-6/#resource-ps5-gta6-scooby",
+    "status": "Added Scooby first with the supplied screenshot and official console link. The publisher page did not list a GTA VI release file.",
+    "published": false
+  },
+  "gta6MissionReplay20261203": {
+    "sourceCapture": "docs/sources/gta6/mission-replay-v1.0.0.json",
+    "status": "Added Mission Replay v1.0.0 with the pinned GitHub asset, screenshot, search metadata and verified archive copy.",
     "published": false
   }
 }
